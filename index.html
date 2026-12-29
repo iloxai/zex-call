@@ -32,6 +32,9 @@ button:disabled{cursor:not-allowed;opacity:.55}
 :focus-visible{outline:3px solid rgba(216,27,96,.5);outline-offset:2px;border-radius:8px}
 .ic{display:inline-grid;place-items:center;width:20px;height:20px;flex:0 0 auto}
 .ic svg{width:100%;height:100%;display:block}
+.ic svg .fill{fill:currentColor;stroke:none}
+.call-btn .ic svg path,.answer-btn .ic svg path,.end-btn .ic svg path{fill:currentColor}
+.btn .ic,.nav button .ic,.bottom-nav .ic{stroke-width:2}
 .app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100dvh}
 .app>*{min-width:0}
 /* Sidebar */
@@ -102,7 +105,10 @@ main{padding:34px clamp(20px,4vw,48px) 120px;max-width:1180px;width:100%;margin:
 .call-row{display:flex;gap:14px;margin-top:24px;align-items:stretch}
 .call-btn{flex:1;background:var(--green);color:#fff;font-size:18px;font-weight:800;padding:16px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;box-shadow:0 12px 26px rgba(23,138,82,.28)}
 .call-btn .ic{width:24px;height:24px}
-.call-btn.video{background:var(--pink);box-shadow:var(--shadow);flex:0 0 72px}
+.call-btn.video{background:var(--pink);box-shadow:var(--shadow);flex:0 0 auto;padding:16px 20px;font-size:16px}
+.call-btn.not-ready{background:#8e8e99;box-shadow:none}
+.call-btn.registering{background:#e08a00;box-shadow:none}
+@media(max-width:430px){.call-btn.video{padding:16px 14px}.call-btn{font-size:16px;padding:16px 10px}}
 .icon-btn{width:60px;min-height:62px;border-radius:16px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--pink-dark)}
 .icon-btn .ic{width:26px;height:26px}
 .icon-btn:hover{background:var(--pink-faint)}
@@ -159,12 +165,23 @@ details.advanced summary{cursor:pointer;font-weight:800;color:var(--pink-dark);p
 details.advanced summary::-webkit-details-marker{display:none}
 details.advanced summary .ic{transition:transform .15s}
 details.advanced[open ] summary .ic{transform:rotate(180deg)}
-.switch-row{display:flex;align-items:center;gap:16px;padding:17px 4px;border-bottom:1px solid #f7e6ec}
-.switch-row:last-child{border-bottom:0}
-.switch-row .grow b{display:block}.switch-row .grow span{color:var(--muted);font-size:13.5px}
-.sw{width:54px;height:31px;border-radius:999px;background:#e3e3ea;position:relative;flex:0 0 54px;transition:background .15s;min-height:44px;background-clip:content-box;padding:6.5px 0}
-.sw::after{content:"";position:absolute;top:10px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:left .15s}
-.sw.on{background-color:var(--pink)} .sw.on::after{left:26px}
+.switch-row{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid #f7e6ec;border-radius:16px;background:#fff;margin-bottom:12px;transition:border-color .15s,background .15s}
+.switch-row:last-child{margin-bottom:0}
+.switch-row.is-on{border-color:#f3b8cf;background:var(--pink-faint)}
+.switch-row .sw-ic{width:44px;height:44px;flex:0 0 44px;border-radius:13px;background:var(--pink-soft);color:var(--pink-dark);display:grid;place-items:center}
+.switch-row .sw-ic .ic{width:22px;height:22px}
+.switch-row .grow b{display:block;font-size:15.5px}.switch-row .grow span{color:var(--muted);font-size:13.5px;display:block}
+.sw-wrap{display:grid;justify-items:center;gap:6px;flex:0 0 auto}
+.sw{width:74px;height:40px;border-radius:999px;background:#F8BBD0;position:relative;flex:0 0 auto;transition:background .2s;box-shadow:inset 0 2px 5px rgba(173,20,87,.22);padding:0;border:2px solid #F48FB1}
+.sw::before{content:"OFF";position:absolute;top:50%;right:10px;transform:translateY(-50%);font-size:11px;font-weight:900;letter-spacing:.8px;color:#AD1457}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(173,20,87,.35);transition:left .2s;border:2px solid #F48FB1}
+.sw.on{background:var(--pink);border-color:var(--pink-dark);box-shadow:inset 0 2px 5px rgba(0,0,0,.18),0 8px 18px rgba(216,27,96,.32)}
+.sw.on::before{content:"ON";right:auto;left:12px;color:#fff}
+.sw.on::after{left:39px;border-color:#fff}
+.sw:active::after{width:34px}.sw.on:active::after{left:35px}
+.sw-state{font-size:12px;font-weight:900;letter-spacing:.6px;color:#AD1457;text-transform:uppercase;background:var(--pink-soft);padding:2px 10px;border-radius:999px}
+.switch-row.is-on .sw-state{color:#fff;background:var(--pink)}
+@media(max-width:430px){.switch-row{gap:11px;padding:14px 12px}.switch-row .sw-ic{width:40px;height:40px;flex-basis:40px}}
 .info-row{display:flex;gap:12px;padding:14px 4px;border-bottom:1px solid #f7e6ec;align-items:flex-start}
 .info-row:last-child{border-bottom:0}
 .info-row .ic{color:var(--pink);width:22px;height:22px;margin-top:2px}
@@ -256,73 +273,82 @@ dialog::backdrop{background:rgba(34,10,20,.5)}
   .call-btn.video{flex-basis:62px}
   .mobile-brand .pill{padding:8px 12px;font-size:13px}
 }
-/* Admin login gate */
-body.locked .app,body.locked .bottom-nav{display:none}
-.auth-wrap{min-height:100dvh;display:grid;place-items:center;padding:24px 16px}
-.auth-card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:36px 32px;width:100%;max-width:440px}
-.auth-brand{display:flex;align-items:center;gap:14px;margin-bottom:26px}
-.auth-brand img{width:52px;height:52px}
-.auth-brand h1{font-size:25px;line-height:1.15}
-.auth-brand p{color:var(--muted);font-size:13.5px}
-.auth-card h2{font-size:21px;margin-bottom:6px}
-.auth-card .hint{color:var(--muted);font-size:14px;margin-bottom:24px}
-.auth-error{display:none;background:var(--red-bg);color:#7a1212;font-weight:700;font-size:14px;padding:13px 16px;border-radius:12px;margin-bottom:18px}
-.auth-error.show{display:block}
-.auth-submit{width:100%;min-height:56px;font-size:16px}
-.auth-note{color:var(--muted);font-size:13px;margin-top:20px;display:flex;gap:9px;align-items:flex-start}
-.auth-note .ic{width:17px;height:17px;color:var(--pink);margin-top:1px}
-@media(max-width:480px){.auth-card{padding:30px 22px}}
-
-/* App-like polish: ili.bd rhythm, roomy cards, nothing touching or cut */
-body{background:#fff5f8}
-.app{width:100%;max-width:100vw;grid-template-columns:280px minmax(0,1fr)}
-.side{margin:18px 0 18px 18px;height:calc(100dvh - 36px);border:1px solid var(--line);border-radius:28px;padding:24px 18px;box-shadow:0 18px 50px rgba(216,27,96,.08)}
-.brand{padding:8px 8px 18px;border-bottom:1px solid #f7e6ec}
-.brand img{width:52px;height:52px;flex-basis:52px;border-radius:16px}
-.nav{gap:6px}.nav button{border-radius:16px;padding:14px 16px}
-.side-foot{border-radius:22px;padding:20px}
-main{width:100%;max-width:1220px;padding:30px clamp(18px,3vw,42px) 120px}
-.topbar{display:grid;grid-template-columns:minmax(220px,1fr) auto auto;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px 24px;box-shadow:0 10px 34px rgba(216,27,96,.06)}
-.topbar .spacer{display:none}.topbar .titles{min-width:0}.topbar h2,.topbar .sub{overflow-wrap:anywhere}
-.pill{min-width:0;max-width:340px}.pill .pill-text{min-width:0}
+/* Previous panel look, refined: flat full-height sidebar, plain topbar, clean cards */
+body{background:#fff9fb}
+.app{width:100%;max-width:100vw;grid-template-columns:264px minmax(0,1fr)}
+.side{margin:0;height:100dvh;border:0;border-right:1px solid var(--line);border-radius:0;padding:28px 22px;box-shadow:none;background:#fff}
+.brand{padding:4px 6px;border-bottom:0}
+.brand img{width:46px;height:46px;flex-basis:46px;border-radius:13px}
+.nav{gap:8px}.nav button{border-radius:14px;padding:13px 16px;font-size:15.5px}
+.nav button.active{box-shadow:0 10px 24px rgba(216,27,96,.28)}
+.side-foot{border-radius:18px;padding:18px}
+main{width:100%;max-width:1180px;padding:34px clamp(20px,4vw,48px) 120px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;background:none;border:0;border-radius:0;padding:0;box-shadow:none;margin-bottom:30px}
+.topbar .spacer{flex:1}.topbar .titles{min-width:0}.topbar h2,.topbar .sub{overflow-wrap:anywhere}
+.pill{min-width:0;max-width:360px}.pill .pill-text{min-width:0}
 #addAccountTop{flex:0 1 auto;max-width:100%}
-.card,.display{border-radius:26px;padding:28px;box-shadow:0 12px 36px rgba(216,27,96,.06)}
+.card,.display{border-radius:18px;padding:26px;box-shadow:0 4px 18px rgba(216,27,96,.05)}
 .card .hint,.acc-note,.field-hint{overflow-wrap:anywhere}
-.grid{gap:24px}.account-card{border-radius:22px;padding:22px;background:#fff}
-.avatar{width:54px;height:54px;flex-basis:54px}
-.btn{border-radius:16px}.acc-actions{gap:12px}
-.dial-wrap{gap:24px}.display{padding:30px}
-.keys{gap:14px}.key{border-radius:22px;min-height:82px;background:#fff}
-.call-btn,.icon-btn{border-radius:20px}
-dialog{width:min(660px,calc(100vw - 32px));max-width:calc(100vw - 32px);border-radius:28px}
-.modal-body{--pad:30px}.modal-actions{border-radius:0 0 28px 28px}
-label.f input,label.f select,label.f textarea{border-radius:16px;padding:15px 17px}
-@media(max-width:1180px){.topbar{grid-template-columns:minmax(0,1fr) auto}.topbar .titles{grid-column:1/-1}#activeAccountPill{justify-self:start;max-width:100%}#addAccountTop{justify-self:end}}
-@media(max-width:900px){main{padding:16px 14px 124px}.topbar{grid-template-columns:minmax(0,1fr);padding:20px;border-radius:24px}.topbar .titles{grid-column:auto}#activeAccountPill,#addAccountTop{width:100%;justify-self:stretch;justify-content:center;max-width:none}.card,.display{padding:22px 18px;border-radius:24px}.mobile-brand{background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px 16px}.bottom-nav{border-radius:24px}}
-@media(max-width:430px){.grid.cols3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.grid.cols3 .card{padding:15px 11px}.acc-actions{grid-template-columns:1fr 1fr}.modal-body{--pad:20px}.keys{gap:10px}.key{min-height:72px}}
+.grid{gap:22px}.account-card{border-radius:16px;padding:20px;background:#fff}
+.avatar{width:48px;height:48px;flex-basis:48px}
+.btn{border-radius:14px}.acc-actions{gap:10px}
+.dial-wrap{gap:26px}.display{padding:28px}
+.keys{gap:16px}.key{border-radius:18px;min-height:76px;background:var(--pink-faint)}
+.call-btn,.icon-btn{border-radius:18px}
+dialog{width:min(640px,calc(100vw - 32px));max-width:calc(100vw - 32px);border-radius:24px}
+.modal-body{--pad:30px}.modal-actions{border-radius:0 0 24px 24px}
+label.f input,label.f select,label.f textarea{border-radius:13px;padding:14px 16px}
+@media(max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{display:none}
+  main{padding:22px 16px 124px}
+  .topbar{display:flex;flex-wrap:wrap;padding:0;margin-bottom:24px}
+  .topbar .titles{flex:1 1 100%}.topbar .spacer{display:none}
+  #activeAccountPill{flex:1 1 auto;justify-content:center;max-width:none}
+  #addAccountTop{flex:1 1 auto;justify-content:center}
+  .card,.display{padding:22px 18px;border-radius:18px}
+  .mobile-brand{background:none;border:0;border-radius:0;padding:0}
+  .mobile-brand .pill{flex:0 0 auto}.mobile-brand .pill-text{display:none}
+  .pill .pill-text{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+  .grid.cols3{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,.8fr);gap:12px}
+  .grid.cols3 .card{padding:16px 13px}
+  .stat b.text{font-size:15px;overflow-wrap:anywhere}
+  .display input::placeholder{font-size:17px}
+  .bottom-nav{border-radius:22px}
+}
+@media(max-width:430px){.grid.cols3{gap:10px}.grid.cols3 .card{padding:15px 11px}.acc-actions{grid-template-columns:1fr 1fr}.modal-body{--pad:20px}.keys{gap:12px}.key{min-height:70px}}
 
-@media(max-width:900px){.mobile-brand .pill{flex:0 0 auto}.mobile-brand .pill-text{display:none}.pill .pill-text{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}.grid.cols3{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,.8fr)}.stat b.text{font-size:15px;overflow-wrap:anywhere}.display input::placeholder{font-size:17px}}
+/* Call ready banner */
+.call-ready{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:22px;background:#fff}
+.call-ready .cr-ic{width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;background:var(--pink-soft);color:var(--pink-dark)}
+.call-ready .cr-ic .ic{width:27px;height:27px}
+.call-ready b{font-size:18px;display:block}
+.call-ready p{color:var(--muted);font-size:14.5px;overflow-wrap:anywhere}
+.call-ready .cr-actions{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.call-ready.ok{border-color:#9fd8ba;background:var(--green-bg)} .call-ready.ok .cr-ic{background:var(--green);color:#fff}
+.call-ready.warn{border-color:#f0cf9a;background:var(--amber-bg)} .call-ready.warn .cr-ic{background:#e08a00;color:#fff}
+.call-ready.err{border-color:#f3b8b8;background:var(--red-bg)} .call-ready.err .cr-ic{background:var(--red);color:#fff}
+@media(max-width:640px){.call-ready .cr-actions{margin-left:0;width:100%}.call-ready .cr-actions .btn{flex:1}}
+/* Gateway */
+.gw-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch;margin-bottom:22px}
+.gw-step{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 4px 18px rgba(216,27,96,.05)}
+.gw-step .ic{width:34px;height:34px;color:var(--pink);margin:0 auto 10px}
+.gw-step b{display:block;font-size:16px;margin-bottom:4px}
+.gw-step span{color:var(--muted);font-size:13.5px}
+.gw-step.mid{background:var(--pink);border-color:var(--pink);color:#fff}
+.gw-step.mid .ic{color:#fff}.gw-step.mid span{color:#ffe3ee}
+.gw-arrow{display:grid;place-items:center;color:var(--pink);font-weight:900;font-size:13px;text-align:center}
+.gw-arrow .ic{width:26px;height:26px}
+.gw-status{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:14px;background:var(--pink-faint);color:#5c4a52;font-size:14.5px;margin-top:18px}
+.gw-status .ic{width:20px;height:20px;color:var(--pink);flex:0 0 20px;margin-top:1px}
+.gw-status.ok{background:var(--green-bg);color:#0f5132}.gw-status.ok .ic{color:var(--green)}
+.gw-status.warn{background:var(--amber-bg);color:#6b4700}.gw-status.warn .ic{color:#b97a00}
+.gw-status.err{background:var(--red-bg);color:#7a1212}.gw-status.err .ic{color:var(--red)}
+@media(max-width:760px){.gw-flow{grid-template-columns:minmax(0,1fr)}.gw-arrow{display:flex;align-items:center;justify-content:center;gap:6px;padding:2px 0}.gw-arrow .ic{transform:rotate(90deg)}.gw-step{padding:18px}}
+.auth-error{color:#b91c1c;font-size:13px;min-height:18px;margin:6px 0}
 </style>
 </head>
-<body class="locked">
-<section class="auth-wrap" id="authWrap">
-  <form class="auth-card" id="authForm" novalidate>
-    <div class="auth-brand"><img src="assets/logo.svg" alt="ZEX Call logo"><div><h1>ZEX Call</h1><p>www.sip.zexibo.com</p></div></div>
-    <h2 id="authTitle">Admin login</h2>
-    <p class="hint" id="authSub">Sign in to open the web phone.</p>
-    <div class="auth-error" id="authError" role="alert"></div>
-    <label class="f"><span>Admin username</span>
-      <span class="input-row"><input id="authUser" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Username"></span></label>
-    <label class="f"><span>Password</span>
-      <span class="input-row"><input id="authPass" type="password" autocomplete="current-password" placeholder="Password">
-      <button type="button" class="eye-btn" id="authTogglePass" aria-label="Show password"><span class="ic" data-icon="eye"></span></button></span>
-      <span class="field-hint" id="authPassHint"></span></label>
-    <label class="f" id="authPass2Wrap" hidden><span>Repeat password</span>
-      <input id="authPass2" type="password" autocomplete="new-password" placeholder="Repeat password"></label>
-    <button type="submit" class="btn auth-submit" id="authSubmit"><span class="ic" data-icon="lock"></span><span id="authSubmitText">Sign in</span></button>
-    <p class="auth-note"><span class="ic" data-icon="info"></span><span id="authNote">This is a static site, so this login is a browser-side gate, not server security. The password is stored only as a salted hash in this browser.</span></p>
-  </form>
-</section>
+<body>
 <div class="app">
   <aside class="side">
     <div class="brand"><img src="assets/logo.svg" alt="ZEX Call logo"><div><h1>ZEX Call</h1><p>SIP web phone · Version 1.0</p></div></div>
@@ -330,13 +356,13 @@ label.f input,label.f select,label.f textarea{border-radius:16px;padding:15px 17
     <div class="side-foot">
       <b><span class="dot" id="regDot"></span><span id="regText">No SIP account</span></b>
       <p id="regHint">Add a SIP account with a WSS server to register and call.</p>
+      <button class="btn small" data-go="gateway"><span class="ic" data-icon="globe"></span>Gateway setup</button>
       <button class="btn soft small" data-go="accounts"><span class="ic" data-icon="accounts"></span>SIP accounts</button>
-      <button class="btn ghost small" data-logout><span class="ic" data-icon="lock"></span>Log out</button>
     </div>
   </aside>
 
   <main>
-    <div class="mobile-brand"><img src="assets/logo.svg" alt=""><b>ZEX Call</b><span class="spacer"></span><span class="pill"><span class="dot" id="regDotM"></span><span class="pill-text" id="regTextM">No account</span></span></div>
+    <div class="mobile-brand"><img src="assets/logo.svg" alt=""><b>ZEX Call</b><span class="chip">v1.0</span><span class="spacer"></span><span class="pill"><span class="dot" id="regDotM"></span><span class="pill-text" id="regTextM">No account</span></span></div>
     <div class="topbar">
       <div class="titles"><h2 id="pageTitle">Dialer</h2><p class="sub" id="pageSub">Call any number or SIP address.</p></div>
       <div class="spacer"></div>
@@ -346,6 +372,7 @@ label.f input,label.f select,label.f textarea{border-radius:16px;padding:15px 17
 
     <!-- DIALER -->
     <section class="view active" id="view-dialer">
+      <div class="call-ready" id="callReady" aria-live="polite"></div>
       <div class="dial-wrap">
         <div>
           <div class="display">
@@ -355,8 +382,8 @@ label.f input,label.f select,label.f textarea{border-radius:16px;padding:15px 17
             <div class="keys" id="keys"></div>
             <div class="call-row">
               <button class="icon-btn" id="backspace" aria-label="Delete last digit"><span class="ic" data-icon="backspace"></span></button>
-              <button class="call-btn" id="callBtn"><span class="ic" data-icon="phone"></span>Call</button>
-              <button class="call-btn video" id="videoBtn" aria-label="Video call"><span class="ic" data-icon="video"></span></button>
+              <button class="call-btn" id="callBtn"><span class="ic" data-icon="phone"></span><span id="callBtnText">Call</span></button>
+              <button class="call-btn video" id="videoBtn" aria-label="Video call"><span class="ic" data-icon="video"></span><span id="videoBtnText">Video</span></button>
             </div>
           </div>
           <div class="incall" id="incall" aria-live="polite">
@@ -394,6 +421,11 @@ label.f input,label.f select,label.f textarea{border-radius:16px;padding:15px 17
         <div class="card stat"><b class="text" id="statLine">No account</b><span>Active line</span></div>
         <div class="card stat"><b id="statCalls">0</b><span>Calls</span></div>
       </div>
+      <div class="card" style="margin-bottom:22px">
+        <h3><span class="ic" data-icon="globe"></span>Web calling gateway</h3>
+        <p class="hint" id="gwBannerText">UDP account? Connect it through the ZEX Gateway and call from this browser.</p>
+        <div class="actions-row" style="margin-top:0"><button class="btn" data-go="gateway"><span class="ic" data-icon="globe"></span>Open gateway setup</button></div>
+      </div>
       <div class="card">
         <h3><span class="ic" data-icon="accounts"></span>Your SIP accounts</h3>
         <p class="hint">Add as many SIP accounts as you like. Accounts stay saved in this browser only. For real browser calling the account needs a secure WebSocket (WSS) server from your PBX or provider. A plain UDP, TCP or TLS account cannot register from a web page.</p>
@@ -401,6 +433,77 @@ label.f input,label.f select,label.f textarea{border-radius:16px;padding:15px 17
         <div class="actions-row">
           <button class="btn" id="addAccountBtn"><span class="ic" data-icon="plus"></span>Add SIP account</button>
           <button class="btn ghost" id="provisionBtn"><span class="ic" data-icon="qr"></span>Provisioning code</button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- GATEWAY -->
+    <section class="view" id="view-gateway">
+      <div class="gw-flow" aria-label="How web calling works">
+        <div class="gw-step"><span class="ic" data-icon="phone"></span><b>This browser</b><span>You dial here. No app, no install.</span></div>
+        <div class="gw-arrow"><span class="ic" data-icon="chevR"></span>WSS</div>
+        <div class="gw-step mid"><span class="ic" data-icon="globe"></span><b>ZEX Gateway</b><span>Converts web calls to your provider.</span></div>
+        <div class="gw-arrow"><span class="ic" data-icon="chevR"></span>UDP</div>
+        <div class="gw-step"><span class="ic" data-icon="signal"></span><b>Your provider</b><span>Your SIP number rings the world.</span></div>
+      </div>
+      <div class="grid cols2">
+        <div class="card">
+          <h3><span class="ic" data-icon="globe"></span>Connect through the gateway</h3>
+          <p class="hint">Public web phone: anyone can open this page and connect their own line. Enter the gateway address once, then call from the Dialer. Your provider account stays on the gateway server, so its password never enters this browser.</p>
+          <label class="f"><span>Gateway address</span>
+            <input id="gw-wss" placeholder="wss://gw.sip.zexibo.com/ws" autocomplete="off" autocapitalize="none" spellcheck="false">
+            <span class="field-hint">The exact WSS address of your running ZEX Call gateway.</span>
+            <span class="field-error" id="e-gw-wss"></span></label>
+          <div class="form-grid">
+            <label class="f">Gateway username<input id="gw-user" placeholder="zexweb" autocomplete="off" autocapitalize="none" spellcheck="false">
+              <span class="field-error" id="e-gw-user"></span></label>
+            <label class="f">Gateway password
+              <span class="input-row"><input id="gw-pass" type="password" autocomplete="off" placeholder="Gateway password">
+              <button type="button" class="eye-btn" id="gwTogglePass" aria-label="Show gateway password"><span class="ic" data-icon="eye"></span></button></span>
+              <span class="field-error" id="e-gw-pass"></span></label>
+          </div>
+          <label class="f"><span>Line name <span class="opt">(optional)</span></span>
+            <input id="gw-name" placeholder="Gateway line" autocomplete="off" maxlength="60"></label>
+          <div class="actions-row" style="margin-top:6px">
+            <button class="btn ghost" id="gwTest"><span class="ic" data-icon="signal"></span>Test gateway</button>
+            <button class="btn" id="gwConnect"><span class="ic" data-icon="phone"></span>Save and register</button>
+          </div>
+          <div class="gw-status" id="gwStatus"><span class="ic" data-icon="info"></span><span id="gwStatusText">Not connected yet. Enter the gateway address, test it, then save and register.</span></div>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h3><span class="ic" data-icon="signal"></span>Gateway line</h3>
+            <p class="hint">Live state of the line that calls go through.</p>
+            <div id="gwLine"></div>
+            <div class="actions-row">
+              <button class="btn soft" data-go="dialer"><span class="ic" data-icon="phone"></span>Open dialer</button>
+              <button class="btn ghost" data-go="accounts"><span class="ic" data-icon="accounts"></span>All SIP accounts</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3><span class="ic" data-icon="plus"></span>Public gateway: use your own SIP account</h3>
+            <p class="hint">No provider WSS needed. Enter your own UDP SIP account once. It is sent over HTTPS to the ZEX Call gateway, stored encrypted there, and the gateway registers it for you. You get your own private gateway line. Nobody shares your password or your line.</p>
+            <div class="form-grid">
+              <label class="f">Provider server<input id="pg-host" placeholder="sip.provider.com" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+              <label class="f">Provider port<input id="pg-port" inputmode="numeric" placeholder="5060" autocomplete="off"></label>
+              <label class="f">SIP username<input id="pg-user" placeholder="0961XXXXXXX" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+              <label class="f">SIP password<input id="pg-pass" type="password" autocomplete="off" placeholder="Provider password"></label>
+              <label class="f">Caller ID<input id="pg-caller" placeholder="Your number" autocomplete="off"></label>
+            </div>
+            <div class="auth-error" id="pgError" role="alert"></div>
+            <div class="actions-row" style="margin-top:4px">
+              <button class="btn" id="createPublicLine"><span class="ic" data-icon="plus"></span>Create my gateway line</button>
+            </div>
+            <p class="hint">Uses the gateway address on the left. The gateway server must be running on its VPS for this to work.</p>
+          </div>
+          <div class="card">
+            <h3><span class="ic" data-icon="info"></span>Two ways to call from the web</h3>
+            <div class="info-row"><span class="ic" data-icon="globe"></span><div><b>UDP account: use the gateway</b><span>Most providers give UDP only. Browsers cannot speak UDP, so the gateway server translates. It must be running on its server for calls to work.</span></div></div>
+            <div class="info-row"><span class="ic" data-icon="signal"></span><div><b>Provider gave a WSS address</b><span>Then no gateway is needed. Add that account directly with its exact WSS address.</span></div></div>
+            <div class="actions-row"><button class="btn ghost" id="gwDirect"><span class="ic" data-icon="plus"></span>Add direct WSS account</button></div>
+          </div>
         </div>
       </div>
     </section>
@@ -461,36 +564,9 @@ label.f input,label.f select,label.f textarea{border-radius:16px;padding:15px 17
         <div class="card"><h3><span class="ic" data-icon="shield"></span>Security and privacy</h3><p class="hint">What is encrypted, and what is stored.</p><div id="securityInfo"></div>
           <div class="actions-row"><button class="btn danger" id="clearAll"><span class="ic" data-icon="trash"></span>Clear all saved data</button></div>
         </div>
-        <div class="card"><h3><span class="ic" data-icon="lock"></span>Admin login</h3><p class="hint">Signed in as <b id="adminUserLabel">admin</b>. This login is a browser-side gate on a static site, not server security.</p>
-          <div class="auth-error" id="cpError" role="alert"></div>
-          <label class="f"><span>Current password</span><input id="cp-current" type="password" autocomplete="current-password"></label>
-          <label class="f"><span>New password</span><input id="cp-new" type="password" autocomplete="new-password"><span class="field-hint">At least 8 characters.</span></label>
-          <label class="f"><span>Repeat new password</span><input id="cp-new2" type="password" autocomplete="new-password"></label>
-          <div class="actions-row" style="margin-top:4px">
-            <button class="btn" id="changePassBtn"><span class="ic" data-icon="check"></span>Change password</button>
-            <button class="btn ghost" data-logout><span class="ic" data-icon="lock"></span>Log out</button>
-          </div>
-        </div>
         <div class="card"><h3><span class="ic" data-icon="globe"></span>Network</h3><p class="hint">How calls reach your server.</p><div id="networkSettings"></div>
-          <label class="f"><span>Gateway WSS <span class="opt">(for UDP provider accounts)</span></span>
-            <input id="gatewayWss" placeholder="wss://gw.sip.zexibo.com/ws" autocomplete="off" autocapitalize="none" spellcheck="false">
-            <span class="field-hint">Public ZEX Call gateway address. Each user adds their own SIP account below and gets a private line. No shared password.</span></label>
           <div class="actions-row" style="margin-top:4px">
-            <button class="btn soft" id="saveGateway"><span class="ic" data-icon="check"></span>Save gateway</button>
-            <button class="btn" id="addGatewayLine"><span class="ic" data-icon="plus"></span>Add gateway line</button>
-          </div>
-          <h4 style="margin:18px 0 6px">Public gateway: use your own SIP account</h4>
-          <p class="hint">No provider WSS needed. Enter your own UDP SIP account once. It is sent over HTTPS to your ZEX Call gateway, stored encrypted there, and the gateway registers it for you. You get your own private gateway line, nobody shares your password or your line. Delete the account here and revoke it on the gateway any time.</p>
-          <div class="form-grid">
-            <label class="f">Provider server<input id="pg-host" placeholder="sip.provider.com" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
-            <label class="f">Provider port<input id="pg-port" inputmode="numeric" placeholder="5060" autocomplete="off"></label>
-            <label class="f">SIP username<input id="pg-user" placeholder="0961XXXXXXX" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
-            <label class="f">SIP password<input id="pg-pass" type="password" autocomplete="off" placeholder="Provider password"></label>
-            <label class="f">Caller ID<input id="pg-caller" placeholder="Your number" autocomplete="off"></label>
-          </div>
-          <div class="auth-error" id="pgError" role="alert"></div>
-          <div class="actions-row" style="margin-top:4px">
-            <button class="btn" id="createPublicLine"><span class="ic" data-icon="plus"></span>Create my gateway line</button>
+            <button class="btn" data-go="gateway"><span class="ic" data-icon="globe"></span>Open gateway setup</button>
           </div>
           <div id="networkInfo"></div></div>
       </div>
@@ -582,7 +658,6 @@ label.f input,label.f select,label.f textarea{border-radius:16px;padding:15px 17
   <button type="button" class="modal-close" data-close="moreDialog" aria-label="Close"><span class="ic" data-icon="x"></span></button></div>
   <p class="hint">Everything else in ZEX Call.</p>
   <div id="moreList"></div>
-  <button class="more-row" data-logout><span class="ic" data-icon="lock"></span><span>Log out<small>Lock the web phone</small></span><span class="ic chev" data-icon="chevR"></span></button>
 </div></dialog>
 
 <script>/* JsSIP 3.10.1 bundled locally, MIT license. No CDN dependency. */
@@ -671,22 +746,22 @@ const ICONS={
  phone:'<path d="M5.5 3.5h3.6l1.7 4.6-2.3 1.8a13.5 13.5 0 0 0 5.6 5.6l1.8-2.3 4.6 1.7v3.6a2 2 0 0 1-2.1 2A17.5 17.5 0 0 1 3.5 5.6a2 2 0 0 1 2-2.1z"/>',
  phoneDown:'<path d="M5.5 3.5h3.6l1.7 4.6-2.3 1.8a13.5 13.5 0 0 0 5.6 5.6l1.8-2.3 4.6 1.7v3.6a2 2 0 0 1-2.1 2A17.5 17.5 0 0 1 3.5 5.6a2 2 0 0 1 2-2.1z" transform="rotate(135 12 12)"/>',
  video:'<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/>',
- accounts:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.8 16.2c.6-1.5 1.5-2.2 2.7-2.2s2.1.7 2.7 2.2M14.5 9.5h4M14.5 13h4"/>',
+ accounts:'<rect x="2.8" y="5" width="18.4" height="14" rx="2.5"/><circle cx="8.3" cy="10.8" r="2.3"/><path d="M5.4 16.4c.7-1.7 1.7-2.5 2.9-2.5s2.2.8 2.9 2.5M14.8 9.5h3.8M14.8 13h3.8"/>',
  contacts:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.9-3.4 3.6-5 7-5s6.1 1.6 7 5"/>',
- history:'<path d="M4 5v5h5"/><path d="M4.6 10a8 8 0 1 1-.4 4.5"/><path d="M12 8v4.4l3 1.8"/>',
+ history:'<path d="M3.5 12a8.5 8.5 0 1 1 2.5 6"/><path d="M3.5 12H8M3.5 12V7.5"/><path d="M12 7.5V12l3.2 2"/>',
  messages:'<path d="M20 15.5a2.5 2.5 0 0 1-2.5 2.5H8l-4.5 3.5v-14A2.5 2.5 0 0 1 6 5h11.5A2.5 2.5 0 0 1 20 7.5z"/><path d="M7.5 10h9M7.5 13.5h5.5"/>',
  team:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.2 19.5c.8-3 3-4.5 5.8-4.5s5 1.5 5.8 4.5"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.8 15.3c1.7.7 2.7 2 3.2 4.2"/>',
- settings:'<path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h11M19.5 17H20"/><circle cx="15" cy="7" r="2.3"/><circle cx="9.5" cy="12" r="2.3"/><circle cx="17" cy="17" r="2.3"/>',
- more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+ settings:'<path d="M4 7h6M16 7h4M4 12h2M12 12h8M4 17h9M19 17h1"/><circle cx="13" cy="7" r="2.4" fill="#fff"/><circle cx="9" cy="12" r="2.4" fill="#fff"/><circle cx="16" cy="17" r="2.4" fill="#fff"/>',
+ more:'<circle class="fill" cx="5" cy="12" r="1.9"/><circle class="fill" cx="12" cy="12" r="1.9"/><circle class="fill" cx="19" cy="12" r="1.9"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',
  backspace:'<path d="M9 5h10.5A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5H9L3 12z"/><path d="m12 9.5 5 5M17 9.5l-5 5"/>',
  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
  hold:'<path d="M9 5v14M15 5v14"/>',
  speaker:'<path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9.5a3.6 3.6 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/>',
- keypad:'<circle cx="6" cy="6" r="1.4"/><circle cx="12" cy="6" r="1.4"/><circle cx="18" cy="6" r="1.4"/><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/><circle cx="6" cy="18" r="1.4"/><circle cx="12" cy="18" r="1.4"/><circle cx="18" cy="18" r="1.4"/>',
+ keypad:'<circle class="fill" cx="6" cy="6" r="1.8"/><circle class="fill" cx="12" cy="6" r="1.8"/><circle class="fill" cx="18" cy="6" r="1.8"/><circle class="fill" cx="6" cy="12" r="1.8"/><circle class="fill" cx="12" cy="12" r="1.8"/><circle class="fill" cx="18" cy="12" r="1.8"/><circle class="fill" cx="6" cy="18" r="1.8"/><circle class="fill" cx="12" cy="18" r="1.8"/><circle class="fill" cx="18" cy="18" r="1.8"/>',
  transfer:'<path d="M4 8h13M13.5 4.5 17 8l-3.5 3.5M20 16H7M10.5 12.5 7 16l3.5 3.5"/>',
  star:'<path d="m12 3.8 2.5 5.2 5.7.7-4.2 4 1.1 5.6L12 16.6l-5.1 2.7L8 13.7l-4.2-4 5.7-.7z"/>',
- signal:'<path d="M4.5 19.5v-3M9.2 19.5v-6.5M13.8 19.5v-10M18.5 19.5v-14"/>',
+ signal:'<path d="M5 20v-4M9.7 20V12M14.3 20V8M19 20V4.5"/>',
  search:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/>',
  edit:'<path d="M14.5 5.5 18.5 9.5 8 20H4v-4z"/><path d="m12.8 7.2 4 4"/>',
  trash:'<path d="M4.5 6.5h15M9.5 6V4.5A1.5 1.5 0 0 1 11 3h2a1.5 1.5 0 0 1 1.5 1.5V6M6.5 6.5l1 13a1.5 1.5 0 0 0 1.5 1.4h6A1.5 1.5 0 0 0 16.5 19.5l1-13M10 10.5v6M14 10.5v6"/>',
@@ -710,7 +785,7 @@ const ICONS={
  moon:'<path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5z"/>',
  refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5"/>'
 };
-function icon(name){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||""}</svg>`}
+function icon(name){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||""}</svg>`}
 function paintIcons(root){(root||document).querySelectorAll("[data-icon]").forEach(el=>{el.innerHTML=icon(el.dataset.icon)})}
 /* Storage: everything stays in this browser. Registration state is never stored. */
 const store={get(k,d){try{const v=localStorage.getItem("zexcall."+k);return v?JSON.parse(v):d}catch(e){return d}},
@@ -726,8 +801,8 @@ let activeId=store.get("activeId",null);
 if(!accounts.some(a=>a.id===activeId))activeId=accounts[0]?accounts[0].id:null;
 /* Live registration state, in memory only: idle | registering | registered | failed */
 let reg={state:"idle",error:"",accountId:null};
-let ua=null, session=null, callTimer=null, callSeconds=0, currentCall=null, regTimeout=null, jssipPromise=null;
-const VIEWS=[["dialer","Dialer","Call any number or SIP address.","phone"],["accounts","SIP Accounts","Many lines, one active line.","accounts"],
+let ua=null, session=null, callTimer=null, callSeconds=0, currentCall=null, regTimeout=null, jssipPromise=null, autoRetryTimer=null;
+const VIEWS=[["dialer","Dialer","Call any number or SIP address.","phone"],["gateway","Gateway","Web calling for UDP SIP accounts.","globe"],["accounts","SIP Accounts","Many lines, one active line.","accounts"],
  ["contacts","Contacts","People and extensions.","contacts"],["history","History","Recent calls.","history"],
  ["messages","Messages","SIP messages and drafts.","messages"],["team","Team","Extensions and what needs a PBX.","team"],
  ["settings","Settings","Call behaviour, security and network.","settings"]];
@@ -739,10 +814,10 @@ function isRegistered(){return reg.state==="registered"&&reg.accountId===activeI
 /* Navigation */
 function buildNav(){
   $("#sideNav").innerHTML=VIEWS.map(([id,label,,ic])=>`<button data-view="${id}"><span class="ic">${icon(ic)}</span>${label}</button>`).join("");
-  const bottom=[["dialer","Dialer","phone"],["accounts","Accounts","accounts"],["contacts","Contacts","contacts"],["history","History","history"]];
+  const bottom=[["dialer","Dialer","phone"],["gateway","Gateway","globe"],["accounts","Accounts","accounts"],["contacts","Contacts","contacts"]];
   $("#bottomNav").innerHTML=bottom.map(([id,label,ic])=>`<button data-view="${id}"><span class="ic">${icon(ic)}</span><span class="lbl">${label}</span></button>`).join("")
     +`<button id="moreBtn"><span class="ic">${icon("more")}</span><span class="lbl">More</span></button>`;
-  $("#moreList").innerHTML=[["messages","Messages","SIP messages and drafts","messages"],["team","Team","Extensions and PBX features","team"],["settings","Settings","Call behaviour, security, network","settings"]]
+  $("#moreList").innerHTML=[["history","History","Recent calls","history"],["messages","Messages","SIP messages and drafts","messages"],["team","Team","Extensions and PBX features","team"],["settings","Settings","Call behaviour, security, network","settings"]]
     .map(([id,label,sub,ic])=>`<button class="more-row" data-more="${id}"><span class="ic">${icon(ic)}</span><span>${label}<small>${sub}</small></span><span class="ic chev">${icon("chevR")}</span></button>`).join("");
   $$("[data-view]").forEach(b=>b.onclick=()=>go(b.dataset.view));
   $$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -754,7 +829,7 @@ function go(id){
   currentView=id;
   $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+id));
   $$("[data-view]").forEach(b=>{const on=b.dataset.view===id;b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
-  const mb=$("#moreBtn");if(mb)mb.classList.toggle("active",["messages","team","settings"].includes(id));
+  const mb=$("#moreBtn");if(mb)mb.classList.toggle("active",["history","messages","team","settings"].includes(id));
   const v=VIEWS.find(x=>x[0]===id);if(v){$("#pageTitle").textContent=v[1];$("#pageSub").textContent=v[2]}
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -794,15 +869,17 @@ function showCallUI(name,state){
 function normalizeDial(t){t=String(t||"").trim();if(t.includes("@"))return t;let d=t.replace(/[^0-9*#]/g,"");if(d.startsWith("00"))d=d.slice(2);if(/^01[3-9][0-9]{8}$/.test(d))d="88"+d;return d}
 function startCall(video,preset){
   const target=(preset||$("#dialInput").value).trim();
-  if(!target){toast("Enter a number first.");$("#dialInput").focus();return}
   if(currentCall){toast("A call is already in progress. End it first.");return}
   if(settings.dnd){toast("Do not disturb is on. Turn it off in Settings to call.");return}
   const acc=activeAccount();
-  if(!acc){toast("Add a SIP account first, then register it to call.");go("accounts");return}
+  if(!acc){toast("Call is not ready yet. Connect your line through the gateway first.");go("gateway");return}
   if(!isRegistered()){
-    toast(reg.state==="registering"?"Your line is still registering. Wait a moment, then call.":"Your line is not registered, so the call cannot start. Register it here first.");
-    go("accounts");flashAccount(acc.id);return;
+    if(reg.state==="registering"){toast("Your line is registering. Wait for the green Ready to call sign, then press Call.");return}
+    if(!acc.wss){toast("This is a UDP account. A browser cannot call on UDP. The gateway server must be running, then register through it.");go("gateway");return}
+    toast("Your line is not registered yet. Registering it now, wait for the green Ready sign.");
+    registerAccount(acc);return;
   }
+  if(!target){toast("Enter a number first.");$("#dialInput").focus();return}
   const contact=contacts.find(c=>c.number===target);
   currentCall={target,name:contact?contact.name:target,video:!!video,live:true,direction:"Outgoing",connected:false};
   showCallUI(currentCall.name,(video?"Video calling ":"Calling ")+target+" ...");
@@ -908,7 +985,7 @@ function friendlyCause(c){
 function lineStatus(){
   const acc=activeAccount();
   if(!acc)return{label:"No SIP account",dot:"off",chip:"grey",chipText:"No account",
-    hint:"Add a SIP account with a WSS server to register and call."};
+    hint:"Open Gateway setup to connect your line and call from the web."};
   if(reg.accountId===acc.id&&reg.state==="registered")return{label:"Registered",dot:"on",chip:"green",chipText:"Registered",
     hint:acc.name+" is registered. Calls and messages go through "+acc.server+"."};
   if(reg.accountId===acc.id&&reg.state==="registering")return{label:"Registering...",dot:"pulse",chip:"amber",chipText:"Registering",
@@ -916,7 +993,7 @@ function lineStatus(){
   if(reg.accountId===acc.id&&reg.state==="failed")return{label:"Registration failed",dot:"err",chip:"red",chipText:"Failed",
     hint:reg.error||"Registration failed. Check the account details and try again."};
   return{label:"Not registered",dot:"off",chip:"grey",chipText:"Not registered",
-    hint:acc.wss?"Press Register on "+acc.name+" to go live.":"UDP needs the gateway for web calling."};
+    hint:acc.wss?"Press Register on "+acc.name+" to go live.":"UDP needs the gateway for web calling. Open Gateway setup."};
 }
 function accountStatus(a){
   const isActive=a.id===activeId;
@@ -948,7 +1025,7 @@ function renderAccounts(){
           ${isActive?'<span class="chip">Active line</span>':""}
           <span class="chip ${st.chip}"><span class="dot ${st.dot}"></span>${st.chipText}</span>
         </div>
-        <p class="acc-meta">Transport ${esc(a.transport||"WSS")}${a.wss?" · WSS saved":" · UDP only: gateway needed for web"}${a.callerid?" · Caller ID "+esc(a.callerid):""}${a.display?" · Shows as "+esc(a.display):""}</p>
+        <p class="acc-meta">${a.mode==="gateway"?"Via ZEX Gateway · ":""}Transport ${esc(a.transport||"WSS")}${a.wss?" · WSS saved":" · UDP only: gateway needed for web"}${a.callerid?" · Caller ID "+esc(a.callerid):""}${a.display?" · Shows as "+esc(a.display):""}</p>
         <p class="acc-note ${st.note[0]}"><span class="ic">${icon(st.note[1])}</span><span>${esc(st.note[2])}</span></p>
         <div class="acc-actions">
           ${isActive
@@ -984,7 +1061,58 @@ function renderAccounts(){
   $("#regText").textContent=s.label;$("#regHint").textContent=s.hint;
   $("#regDot").className="dot "+s.dot;
   $("#regTextM").textContent=s.label;$("#regDotM").className="dot "+s.dot;
-  renderStats();
+  renderStats();renderGateway();renderCallReady();
+}
+function renderCallReady(){
+  const box=$("#callReady");if(!box)return;
+  const acc=activeAccount();
+  const callBtn=$("#callBtn"),videoBtn=$("#videoBtn");
+  let kind="",ic="phone",title="",text="",actions="";
+  if(!acc){
+    kind="err";ic="alert";title="Call is not ready yet";
+    text="No SIP account is connected. A web page cannot call by itself: connect your line through the gateway, register it, and this sign turns green. Then call works.";
+    actions=`<button class="btn small" data-ready-go="gateway"><span class="ic">${icon("globe")}</span>Gateway setup</button>
+             <button class="btn ghost small" data-ready-go="accounts"><span class="ic">${icon("plus")}</span>Add SIP account</button>`;
+  }else if(reg.state==="registered"&&reg.accountId===acc.id){
+    kind="ok";ic="check";title="Ready to call";
+    text=acc.name+" is registered. Dial a number below and press the green Call button. Incoming calls ring here while this page stays open.";
+    actions=`<button class="btn ghost small" id="readyRefresh"><span class="ic">${icon("refresh")}</span>Refresh line</button>`;
+  }else if(reg.state==="registering"&&reg.accountId===acc.id){
+    kind="warn";ic="refresh";title="Registering your line...";
+    text="Connecting "+acc.name+" to "+acc.wss+". Wait a few seconds. When this sign turns green and says Ready to call, press Call.";
+    actions=`<button class="btn small" disabled><span class="spinner"></span>Registering...</button>`;
+  }else if(!acc.wss){
+    kind="err";ic="alert";title="Call is not ready: UDP account";
+    text=acc.name+" is a UDP account ("+acc.user+"@"+acc.server+"). Browsers cannot speak UDP, so this account can never register or call from a web page directly. It calls only through the ZEX Gateway server: once that server is running, connect it in Gateway setup, register, and this sign turns green.";
+    actions=`<button class="btn small" data-ready-go="gateway"><span class="ic">${icon("globe")}</span>Open gateway setup</button>`;
+  }else if(reg.state==="failed"&&reg.accountId===acc.id){
+    kind="err";ic="alert";title="Call is not ready: registration failed";
+    text=(reg.error||"Registration failed.")+" The page retries by itself every 30 seconds while it stays open.";
+    actions=`<button class="btn small" id="readyRetry"><span class="ic">${icon("refresh")}</span>Retry register now</button>
+             <button class="btn ghost small" data-ready-go="gateway"><span class="ic">${icon("globe")}</span>Gateway setup</button>`;
+  }else{
+    kind="warn";ic="signal";title="Call is not ready: line offline";
+    text=acc.name+" is saved but not registered. Press Register now and wait for the green Ready to call sign.";
+    actions=`<button class="btn small" id="readyRetry"><span class="ic">${icon("signal")}</span>Register now</button>`;
+  }
+  box.className="call-ready "+kind;
+  box.innerHTML=`<span class="cr-ic"><span class="ic">${icon(ic)}</span></span>
+    <div class="grow"><b>${esc(title)}</b><p>${esc(text)}</p></div>
+    <div class="cr-actions">${actions}</div>`;
+  box.querySelectorAll("[data-ready-go]").forEach(b=>b.onclick=()=>go(b.dataset.readyGo));
+  const retry=$("#readyRetry");if(retry)retry.onclick=()=>{const a=activeAccount();if(a)registerAccount(a)};
+  const refresh=$("#readyRefresh");if(refresh)refresh.onclick=()=>{const a=activeAccount();if(a)registerAccount(a)};
+  const ready=!!acc&&reg.state==="registered"&&reg.accountId===acc.id;
+  const connecting=!!acc&&reg.state==="registering"&&reg.accountId===acc.id;
+  if(callBtn){
+    callBtn.classList.toggle("not-ready",!ready&&!connecting);
+    callBtn.classList.toggle("registering",connecting);
+    $("#callBtnText").textContent=ready?"Call":connecting?"Registering...":"Register to call";
+  }
+  if(videoBtn){
+    videoBtn.classList.toggle("not-ready",!ready&&!connecting);
+    $("#videoBtnText").textContent=ready?"Video":"Video";
+  }
 }
 function renderStats(){
   const acc=activeAccount();
@@ -997,8 +1125,15 @@ function flashAccount(id){
   if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}
 }
 function saveAccounts(){store.set("accounts",accounts.map(({registered,...a})=>a));store.set("activeId",activeId)}
+function scheduleAutoRetry(accId){
+  clearTimeout(autoRetryTimer);
+  autoRetryTimer=setTimeout(()=>{
+    const acc=accounts.find(a=>a.id===accId);
+    if(acc&&acc.wss&&activeId===accId&&reg.state==="failed"&&!currentCall)registerAccount(acc,{silent:true,auto:true});
+  },30000);
+}
 function stopUA(){
-  clearTimeout(regTimeout);
+  clearTimeout(regTimeout);clearTimeout(autoRetryTimer);
   if(session){try{session.terminate()}catch(e){}session=null}
   if(ua){try{ua.stop()}catch(e){}ua=null}
   reg={state:"idle",error:"",accountId:null};
@@ -1052,7 +1187,8 @@ async function registerAccount(acc,opts){
       if(reg.state==="registering"&&reg.accountId===acc.id){
         stopUA();
         reg={state:"failed",accountId:acc.id,error:"No answer from "+acc.wss+" within 15 seconds. Check the WSS address and port, and that WebSocket is switched on at the PBX or provider."};
-        renderAccounts();toast("Registration timed out. Check the WSS server address.");
+        renderAccounts();scheduleAutoRetry(acc.id);
+        if(!(opts&&opts.auto))toast("Registration timed out. Check the WSS server address.");
       }
     },15000);
     ua.on("registered",()=>{
@@ -1066,12 +1202,13 @@ async function registerAccount(acc,opts){
     ua.on("registrationFailed",e=>{
       clearTimeout(regTimeout);
       reg={state:"failed",accountId:acc.id,error:"Registration failed: "+friendlyCause(e&&e.cause)+". Check username, password, server and WSS address, then retry."};
-      renderAccounts();toast("Registration failed. See the account card for the reason.");
+      renderAccounts();scheduleAutoRetry(acc.id);
+      if(!(opts&&opts.auto))toast("Registration failed. See the account card for the reason.");
     });
     ua.on("disconnected",()=>{
       if(reg.state==="registered"){
-        reg={state:"failed",accountId:acc.id,error:"Connection to the WSS server dropped. Press Retry register to reconnect."};
-        renderAccounts();
+        reg={state:"failed",accountId:acc.id,error:"Connection to the WSS server dropped. Retrying by itself, or press Retry register now."};
+        renderAccounts();scheduleAutoRetry(acc.id);
       }
     });
     ua.on("newRTCSession",e=>{
@@ -1153,7 +1290,8 @@ function readAccountForm(){
   let server=normalizeServer($("#f-server").value);
   if(user.includes("@")){const parts=user.split("@");user=parts[0];if(!server)server=normalizeServer(parts.slice(1).join("@"))}
   const wssNorm=normalizeWss($("#f-wss").value);
-  const data={id,name:$("#f-name").value.trim(),display:$("#f-display").value.trim(),user,
+  const existing=accounts.find(a=>a.id===id);
+  const data={id,mode:existing?existing.mode||"direct":"direct",name:$("#f-name").value.trim(),display:$("#f-display").value.trim(),user,
     pass:$("#f-pass").value,server,wss:wssNorm.value,proxy:$("#f-proxy").value.trim(),
     port:$("#f-port").value.trim(),transport:$("#f-transport").value,callerid:$("#f-callerid").value.trim()};
   if(!data.name)data.name=data.user?data.user+" line":"SIP account";
@@ -1288,16 +1426,18 @@ const SETTING_GROUPS={
 function renderSettings(){
   for(const[el,items]of Object.entries(SETTING_GROUPS)){
     $("#"+el).innerHTML=items.map(([k,t,s,ic])=>`
-      <div class="switch-row"><span class="ic" style="color:var(--pink);width:24px;height:24px">${icon(ic)}</span>
+      <div class="switch-row ${settings[k]?"is-on":""}"><span class="sw-ic"><span class="ic">${icon(ic)}</span></span>
         <div class="grow"><b>${t}</b><span>${s}</span></div>
-        <button class="sw ${settings[k]?"on":""}" data-set="${k}" role="switch" aria-checked="${!!settings[k]}" aria-label="${t}"></button></div>`).join("");
+        <span class="sw-wrap"><button class="sw ${settings[k]?"on":""}" data-set="${k}" role="switch" aria-checked="${!!settings[k]}" aria-label="${t}"></button>
+        <span class="sw-state">${settings[k]?"On":"Off"}</span></span></div>`).join("");
   }
   $$("[data-set]").forEach(b=>b.onclick=()=>{
     const k=b.dataset.set;settings[k]=!settings[k];store.set("settings",settings);
     b.classList.toggle("on",settings[k]);b.setAttribute("aria-checked",settings[k]);
+    const row=b.closest(".switch-row");row.classList.toggle("is-on",settings[k]);
+    row.querySelector(".sw-state").textContent=settings[k]?"On":"Off";
     toast("Setting saved.");
   });
-  const gw=$("#gatewayWss");if(gw&&document.activeElement!==gw)gw.value=settings.gatewayWss||"";
   const codecs=[["Opus","HD voice, best quality on WebRTC"],["G.722","HD wideband, when the PBX offers it"],["G.711 u-law","Standard phone quality"],["G.711 a-law","Standard phone quality"]];
   $("#codecList").innerHTML=codecs.map(([n,s],i)=>`
     <div class="row"><span class="chip">${i+1}</span><div class="grow"><b>${n}</b><span>${s}</span></div></div>`).join("");
@@ -1307,7 +1447,7 @@ function renderSettings(){
     ["info","Stored in this browser","Accounts, including passwords, contacts, history and settings live in this browser's local storage. Anyone with this browser profile can read them, so use Clear all saved data on shared computers."]
   ].map(([ic,t,s])=>`<div class="info-row"><span class="ic">${icon(ic)}</span><div><b>${t}</b><span>${s}</span></div></div>`).join("");
   $("#networkInfo").innerHTML=[
-    ["signal","WSS only, gateway for UDP","Browsers cannot send plain UDP, TCP or TLS SIP. Use a provider WSS endpoint, or your own ZEX Call gateway above: it holds the UDP account on the server and this page registers to the gateway over WSS."],
+    ["signal","WSS only, gateway for UDP","Browsers cannot send plain UDP, TCP or TLS SIP. Use a provider WSS endpoint, or the ZEX Gateway page: the gateway holds the UDP account on its server and this page registers to it over WSS."],
     ["globe","Outbound proxy","Saved with each account for reference. The browser connects to the WSS server directly."]
   ].map(([ic,t,s])=>`<div class="info-row"><span class="ic">${icon(ic)}</span><div><b>${t}</b><span>${s}</span></div></div>`).join("");
 }
@@ -1318,88 +1458,6 @@ function confirmAction(title,text,yesText,cb){
   $("#confirmYesText").textContent=yesText;confirmCallback=cb;
   $("#confirmDialog").showModal();
 }
-/* Admin login: first-run creation, salted PBKDF2 hash in this browser only.
-   Static site, so this is a client-side gate, not server security. */
-function getAdmin(){return store.get("admin",null)}
-function b64(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes)))}
-function unb64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
-async function hashPassword(pass,saltB64,iterations){
-  const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveBits"]);
-  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:unb64(saltB64),iterations,hash:"SHA-256"},key,256);
-  return b64(bits);
-}
-function authError(msg){const e=$("#authError");e.textContent=msg;e.classList.toggle("show",!!msg)}
-function sessionValid(){
-  try{
-    const s=JSON.parse(sessionStorage.getItem("zexcall.session")||"null"),adm=getAdmin();
-    return !!(s&&adm&&s.user===adm.user&&Date.now()-s.at<12*60*60*1000);
-  }catch(e){return false}
-}
-function enterApp(){
-  document.body.classList.remove("locked");
-  $("#authWrap").hidden=true;
-  startApp();
-}
-function logout(){
-  try{stopUA()}catch(e){}
-  try{sessionStorage.removeItem("zexcall.session")}catch(e){}
-  location.reload();
-}
-function setupAuth(){
-  const adm=getAdmin(),creating=!adm;
-  $("#authTitle").textContent=creating?"Create admin login":"Admin login";
-  $("#authSub").textContent=creating
-    ?"First visit: create the admin username and password for this web phone. You will use it every time you open this page in this browser."
-    :"Sign in to open the web phone.";
-  $("#authPass2Wrap").hidden=!creating;
-  $("#authPass").autocomplete=creating?"new-password":"current-password";
-  $("#authPassHint").textContent=creating?"At least 8 characters. Longer is stronger. There is no password recovery on a static site, so keep it safe.":"";
-  $("#authSubmitText").textContent=creating?"Create admin and enter":"Sign in";
-  if(adm)$("#authUser").value=adm.user;
-  if(!window.crypto||!crypto.subtle){
-    authError("Secure login needs HTTPS (or localhost). Open https://www.sip.zexibo.com and try again.");
-    $("#authSubmit").disabled=true;return;
-  }
-  if(sessionValid()){enterApp();return}
-  setTimeout(()=>$(creating?"#authUser":"#authPass").focus(),80);
-  $("#authTogglePass").onclick=()=>{
-    const inp=$("#authPass"),show=inp.type==="password";
-    inp.type=show?"text":"password";
-    $("#authTogglePass").innerHTML=`<span class="ic">${icon(show?"eyeOff":"eye")}</span>`;
-    inp.focus();
-  };
-  $("#authForm").addEventListener("submit",async e=>{
-    e.preventDefault();authError("");
-    const user=$("#authUser").value.trim(),pass=$("#authPass").value;
-    const btn=$("#authSubmit");btn.disabled=true;
-    try{
-      if(creating){
-        if(user.length<3||/\s/.test(user))return authError("Username needs at least 3 characters and no spaces.");
-        if(pass.length<8)return authError("Password needs at least 8 characters.");
-        if(pass!==$("#authPass2").value)return authError("The two passwords do not match. Type them again.");
-        const salt=b64(crypto.getRandomValues(new Uint8Array(16)));
-        const iterations=210000;
-        const hash=await hashPassword(pass,salt,iterations);
-        store.set("admin",{user,salt,hash,iterations,created:new Date().toISOString()});
-      }else{
-        const att=store.get("authAttempts",{count:0,until:0});
-        if(att.until>Date.now())return authError("Too many wrong tries. Wait "+Math.ceil((att.until-Date.now())/1000)+" seconds and try again.");
-        const hash=await hashPassword(pass,adm.salt,adm.iterations);
-        if(user!==adm.user||hash!==adm.hash){
-          att.count=(att.count||0)+1;
-          if(att.count>=5){att.until=Date.now()+30000;att.count=0}
-          store.set("authAttempts",att);
-          return authError("Wrong username or password.");
-        }
-        store.set("authAttempts",{count:0,until:0});
-      }
-      const token=b64(crypto.getRandomValues(new Uint8Array(18)));
-      try{sessionStorage.setItem("zexcall.session",JSON.stringify({user,at:Date.now(),token}))}catch(err){}
-      enterApp();
-      toast(creating?"Admin login created. Welcome to ZEX Call.":"Welcome back.");
-    }finally{btn.disabled=false}
-  });
-}
 /* Wire up */
 paintIcons();
 let appStarted=false;
@@ -1407,7 +1465,6 @@ function startApp(){
   if(appStarted)return;appStarted=true;
   buildNav();buildKeys();buildControls();
   renderAccounts();renderContacts();renderHistory();renderInbox();renderSettings();go("dialer");
-  const adm=getAdmin();if(adm)$("#adminUserLabel").textContent=adm.user;
   if(activeAccount()&&activeAccount().wss)setTimeout(()=>registerAccount(activeAccount(),{silent:true}),400);
   loadJsSIP();
 }
@@ -1423,39 +1480,126 @@ $("#togglePass").onclick=()=>{
   $("#togglePass").setAttribute("aria-label",show?"Hide password":"Show password");
   inp.focus();
 };
-$("#saveGateway").onclick=()=>{
-  const n=normalizeWss($("#gatewayWss").value);
-  settings.gatewayWss=n.value;store.set("settings",settings);
-  $("#gatewayWss").value=n.value;
-  toast(n.value?"Gateway saved. Now tap Add gateway line.":"Gateway cleared.");
+/* Gateway: public web calling for UDP accounts */
+function gatewayAccount(){return accounts.find(a=>a.mode==="gateway")||accounts.find(a=>settings.gatewayWss&&a.wss===settings.gatewayWss)||null}
+function gwSetStatus(kind,ic,text){
+  const box=$("#gwStatus");if(!box)return;
+  box.className="gw-status"+(kind?" "+kind:"");
+  box.innerHTML=`<span class="ic">${icon(ic)}</span><span>${esc(text)}</span>`;
+}
+function renderGateway(){
+  const line=$("#gwLine");if(!line)return;
+  const gw=gatewayAccount(),acc=activeAccount(),s=lineStatus();
+  const banner=$("#gwBannerText");
+  if(banner)banner.textContent=gw
+    ?(gw.id===activeId?"Gateway line "+gw.name+": "+s.chipText+". Calls from the Dialer go through the gateway.":"Gateway line "+gw.name+" is saved. Make it the active line to call through it.")
+    :"UDP account? Connect it through the ZEX Gateway and call from this browser.";
+  const wssPre=$("#gw-wss");
+  if(wssPre&&document.activeElement!==wssPre&&!wssPre.value)wssPre.value=settings.gatewayWss||"";
+  const userPre=$("#gw-user");
+  if(userPre&&document.activeElement!==userPre&&!userPre.value)userPre.value="zexweb";
+  if(!gw){
+    line.innerHTML=`<div class="row"><span class="dot off"></span><div class="grow"><b>No gateway line yet</b><span>Connect on the left and your line appears here.</span></div><span class="chip grey">Not connected</span></div>`;
+    return;
+  }
+  const isActive=gw.id===activeId;
+  line.innerHTML=`<div class="row"><span class="dot ${isActive?s.dot:"off"}"></span>
+    <div class="grow"><b>${esc(gw.name)}</b><span>${esc(gw.user)}@${esc(gw.server)} · via gateway</span></div>
+    <span class="chip ${isActive?s.chip:"grey"}">${isActive?s.chipText:"Not active"}</span></div>
+    ${isActive?"":`<div class="actions-row"><button class="btn small" id="gwUseLine"><span class="ic">${icon("play")}</span>Use gateway line</button></div>`}`;
+  const use=$("#gwUseLine");if(use)use.onclick=()=>useLine(gw.id);
+  if(isActive){
+    if(reg.state==="registered")gwSetStatus("ok","check","Registered through the gateway. Open the Dialer and call any number. Incoming calls ring here while this page stays open.");
+    else if(reg.state==="registering")gwSetStatus("warn","refresh","Registering with the gateway... this can take a few seconds.");
+    else if(reg.state==="failed")gwSetStatus("err","alert",reg.error||"Registration failed. Check the gateway address, username and password, then try again.");
+  }
+  const wssIn=$("#gw-wss");
+  if(wssIn&&document.activeElement!==wssIn&&!wssIn.value)wssIn.value=settings.gatewayWss||gw.wss||"";
+  const userIn=$("#gw-user");
+  if(userIn&&document.activeElement!==userIn&&!userIn.value)userIn.value=gw.user||"zexweb";
+  const nameIn=$("#gw-name");
+  if(nameIn&&document.activeElement!==nameIn&&!nameIn.value)nameIn.value=gw.name||"";
+}
+function readGatewayForm(){
+  const n=normalizeWss($("#gw-wss").value);
+  const user=$("#gw-user").value.trim()||"zexweb";
+  const pass=$("#gw-pass").value;
+  let ok=true,host="";
+  if(!n.value){setError("gw-wss","e-gw-wss","Gateway address is needed, like wss://gw.sip.zexibo.com/ws.");ok=false}
+  else{
+    try{const u=new URL(n.value);host=u.hostname;
+      if(u.protocol!=="wss:"&&!(u.protocol==="ws:"&&["localhost","127.0.0.1"].includes(host))){setError("gw-wss","e-gw-wss","Use wss:// (secure). Browsers block plain ws:// on HTTPS pages.");ok=false}
+      else if(!validHost(host)&&host!=="localhost"){setError("gw-wss","e-gw-wss","That gateway address needs a real host name.");ok=false}
+      else setError("gw-wss","e-gw-wss","");
+    }catch(e){setError("gw-wss","e-gw-wss","That gateway address does not look right.");ok=false}
+  }
+  if(/[\s@]/.test(user)){setError("gw-user","e-gw-user","Username cannot contain spaces or @.");ok=false}else setError("gw-user","e-gw-user","");
+  return{ok,wss:n.value,note:n.note,user,pass,host,name:$("#gw-name").value.trim()||"Gateway line"};
+}
+$("#gwTest").onclick=()=>{
+  const f=readGatewayForm();if(!f.ok){$("#gw-wss").focus();return}
+  const btn=$("#gwTest");btn.disabled=true;
+  btn.innerHTML='<span class="spinner"></span>Testing...';
+  gwSetStatus("warn","refresh","Testing "+f.wss+" ...");
+  let done=false;
+  const finish=(kind,ic,text)=>{if(done)return;done=true;btn.disabled=false;
+    btn.innerHTML=`<span class="ic">${icon("signal")}</span>Test gateway`;gwSetStatus(kind,ic,text)};
+  try{
+    const ws=new WebSocket(f.wss,"sip");
+    const timer=setTimeout(()=>{try{ws.close()}catch(e){}
+      finish("err","alert","No answer from "+f.wss+" in 8 seconds. The gateway server may be off, or the address or port is wrong.")},8000);
+    ws.onopen=()=>{clearTimeout(timer);try{ws.close()}catch(e){}
+      finish("ok","check","Gateway is reachable at "+f.wss+". Now enter the gateway password and press Save and register.")};
+    ws.onerror=()=>{clearTimeout(timer);
+      finish("err","alert","Could not reach "+f.wss+". Check the gateway is running on its server and the address is exact.")};
+  }catch(e){finish("err","alert","Could not start the test. Check the gateway address.")}
 };
-$("#addGatewayLine").onclick=()=>{
-  const n=normalizeWss($("#gatewayWss").value||settings.gatewayWss||"");
-  if(!n.value){toast("Save your gateway WSS address first, like wss://gw.sip.zexibo.com/ws.");$("#gatewayWss").focus();return}
-  settings.gatewayWss=n.value;store.set("settings",settings);
-  openAccount(null);
-  let host="";try{host=new URL(n.value).hostname}catch(e){}
-  $("#f-name").value="Gateway line";$("#f-user").value="zexweb";
-  $("#f-server").value=host;$("#f-wss").value=n.value;$("#f-transport").value="WSS";
-  $("#wssHint").textContent="Gateway line: enter the gateway password (WEBRTC_PASS from the gateway .env), not your provider password.";
-  setTimeout(()=>$("#f-pass").focus(),80);
+$("#gwConnect").onclick=()=>{
+  const f=readGatewayForm();if(!f.ok){$("#gw-wss").focus();return}
+  if(!f.pass){setError("gw-pass","e-gw-pass","Gateway password is needed to register.");$("#gw-pass").focus();return}
+  setError("gw-pass","e-gw-pass","");
+  settings.gatewayWss=f.wss;store.set("settings",settings);
+  $("#gw-wss").value=f.wss;
+  const existing=gatewayAccount();
+  const data={id:existing?existing.id:"a"+Date.now(),mode:"gateway",name:f.name,display:existing?existing.display||"":"",
+    user:f.user,pass:f.pass,server:f.host,wss:f.wss,proxy:"",port:"",transport:"WSS",callerid:existing?existing.callerid||"":""};
+  const i=accounts.findIndex(a=>a.id===data.id);
+  if(i>=0)accounts[i]={...accounts[i],...data};else accounts.push(data);
+  stopUA();activeId=data.id;saveAccounts();renderAccounts();
+  gwSetStatus("warn","refresh","Saved. Registering with the gateway...");
+  toast("Gateway line saved. Registering now."+(f.note?" "+f.note:""));
+  registerAccount(data);
 };
-$("#createPublicLine").onclick=async()=>{
-  const n=normalizeWss($("#gatewayWss").value||settings.gatewayWss||"wss://gw.sip.zexibo.com/ws");
+$("#gwDirect").onclick=()=>openAccount(null);
+$("#gwTogglePass").onclick=()=>{
+  const inp=$("#gw-pass"),show=inp.type==="password";
+  inp.type=show?"text":"password";
+  $("#gwTogglePass").innerHTML=`<span class="ic">${icon(show?"eyeOff":"eye")}</span>`;
+  inp.focus();
+};
+$("#f-server").addEventListener("blur",()=>{
+  const server=normalizeServer($("#f-server").value);
+  if(server)$("#f-server").value=server;
+});
+
+const createPublicBtn=$("#createPublicLine");
+if(createPublicBtn)createPublicBtn.onclick=async()=>{
+  const n=normalizeWss($("#gw-wss").value||settings.gatewayWss||"wss://gw.sip.zexibo.com/ws");
   const err=$("#pgError");err.textContent="";
   const payload={provider_host:$("#pg-host").value.trim(),provider_port:+($("#pg-port").value.trim()||5060),
     username:$("#pg-user").value.trim(),password:$("#pg-pass").value,caller_id:$("#pg-caller").value.trim()};
   if(!payload.provider_host||!payload.username||!payload.password){err.textContent="Provider server, username and password are needed.";return}
-  const btn=$("#createPublicLine");btn.disabled=true;btn.textContent="Creating your line...";
+  if(!n.value){err.textContent="Enter the gateway address first, like wss://gw.sip.zexibo.com/ws.";$("#gw-wss").focus();return}
+  const btn=createPublicBtn;btn.disabled=true;btn.textContent="Creating your line...";
   try{
     const api="https://"+new URL(n.value).host+"/api/provision";
     const r=await fetch(api,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
     const d=await r.json().catch(()=>({}));
     if(!r.ok)throw new Error(d.error||"Gateway did not answer. Is the gateway server running?");
-    settings.gatewayWss=d.wss;store.set("settings",settings);$("#gatewayWss").value=d.wss;
+    settings.gatewayWss=d.wss;store.set("settings",settings);$("#gw-wss").value=d.wss;
     const acc={id:"a"+Date.now(),name:payload.username+" line",display:"",user:d.gateway_username,
       pass:d.gateway_password,server:d.server,wss:d.wss,proxy:"",port:"",transport:"WSS",
-      callerid:d.caller_id||payload.caller_id,gatewayLine:true};
+      callerid:d.caller_id||payload.caller_id,mode:"gateway",gatewayLine:true};
     accounts.push(acc);activeId=acc.id;saveAccounts();
     $("#pg-pass").value="";
     go("accounts");renderAccounts();flashAccount(acc.id);
@@ -1464,10 +1608,6 @@ $("#createPublicLine").onclick=async()=>{
   }catch(e){err.textContent=e.message}
   btn.disabled=false;btn.innerHTML=`<span class="ic">${icon("plus")}</span>Create my gateway line`;
 };
-$("#f-server").addEventListener("blur",()=>{
-  const server=normalizeServer($("#f-server").value);
-  if(server)$("#f-server").value=server;
-});
 $("#provisionBtn").onclick=()=>{
   const acc=activeAccount();
   $("#provisionCode").value=acc
@@ -1500,35 +1640,17 @@ $("#clearHistory").onclick=()=>{
   });
 };
 $("#clearAll").onclick=()=>confirmAction("Clear all saved data?",
-  "Remove every SIP account, contact, history entry, message, setting and the admin login stored in this browser? This cannot be undone, and you will create a new admin login next visit.",
+  "Remove every SIP account, contact, history entry, message and setting stored in this browser? This cannot be undone.",
   "Clear everything",()=>{
     stopUA();
     ["accounts","contacts","history","inbox","settings","activeId","admin","authAttempts"].forEach(k=>localStorage.removeItem("zexcall."+k));
     try{sessionStorage.removeItem("zexcall.session")}catch(e){}
     accounts=[];contacts=[];history=[];inbox=[];activeId=null;
-    settings={dnd:false,autoAnswer:false,stun:true};
+    settings={dnd:false,autoAnswer:false,stun:true,gatewayWss:""};
     renderAccounts();renderContacts();renderHistory();renderInbox();renderSettings();
-    toast("All saved data cleared. Reloading to create a new admin login.");setTimeout(()=>location.reload(),900);
+    toast("All saved data cleared.");go("gateway");
   });
 $("#confirmYes").onclick=()=>{$("#confirmDialog").close();if(confirmCallback)confirmCallback();confirmCallback=null};
-$$("[data-logout]").forEach(b=>b.onclick=logout);
-$("#changePassBtn").onclick=async()=>{
-  const adm=getAdmin(),err=$("#cpError");
-  const show=m=>{err.textContent=m;err.classList.toggle("show",!!m)};
-  show("");
-  if(!adm)return show("No admin login found in this browser.");
-  const cur=$("#cp-current").value,next=$("#cp-new").value,next2=$("#cp-new2").value;
-  if(next.length<8)return show("New password needs at least 8 characters.");
-  if(next!==next2)return show("The two new passwords do not match.");
-  const curHash=await hashPassword(cur,adm.salt,adm.iterations);
-  if(curHash!==adm.hash)return show("Current password is wrong.");
-  const salt=b64(crypto.getRandomValues(new Uint8Array(16)));
-  const iterations=210000;
-  const hash=await hashPassword(next,salt,iterations);
-  store.set("admin",{...adm,salt,hash,iterations});
-  $("#cp-current").value=$("#cp-new").value=$("#cp-new2").value="";
-  toast("Admin password changed. Use the new password next sign in.");
-};
 $("#exportCsv").onclick=()=>{
   if(!history.length)return toast("No calls to export yet.");
   const csv="Name,Number,When,Duration,Type,Direction\n"+history.map(h=>[h.name,h.number,h.when,h.duration,h.type,h.direction||"Outgoing"]
@@ -1558,7 +1680,11 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Backspace")$("#dialInput").value=$("#dialInput").value.slice(0,-1);
   if(e.key==="Enter"&&currentView==="dialer"&&!currentCall)startCall(false);
 });
-setupAuth();
+window.addEventListener("online",()=>{
+  const acc=activeAccount();
+  if(acc&&acc.wss&&reg.state!=="registered"&&reg.state!=="registering")registerAccount(acc,{silent:true,auto:true});
+});
+startApp();
 </script>
 </body>
 </html>
