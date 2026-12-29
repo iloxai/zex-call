@@ -1,6 +1,6 @@
 {
   "versionName": "1.0",
-  "versionCode": 14,
+  "versionCode": 15,
   "apkUrl": "https://www.sip.zexibo.com/zex-call-1.0.apk",
-  "notes": "ZEX Call 1.0 update: new Google-style History icon, proper dialer keys with big numbers and letters, cleaner spacing. Incoming and outgoing call fixes included."
+  "notes": "ZEX Call 1.0 update: incoming call rings only until you tap Answer, timer and talk start after answering, ringback stops on connect, echo reduced with earpiece-first audio."
 }
