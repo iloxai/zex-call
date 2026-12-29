@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- ZEX Call panel: this exact file (plus assets/logo.svg) is the live website panel at sip.zexibo.com. Deploy it unchanged so the panel here and the website stay identical. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -20,7 +21,7 @@
   --ink:#1d1d22; --muted:#62626e; --line:#f0d7e0; --card:#ffffff; --bg:#fff9fb;
   --green:#178a52; --green-bg:#e3f6ec; --amber:#9a5f00; --amber-bg:#fdf0dc;
   --red:#c81e1e; --red-bg:#fdecec; --grey-bg:#eeeef2; --radius:18px;
-  --shadow:0 10px 30px rgba(216,27,96,.10);
+  --shadow:none;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scrollbar-color:var(--pink) var(--pink-soft)}
@@ -29,7 +30,7 @@ button,input,select,textarea{font:inherit}
 button{cursor:pointer;border:0;background:none;color:inherit}
 button:disabled{cursor:not-allowed;opacity:.55}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid rgba(216,27,96,.5);outline-offset:2px;border-radius:8px}
+:focus-visible{outline:3px solid #D81B60;outline-offset:2px;border-radius:8px}
 .ic{display:inline-grid;place-items:center;width:20px;height:20px;flex:0 0 auto}
 .ic svg{width:100%;height:100%;display:block}
 .ic svg .fill{fill:currentColor;stroke:none}
@@ -46,7 +47,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .nav{display:flex;flex-direction:column;gap:8px}
 .nav button{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:14px;font-weight:600;color:#44434d;text-align:left;min-height:50px;transition:background .15s,color .15s}
 .nav button:hover{background:var(--pink-faint)}
-.nav button.active{background:var(--pink);color:#fff;box-shadow:var(--shadow)}
+.nav button.active{background:var(--pink);color:#fff;box-shadow:none}
 .nav .ic{width:22px;height:22px}
 .side-foot{margin-top:auto;background:var(--pink-faint);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:grid;gap:10px}
 .side-foot b{font-size:14px;display:flex;align-items:center;gap:9px}
@@ -64,7 +65,7 @@ main{padding:34px clamp(20px,4vw,48px) 120px;max-width:1180px;width:100%;margin:
 .topbar .spacer{flex:1}
 .pill{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;max-width:100%;min-height:44px}
 .pill .pill-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--pink);color:#fff;font-weight:700;padding:13px 22px;border-radius:14px;box-shadow:var(--shadow);min-height:50px;transition:background .15s,transform .1s;text-align:center}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--pink);color:#fff;font-weight:700;padding:13px 22px;border-radius:14px;box-shadow:none;min-height:50px;transition:background .15s,transform .1s;text-align:center}
 .btn:hover{background:var(--pink-dark)} .btn:active{transform:scale(.98)}
 .btn .ic{width:19px;height:19px}
 .btn.ghost{background:#fff;color:var(--pink);border:1.5px solid var(--pink);box-shadow:none}
@@ -81,7 +82,7 @@ main{padding:34px clamp(20px,4vw,48px) 120px;max-width:1180px;width:100%;margin:
 .grid{display:grid;gap:22px;min-width:0}
 .grid.cols2{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
 .grid.cols3{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 4px 18px rgba(216,27,96,.05);min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:none;min-width:0}
 .card h3{font-size:18px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
 .card h3 .ic{color:var(--pink);width:22px;height:22px}
 .card .hint{color:var(--muted);font-size:14px;margin-bottom:18px}
@@ -91,7 +92,7 @@ main{padding:34px clamp(20px,4vw,48px) 120px;max-width:1180px;width:100%;margin:
 .actions-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
 /* Dialer */
 .dial-wrap{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:26px;align-items:start}
-.display{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+.display{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:none}
 .display .who{color:var(--muted);font-size:14px;font-weight:600;text-align:center}
 .display input{width:100%;min-width:0;border:0;text-align:center;font-size:clamp(26px,7vw,38px);font-weight:700;letter-spacing:1px;padding:14px 6px;color:var(--ink);background:transparent}
 .display input::placeholder{font-size:19px;font-weight:600;letter-spacing:0;color:#b9a7ae}
@@ -103,9 +104,9 @@ main{padding:34px clamp(20px,4vw,48px) 120px;max-width:1180px;width:100%;margin:
 .key b{font-size:26px;display:block;line-height:1.1}
 .key span{font-size:11px;letter-spacing:2.5px;color:var(--muted);font-weight:700}
 .call-row{display:flex;gap:14px;margin-top:24px;align-items:stretch}
-.call-btn{flex:1;background:var(--green);color:#fff;font-size:18px;font-weight:800;padding:16px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;box-shadow:0 12px 26px rgba(23,138,82,.28)}
+.call-btn{flex:1;background:var(--green);color:#fff;font-size:18px;font-weight:800;padding:16px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;box-shadow:none}
 .call-btn .ic{width:24px;height:24px}
-.call-btn.video{background:var(--pink);box-shadow:var(--shadow);flex:0 0 auto;padding:16px 20px;font-size:16px}
+.call-btn.video{background:var(--pink);box-shadow:none;flex:0 0 auto;padding:16px 20px;font-size:16px}
 .call-btn.not-ready{background:#8e8e99;box-shadow:none}
 .call-btn.registering{background:#e08a00;box-shadow:none}
 @media(max-width:430px){.call-btn.video{padding:16px 14px}.call-btn{font-size:16px;padding:16px 10px}}
@@ -127,7 +128,7 @@ main{padding:34px clamp(20px,4vw,48px) 120px;max-width:1180px;width:100%;margin:
 .account-card:last-child{margin-bottom:0}
 .account-card.is-active{border-color:var(--pink);background:var(--pink-faint)}
 .account-card.flash{animation:flash 1.6s ease}
-@keyframes flash{0%,60%{box-shadow:0 0 0 4px rgba(216,27,96,.45)}100%{box-shadow:none}}
+@keyframes flash{0%,60%{box-shadow:none}100%{box-shadow:none}}
 .acc-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .acc-meta{color:var(--muted);font-size:13.5px;margin-top:12px;overflow-wrap:anywhere}
 .acc-note{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--pink-faint);color:#5c4a52}
@@ -136,8 +137,8 @@ main{padding:34px clamp(20px,4vw,48px) 120px;max-width:1180px;width:100%;margin:
 .acc-note.warn{background:var(--amber-bg);color:#6b4700}.acc-note.warn .ic{color:#b97a00}
 .acc-note.err{background:var(--red-bg);color:#7a1212}.acc-note.err .ic{color:var(--red)}
 .acc-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-top:16px}
-.spinner{width:17px;height:17px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite;flex:0 0 17px}
-.btn.soft .spinner,.btn.ghost .spinner{border-color:rgba(216,27,96,.3);border-top-color:var(--pink)}
+.spinner{width:17px;height:17px;border-radius:50%;border:2.5px solid #F8BBD0;border-top-color:#fff;animation:spin .7s linear infinite;flex:0 0 17px}
+.btn.soft .spinner,.btn.ghost .spinner{border-color:#F3B8CF;border-top-color:var(--pink)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .search-wrap{position:relative;margin-bottom:18px}
 .search-wrap .ic{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--pink);width:20px;height:20px;pointer-events:none}
@@ -172,10 +173,10 @@ details.advanced[open ] summary .ic{transform:rotate(180deg)}
 .switch-row .sw-ic .ic{width:22px;height:22px}
 .switch-row .grow b{display:block;font-size:15.5px}.switch-row .grow span{color:var(--muted);font-size:13.5px;display:block}
 .sw-wrap{display:grid;justify-items:center;gap:6px;flex:0 0 auto}
-.sw{width:74px;height:40px;border-radius:999px;background:#F8BBD0;position:relative;flex:0 0 auto;transition:background .2s;box-shadow:inset 0 2px 5px rgba(173,20,87,.22);padding:0;border:2px solid #F48FB1}
+.sw{width:74px;height:40px;border-radius:999px;background:#F8BBD0;position:relative;flex:0 0 auto;transition:background .2s;box-shadow:none;padding:0;border:2px solid #F48FB1}
 .sw::before{content:"OFF";position:absolute;top:50%;right:10px;transform:translateY(-50%);font-size:11px;font-weight:900;letter-spacing:.8px;color:#AD1457}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(173,20,87,.35);transition:left .2s;border:2px solid #F48FB1}
-.sw.on{background:var(--pink);border-color:var(--pink-dark);box-shadow:inset 0 2px 5px rgba(0,0,0,.18),0 8px 18px rgba(216,27,96,.32)}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:none;transition:left .2s;border:2px solid #F48FB1}
+.sw.on{background:var(--pink);border-color:var(--pink-dark);box-shadow:none}
 .sw.on::before{content:"ON";right:auto;left:12px;color:#fff}
 .sw.on::after{left:39px;border-color:#fff}
 .sw:active::after{width:34px}.sw.on:active::after{left:35px}
@@ -190,16 +191,16 @@ details.advanced[open ] summary .ic{transform:rotate(180deg)}
 .empty .ic{width:40px;height:40px;color:var(--pink);margin:0 auto 12px}
 .empty b{color:var(--ink);display:block;font-size:17px;margin-bottom:6px}
 /* In-call */
-.incall{display:none;background:var(--pink-dark);color:#fff;border-radius:26px;padding:38px 28px;text-align:center;box-shadow:var(--shadow);margin-top:26px}
+.incall{display:none;background:var(--pink-dark);color:#fff;border-radius:26px;padding:38px 28px;text-align:center;box-shadow:none;margin-top:26px}
 .incall.show{display:block}
-.incall .big-av{width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.18);border:3px solid rgba(255,255,255,.55);margin:0 auto 18px;display:grid;place-items:center;font-size:38px;font-weight:800}
+.incall .big-av{width:100px;height:100px;border-radius:50%;background:#F8BBD0;border:3px solid #F8BBD0;margin:0 auto 18px;display:grid;place-items:center;font-size:38px;font-weight:800}
 .incall h3{font-size:29px;overflow-wrap:anywhere}.incall .state{opacity:.94;margin:8px 0 4px;font-weight:600}
 .incall .timer{font-size:20px;font-variant-numeric:tabular-nums;opacity:.95}
 .incall video{width:100%;max-height:300px;border-radius:16px;background:#000;margin-top:18px;display:none}
 .incall video.show{display:block}
 .incall .controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:30px 0 6px}
 .ctl{display:grid;justify-items:center;gap:9px;font-size:13px;font-weight:700;color:#fff;padding:6px 2px;border-radius:16px}
-.ctl .c{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;transition:background .15s}
+.ctl .c{width:62px;height:62px;border-radius:50%;background:#F8BBD0;display:grid;place-items:center;transition:background .15s}
 .ctl .c .ic{width:27px;height:27px}
 .ctl.on .c{background:#fff;color:var(--pink-dark)}
 .end-btn{width:100%;background:var(--red);color:#fff;font-size:17px;font-weight:800;padding:17px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:11px;margin-top:20px;min-height:60px}
@@ -209,10 +210,10 @@ details.advanced[open ] summary .ic{transform:rotate(180deg)}
 .answer-btn .ic{width:24px;height:24px}
 .panel{background:#fff;color:var(--ink);border-radius:18px;padding:24px;margin-top:24px;text-align:left}
 .panel h4{margin-bottom:14px}
-.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:#22131a;color:#fff;padding:12px 20px;font-size:15px;width:max-content;border-radius:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:min(92vw,560px);text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:#FFFFFF;color:#fff;padding:12px 20px;font-size:15px;width:max-content;border-radius:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:min(92vw,560px);text-align:center;box-shadow:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-dialog{border:0;border-radius:24px;padding:0;max-width:640px;width:calc(100vw - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,.3);margin:auto}
-dialog::backdrop{background:rgba(34,10,20,.5)}
+dialog{border:0;border-radius:24px;padding:0;max-width:640px;width:calc(100vw - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;box-shadow:none;margin:auto}
+dialog::backdrop{background:#EFE0D2}
 .modal-body{--pad:30px;padding:var(--pad)}
 .modal-head{display:flex;align-items:flex-start;gap:14px}
 .modal-head .grow h3{font-size:23px;white-space:normal}
@@ -261,7 +262,7 @@ dialog::backdrop{background:rgba(34,10,20,.5)}
   .acc-actions{grid-template-columns:1fr 1fr}
   .actions-row .btn{flex:1 1 100%}
   .toast{bottom:118px}
-  .bottom-nav{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 44px rgba(216,27,96,.18);padding:9px;gap:5px;z-index:50}
+  .bottom-nav{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:none;padding:9px;gap:5px;z-index:50}
   .bottom-nav button{flex:1 1 0;min-width:0;display:grid;justify-items:center;gap:4px;padding:9px 1px;border-radius:15px;font-size:11.5px;font-weight:700;color:#55555f;min-height:58px}
   .bottom-nav button span.lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .bottom-nav button.active{background:var(--pink);color:#fff}
@@ -280,14 +281,14 @@ body{background:#fff9fb}
 .brand{padding:4px 6px;border-bottom:0}
 .brand img{width:46px;height:46px;flex-basis:46px;border-radius:13px}
 .nav{gap:8px}.nav button{border-radius:14px;padding:13px 16px;font-size:15.5px}
-.nav button.active{box-shadow:0 10px 24px rgba(216,27,96,.28)}
+.nav button.active{box-shadow:none}
 .side-foot{border-radius:18px;padding:18px}
 main{width:100%;max-width:1180px;padding:34px clamp(20px,4vw,48px) 120px}
 .topbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;background:none;border:0;border-radius:0;padding:0;box-shadow:none;margin-bottom:30px}
 .topbar .spacer{flex:1}.topbar .titles{min-width:0}.topbar h2,.topbar .sub{overflow-wrap:anywhere}
 .pill{min-width:0;max-width:360px}.pill .pill-text{min-width:0}
 #addAccountTop{flex:0 1 auto;max-width:100%}
-.card,.display{border-radius:18px;padding:26px;box-shadow:0 4px 18px rgba(216,27,96,.05)}
+.card,.display{border-radius:18px;padding:26px;box-shadow:none}
 .card .hint,.acc-note,.field-hint{overflow-wrap:anywhere}
 .grid{gap:22px}.account-card{border-radius:16px;padding:20px;background:#fff}
 .avatar{width:48px;height:48px;flex-basis:48px}
@@ -308,7 +309,7 @@ label.f input,label.f select,label.f textarea{border-radius:13px;padding:14px 16
   #addAccountTop{flex:1 1 auto;justify-content:center}
   .card,.display{padding:22px 18px;border-radius:18px}
   .mobile-brand{background:none;border:0;border-radius:0;padding:0}
-  .mobile-brand .pill{flex:0 0 44px;width:44px;height:44px;padding:0;justify-content:center;border-radius:50%}.mobile-brand .pill-text{display:none}
+  .mobile-brand .pill{flex:0 0 auto}.mobile-brand .pill-text{display:none}
   .pill .pill-text{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
   .grid.cols3{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,.8fr);gap:12px}
   .grid.cols3 .card{padding:16px 13px}
@@ -331,7 +332,7 @@ label.f input,label.f select,label.f textarea{border-radius:13px;padding:14px 16
 @media(max-width:640px){.call-ready .cr-actions{margin-left:0;width:100%}.call-ready .cr-actions .btn{flex:1}}
 /* Gateway */
 .gw-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch;margin-bottom:22px}
-.gw-step{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 4px 18px rgba(216,27,96,.05)}
+.gw-step{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center;box-shadow:none}
 .gw-step .ic{width:34px;height:34px;color:var(--pink);margin:0 auto 10px}
 .gw-step b{display:block;font-size:16px;margin-bottom:4px}
 .gw-step span{color:var(--muted);font-size:13.5px}
@@ -345,212 +346,356 @@ label.f input,label.f select,label.f textarea{border-radius:13px;padding:14px 16
 .gw-status.warn{background:var(--amber-bg);color:#6b4700}.gw-status.warn .ic{color:#b97a00}
 .gw-status.err{background:var(--red-bg);color:#7a1212}.gw-status.err .ic{color:var(--red)}
 @media(max-width:760px){.gw-flow{grid-template-columns:minmax(0,1fr)}.gw-arrow{display:flex;align-items:center;justify-content:center;gap:6px;padding:2px 0}.gw-arrow .ic{transform:rotate(90deg)}.gw-step{padding:18px}}
+/* Final polish: identical panel on phone, desktop and the live website */
+:root{color-scheme:light}
+.brand p{white-space:nowrap;font-size:12px}
+.call-btn{white-space:nowrap}
+.call-ready{align-items:flex-start}
+.hist-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sw::after{box-sizing:border-box;width:32px;height:32px;top:2px;left:2px;background:#fff}
+.sw.on::after{left:38px}
+.sw:active::after{width:32px}.sw.on:active::after{left:38px}
+.icon-btn{flex:0 0 60px}
+.call-btn{min-width:0}
+@media(max-width:900px){
+  main{padding-bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottom-nav{bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:8px 6px;gap:3px}
+  .bottom-nav button{font-size:10.5px;padding:9px 0}
+  .bottom-nav .ic{width:22px;height:22px}
+  .mobile-brand .pill{padding:8px 12px}
+  .mobile-brand .pill-text{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:118px}
+  .call-ready .cr-actions{flex:1 1 100%;margin-left:0}
+  .toast{bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media(max-width:430px){.mobile-brand .chip{display:none}}
+
+/* Modern polish: solid colours only, no blur, no glass, no gradients */
+:root{--bg:#f3f4f6;--ink:#14181f;--muted:#5b6472;--line:#e2e6ec;--radius:16px;--shadow:none;border-right:0;color:#fff;padding:26px 18px;gap:24px}
+.brand h1{color:#fff}.brand p{color:#9aa3b2}
+.brand img{border-radius:14px}
+.nav{gap:4px}
+.nav button{color:#c3cad6;border-radius:12px;padding:12px 14px;min-height:48px;font-size:15px}
+.nav button:hover{background:#21262f;color:#fff}
+.nav button.active{background:var(--pink);color:#fff;box-shadow:none}
+.side-foot{background:#FFFFFF;border:1px solid #E7D8CB;border-radius:16px;padding:18px}
+.side-foot b{color:#fff}.side-foot p{color:#9aa3b2}
+.side-foot .btn.soft{background:#E7D8CB;color:#fff}
+.side-foot .btn.soft:hover{background:#343b48}
+main{padding:30px clamp(20px,4vw,44px) 110px}
+.topbar{margin-bottom:24px}
+.topbar h2{font-size:clamp(27px,4vw,34px);font-weight:800;letter-spacing:-.02em}
+.topbar .sub{font-size:15px}
+.pill{background:#fff;border:1px solid var(--line);box-shadow:none}
+.btn{border-radius:12px;box-shadow:none}
+.btn:not(.ghost):not(.soft):not(.danger){box-shadow:none}
+.card,.display{border:1px solid var(--line);border-radius:16px;box-shadow:none}
+.card h3{font-size:17px;letter-spacing:-.01em}
+.display{padding:24px}
+.display .who{text-transform:uppercase;letter-spacing:.09em;font-size:12px}
+.display input{background:#f3f4f6;border:1.5px solid var(--line);border-radius:14px;margin-top:10px;padding:16px 10px}
+.display input:focus{border-color:var(--pink);background:#fff;box-shadow:none}
+.display .via{margin-top:12px}
+.keys{gap:12px}
+.key{background:#fff;border:1.5px solid var(--line);border-radius:14px;min-height:72px}
+.key:hover{background:var(--pink-faint);border-color:#f3b8cf}
+.key:active{background:var(--pink-soft)}
+.call-btn,.icon-btn{border-radius:14px}
+.icon-btn{border:1.5px solid var(--line)}
+.account-card{border:1.5px solid var(--line);border-radius:14px}
+.account-card.is-active{border-color:var(--pink);background:#fff7fa}
+.row{border-bottom:1px solid #eceef2}
+.info-row{border-bottom:1px solid #eceef2}
+.search{border:1.5px solid var(--line)}
+label.f input,label.f select,label.f textarea{border:1.5px solid var(--line);border-radius:12px}
+label.f input:focus,label.f select:focus,label.f textarea:focus,.search:focus{border-color:var(--pink);box-shadow:none}
+.call-ready{border:1.5px solid var(--line);border-radius:16px;background:#fff}
+.call-ready.ok{background:#e9f7ef;border-color:#a9dcbf}
+.call-ready.warn{background:#fdf3e0;border-color:#f0d29a}
+.call-ready.err{background:#fdeeee;border-color:#f3bcbc}
+.gw-step{border:1.5px solid var(--line);border-radius:16px;box-shadow:none}
+.incall{background:#FFFCF7;border-radius:20px;box-shadow:none}
+.incall .big-av{background:#E7D8CB;border:2px solid #39414f}
+.ctl .c{background:#E7D8CB}
+.ctl.on .c{background:#fff;color:var(--pink-dark)}
+dialog{border-radius:20px}
+dialog::backdrop{background:#EFE0D2}
+.toast{background:#FFFCF7;border:1px solid #E7D8CB;border-radius:12px}
+/* Switches: grey OFF, pink ON, state always readable */
+.switch-row{border:1.5px solid var(--line);border-radius:14px;cursor:pointer}
+.switch-row.is-on{border-color:#f3b8cf;background:#fff7fa}
+.sw{background:#d8dde5;border:2px solid #c2c9d4;box-shadow:none}
+.sw::before{color:#454f5e}
+.sw::after{border:2px solid #c2c9d4;box-shadow:none}
+.sw.on{background:var(--pink);border-color:var(--pink-dark);box-shadow:none}
+.sw.on::after{border-color:#fff}
+.sw-state{background:#eceef2;color:#454f5e}
+.switch-row.is-on .sw-state{background:var(--pink);color:#fff}
+.switch-row .grow b,.settings-bar .grow b{white-space:normal;text-overflow:clip;overflow:visible;overflow-wrap:anywhere}
+.settings-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px;padding:18px 22px}
+.settings-bar .grow b{font-size:17px}
+.settings-bar .grow span{color:var(--muted);font-size:14px}
+.settings-bar .bar-actions{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+@media(max-width:640px){.settings-bar .bar-actions{margin-left:0;width:100%}.settings-bar .bar-actions .btn{flex:1}}
+/* Compact density */
+body.compact main{padding-top:20px}
+body.compact .topbar{margin-bottom:16px}
+body.compact .card,body.compact .display{padding:18px}
+body.compact .grid{gap:14px}
+body.compact .key{min-height:58px;padding:10px 0 8px}
+body.compact .keys{gap:9px}
+body.compact .switch-row{padding:11px 13px;margin-bottom:9px}
+body.compact .nav button{padding:9px 14px;min-height:44px}
+body.compact .call-ready{padding:14px 16px;margin-bottom:14px}
+body.no-anim *,body.no-anim *::before,body.no-anim *::after{transition:none!important;animation:none!important}
+/* Dark mode, solid colours */
+@media(max-width:900px){
+  main{padding:20px 16px calc(124px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .card,.display{padding:20px 18px}
+  body.compact .card,body.compact .display{padding:16px 14px}
+  .bottom-nav{background:#FFFCF7;border:1px solid #E7D8CB;box-shadow:none}
+  .bottom-nav button{color:#9aa3b2}
+  .bottom-nav button.active{background:var(--pink);color:#fff}
+  .mobile-brand b{color:var(--ink)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.view{animation:none}.dot.pulse{animation:none}*{transition:none!important}}
+/* Modern polish v2: solid colours only. No blur, no glass, no gradients, no glow. */
+:root{--bg:#eef0f3;--line:#e3e7ee;--ink:#151922;--muted:#5d6675}
+body{font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);-webkit-font-smoothing:antialiased}
+.side{background:#FFFCF7;padding:26px 16px}
+.brand{padding:2px 8px 18px;border-bottom:1px solid #E7D8CB}
+.brand h1{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.nav{gap:3px}
+.nav button{border-radius:12px;font-weight:700;color:#aeb8c6}
+.nav button .ic{opacity:.85}
+.nav button:hover{background:#FFF1E6;color:#fff}
+.nav button.active{background:var(--pink);color:#fff}
+.nav button.active .ic{opacity:1}
+.side-foot{background:#FFFFFF;border-color:#E7D8CB;border-radius:18px}
+.side-foot .btn{border-radius:999px}
+main{max-width:1140px}
+.topbar h2{font-weight:800}
+body.sticky-top .topbar{position:sticky;top:0;z-index:30;background:var(--bg);padding:14px 0 12px;margin-bottom:14px}
+.btn{border-radius:999px;font-weight:800;box-shadow:none}
+.btn:not(.ghost):not(.soft):not(.danger){box-shadow:none}
+.call-btn,.call-btn.video{box-shadow:none}
+.btn.small{border-radius:999px}
+.pill{border-color:var(--line);font-weight:700}
+.card,.display{border-radius:20px;border-color:var(--line);box-shadow:none}
+.card h3{font-size:17px;font-weight:800;align-items:center}
+.card h3 .ic{width:38px;height:38px;flex:0 0 38px;padding:9px;border-radius:12px;background:var(--pink-soft);color:var(--pink-dark)}
+.card .hint{font-size:14px}
+.stat b{color:var(--ink);font-weight:800}
+.stat span{text-transform:uppercase;letter-spacing:.07em;font-size:12px}
+.display{padding:26px 24px}
+.display input{background:#f1f3f6;border:1.5px solid transparent;border-radius:16px;font-weight:800}
+.display input:focus{background:#fff;border-color:var(--pink)}
+.keys{gap:11px}
+.key{background:#f1f3f6;border:1.5px solid transparent;border-radius:999px;min-height:66px;padding:11px 0 9px}
+.key b{font-size:24px;font-weight:800}
+.key span{letter-spacing:2px}
+.key:hover{background:var(--pink-soft);border-color:#f3b8cf}
+.key:active{background:#f8c9da}
+body.no-key-letters .key span{visibility:hidden}
+.call-btn{border-radius:999px;font-weight:800}
+.call-btn.video{border-radius:999px}
+.icon-btn{border-radius:50%;width:62px;flex-basis:62px;border-color:var(--line)}
+.avatar{border-radius:16px}
+.avatar .dot{right:-2px;bottom:-2px}
+.empty{padding:34px 18px}
+.empty .ic{width:58px;height:58px;padding:15px;border-radius:50%;background:var(--pink-soft);color:var(--pink-dark)}
+.account-card{border-radius:18px;border-color:var(--line)}
+.acc-note{border-radius:14px}
+label.f input,label.f select,label.f textarea,.search{background:#f8f9fb;border-color:var(--line);border-radius:14px}
+label.f input:focus,label.f select:focus,label.f textarea:focus,.search:focus{background:#fff}
+.eye-btn{border-radius:14px;border-color:var(--line)}
+details.advanced{border-radius:16px}
+.call-ready{border-radius:20px;border-color:var(--line)}
+.call-ready .cr-ic{border-radius:16px}
+.gw-step{border-radius:20px;border-color:var(--line)}
+.incall{border-radius:24px;background:#FFFCF7}
+.end-btn,.answer-btn{border-radius:999px}
+dialog{border-radius:24px}
+.modal-close{border-radius:50%}
+.more-row{border-radius:14px}
+.toast{border-radius:999px;padding:13px 22px}
+/* Settings: clear rows, readable switches, group on/off, search */
+.settings-bar{border-radius:20px}
+.settings-search{flex:1 1 230px;min-width:0;position:relative}
+.settings-search .ic{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--pink);width:20px;height:20px;pointer-events:none}
+.settings-search input{width:100%;padding:13px 16px 13px 46px;border:1.5px solid var(--line);border-radius:999px;background:#f8f9fb;min-height:50px;font-weight:600}
+.settings-search input:focus{outline:none;border-color:var(--pink);background:#fff;box-shadow:none}
+.group-tools{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}
+.group-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;font-size:13px;font-weight:800;min-height:38px;border:1.5px solid var(--line);background:#fff;color:#454f5e}
+.group-btn .ic{width:15px;height:15px}
+.group-btn.on-btn{background:var(--pink);border-color:var(--pink);color:#fff}
+.group-btn:hover{border-color:#f3b8cf}
+.settings-empty{margin-bottom:22px}
+.switch-row{background:#f6f7f9;border:1.5px solid transparent;border-radius:16px;padding:15px 16px}
+.switch-row:hover{border-color:#e8ccd8}
+.switch-row.is-on{background:#fff0f5;border-color:#f6c3d6}
+.switch-row .sw-ic{background:#fff;color:#7a8494;border:1px solid var(--line)}
+.switch-row.is-on .sw-ic{background:var(--pink);border-color:var(--pink);color:#fff}
+.switch-row .grow b{font-weight:800}
+.sw{width:64px;height:36px;background:#d5dbe4;border:2px solid #c3ccd8}
+.sw::before{right:9px;font-size:10px;color:#454f5e}
+.sw::after{box-sizing:border-box;width:28px;height:28px;top:2px;left:2px;border:2px solid #c3ccd8}
+.sw.on{background:var(--pink);border-color:var(--pink-dark)}
+.sw.on::before{left:10px;color:#fff}
+.sw.on::after{left:32px;border-color:#fff}
+.sw:active::after{width:28px}.sw.on:active::after{left:32px}
+.sw-state{font-size:11px;padding:2px 9px}
+body.large-text .app{zoom:1.07}
+/* Dark mode surfaces for the new look */
+@media(max-width:900px){
+  main{padding:18px 14px calc(126px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .mobile-brand{background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 12px;margin-bottom:18px}
+  .mobile-brand img{width:38px;height:38px;flex-basis:38px;border-radius:11px}
+  .card,.display{border-radius:18px;padding:20px 16px}
+  .display{padding:20px 14px}
+  .key{min-height:62px}
+  .bottom-nav{border-radius:26px;background:#FFFCF7;border-color:#E7D8CB;padding:8px}
+  .bottom-nav button{border-radius:18px;color:#9aa3b2;font-weight:800}
+  .bottom-nav button.active{background:var(--pink);color:#fff}
+  .settings-search{flex:1 1 100%}
+  .settings-bar .bar-actions{width:100%}
+  .settings-bar .bar-actions .btn{flex:1;padding:12px 8px}
+}
+@media(max-width:430px){
+  .switch-row{padding:13px 12px}
+  .key{min-height:58px;padding:9px 0 7px}
+  .key b{font-size:22px}
+  .icon-btn{width:56px;flex-basis:56px}
+}
 .auth-error{color:#b91c1c;font-size:13px;min-height:18px;margin:6px 0}
 
-/* Modern polish 2026-12-29: clean white, sharp, no blur/glass/gradient/glow */
-:root{--pink:#D81B60;--pink-dark:#AD1457;--pink-soft:#FCE4EC;--pink-faint:#FFF7FA;--ink:#17171c;--muted:#5f5f6a;--line:#e8e2e6;--bg:#ffffff;--radius:20px;--shadow:none}
-html,body{background:#fff}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.side{background:#fff;border-right:1px solid var(--line);padding:26px 20px;gap:24px}
-.brand h1{font-size:21px;font-weight:800;letter-spacing:-.02em}
-.brand p{font-size:12px;font-weight:600;white-space:nowrap}
-.nav{gap:4px}
-.nav button{border-radius:12px;padding:12px 14px;font-size:15px;font-weight:650;color:#3c3c45;position:relative}
-.nav button:hover{background:#faf3f6;color:var(--ink)}
-.nav button.active{background:var(--pink);color:#fff;box-shadow:none}
-.side-foot{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
-main{background:#fff}
-.topbar{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:26px}
-.topbar h2{font-weight:800;letter-spacing:-.03em}
-.topbar .sub{font-size:15px}
-.pill{border:1px solid var(--line);background:#fff;font-weight:700;box-shadow:none}
-.btn{border-radius:12px;box-shadow:none;font-weight:750}
-.btn:hover{box-shadow:none}
-.card,.display,.gw-step{border:1px solid var(--line);border-radius:20px;box-shadow:none;background:#fff}
-.card h3{font-size:17px;font-weight:800;letter-spacing:-.01em}
-.card .hint{font-size:14px;line-height:1.55}
-.call-ready{border-radius:20px;background:#fff}
-.call-ready.err{background:#fff5f5}.call-ready.warn{background:#fffaf0}.call-ready.ok{background:#f2fbf6}
-.display{padding:26px}
-.display .who{text-transform:uppercase;letter-spacing:.08em;font-size:11.5px}
-.display input{font-weight:800;letter-spacing:.02em}
-.display input::placeholder{color:#9a9299}
-.key{background:#fff;border:1px solid var(--line);border-radius:16px}
-.key:hover{background:var(--pink-faint);border-color:#f0b9cf}
+/* Modern cream 2026-12-29: solid cream/white only. No dark, no blur, no glass,
+   no gradient, no glow, no soft shadow, no translucent overlay. Sharp borders. */
+:root{--bg:#FFF8F0;--card:#FFFFFF;--ink:#111111;--muted:#4A4A52;--line:#E7D8CB;
+  --pink:#D81B60;--pink-dark:#AD1457;--pink-soft:#FCE4EC;--pink-faint:#FFF3F7;--shadow:none;color-scheme:light}
+html,body{background:#FFF8F0}
+body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#111111;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-shadow:none!important;text-shadow:none!important}
+main{background:#FFF8F0;max-width:1120px}
+.side{background:#FFFCF7;color:#111111;border-right:1.5px solid #E7D8CB;padding:24px 16px;gap:20px}
+.brand{border-bottom:1.5px solid #EFE3D6;padding:2px 8px 16px}
+.brand h1{color:#111111;font-weight:800}
+.brand p{color:#5A5A63}
+.brand img{border-radius:14px}
+.nav{gap:3px}
+.nav button{color:#2B2B33;border-radius:999px;padding:11px 16px;min-height:47px;font-weight:700;border:1.5px solid transparent}
+.nav button .ic{color:#AD1457;opacity:1}
+.nav button:hover{background:#FFF1E6;color:#111111;border-color:#E7D8CB}
+.nav button.active{background:#D81B60;color:#FFFFFF;border-color:#D81B60}
+.nav button.active .ic{color:#FFFFFF}
+.side-foot{background:#FFFFFF;border:1.5px solid #E7D8CB;border-radius:18px;padding:16px}
+.side-foot b{color:#111111}.side-foot p{color:#4A4A52}
+.side-foot .btn.soft{background:#FCE4EC;color:#AD1457}
+.side-foot .btn.soft:hover{background:#F8BBD0}
+.topbar{background:#FFF8F0}
+body.sticky-top .topbar{background:#FFF8F0;border-bottom:1.5px solid #EFE3D6}
+.topbar h2{color:#111111;font-weight:800}
+.topbar .sub{color:#4A4A52}
+.pill{background:#FFFFFF;border:1.5px solid #E7D8CB;color:#111111;border-radius:999px;font-weight:700}
+.btn{border-radius:999px;font-weight:800;border:1.5px solid #D81B60}
+.btn.ghost{background:#FFFFFF;color:#AD1457;border-color:#E3B7C9}
+.btn.ghost:hover{background:#FFF3F7}
+.btn.soft{background:#FCE4EC;color:#AD1457;border-color:#F3B8CF}
+.btn.danger{background:#FFFFFF;color:#B91C1C;border-color:#E5A3A3}
+.card,.display{background:#FFFFFF;border:1.5px solid #E7D8CB;border-radius:20px}
+.card h3{color:#111111;font-weight:800}
+.card h3 .ic{background:#FCE4EC;color:#AD1457;border-radius:12px}
+.card .hint,.hint{color:#4A4A52}
+.display input{background:#FFF8F0;border:1.5px solid #E7D8CB;border-radius:16px;color:#111111;font-weight:800}
+.display input:focus{background:#FFFFFF;border-color:#D81B60;outline:3px solid #F8BBD0;outline-offset:1px}
+.display .who{color:#5A5A63}
+.keys{gap:10px}
+.key{background:#FFFCF7;border:1.5px solid #E7D8CB;border-radius:999px;min-height:64px;color:#111111}
 .key b{font-weight:800}
-.call-btn,.icon-btn{border-radius:16px;box-shadow:none}
-.call-btn.video{box-shadow:none}
-.account-card{border:1px solid var(--line);border-radius:16px}
-.account-card.is-active{border-color:var(--pink);background:#fff;box-shadow:inset 4px 0 0 var(--pink)}
-.chip{font-weight:800}
-label.f input,label.f select,label.f textarea,.search{border:1px solid #ddd3da;border-radius:12px;background:#fff}
-label.f input:focus,label.f select:focus,label.f textarea:focus,.search:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(216,27,96,.14)}
-details.advanced{background:#fff;border:1px solid var(--line);border-radius:16px}
-.switch-row{cursor:pointer;border:1px solid var(--line);border-radius:16px;padding:18px;min-height:84px;background:#fff}
-.switch-row:hover{border-color:#efb3cb}
-.switch-row.is-on{border-color:var(--pink);background:var(--pink-faint)}
-.switch-row .sw-ic{background:#fff;border:1px solid var(--line);color:var(--pink)}
-.switch-row.is-on .sw-ic{background:var(--pink);border-color:var(--pink);color:#fff}
-.switch-row .grow b{font-size:16px;font-weight:750}
-.switch-row .grow span{font-size:13.5px;line-height:1.45;margin-top:2px}
-.sw{width:82px;height:44px;border:2px solid #d8ccd2;background:#ece7ea;box-shadow:none}
-.sw::before{right:11px;color:#6b5a63;font-size:11px}
-.sw::after{top:3px;left:3px;width:34px;height:34px;border:1px solid #d8ccd2;box-shadow:0 1px 4px rgba(0,0,0,.18)}
-.sw.on{background:var(--pink);border-color:var(--pink-dark);box-shadow:none}
-.sw.on::before{left:13px}
-.sw.on::after{left:41px}
-.sw:active::after{width:38px}.sw.on:active::after{left:37px}
-.sw-state{display:none}
-dialog{border-radius:20px;box-shadow:0 24px 60px rgba(23,23,28,.28)}
-dialog::backdrop{background:rgba(23,23,28,.55)}
-.toast{box-shadow:0 10px 28px rgba(0,0,0,.25)}
-.incall{background:var(--pink-dark);box-shadow:none;border-radius:24px}
+.key span{color:#6B6B74}
+.key:hover{background:#FCE4EC;border-color:#F3B8CF}
+.key:active{background:#F8BBD0}
+.call-btn{border-radius:999px;font-weight:800;border:1.5px solid #D81B60}
+.call-btn.video{background:#FFFFFF;color:#AD1457;border-color:#E3B7C9}
+.icon-btn{background:#FFFFFF;border:1.5px solid #E7D8CB;border-radius:50%;color:#AD1457}
+.icon-btn:hover{background:#FFF3F7}
+.call-ready{background:#FFFFFF;border:1.5px solid #E7D8CB;border-radius:20px;color:#111111}
+.call-ready.ok{background:#EAF7EF;border-color:#8FD0A8}
+.call-ready.warn{background:#FFF6E0;border-color:#E8C97A}
+.call-ready.err{background:#FDECEC;border-color:#E5A3A3}
+.account-card{background:#FFFCF7;border:1.5px solid #E7D8CB;border-radius:18px}
+.account-card.is-active{background:#FFF3F7;border-color:#D81B60}
+.row,.info-row{border-bottom:1.5px solid #F0E4D8}
+label.f input,label.f select,label.f textarea,.search,.settings-search input{
+  background:#FFFCF7;border:1.5px solid #E7D8CB;border-radius:14px;color:#111111}
+.settings-search input{border-radius:999px}
+label.f input:focus,label.f select:focus,label.f textarea:focus,.search:focus,.settings-search input:focus{
+  background:#FFFFFF;border-color:#D81B60;outline:3px solid #F8BBD0;outline-offset:1px}
+.eye-btn{background:#FFFFFF;border:1.5px solid #E7D8CB;border-radius:14px}
+details.advanced{background:#FFF8F0;border:1.5px solid #EFE3D6;border-radius:16px}
+.gw-step{background:#FFFFFF;border:1.5px solid #E7D8CB;border-radius:20px}
+.gw-status{background:#FFF3F7;border:1.5px solid #F3B8CF;color:#111111}
+.acc-note{background:#FFF8F0;border:1.5px solid #EFE3D6;color:#111111}
+.switch-row{background:#FFFCF7;border:1.5px solid #EFE3D6;border-radius:16px}
+.switch-row:hover{border-color:#E3B7C9}
+.switch-row.is-on{background:#FFF3F7;border-color:#F3B8CF}
+.switch-row .sw-ic{background:#FFFFFF;color:#6B6B74;border:1.5px solid #E7D8CB}
+.switch-row.is-on .sw-ic{background:#D81B60;border-color:#D81B60;color:#FFFFFF}
+.switch-row .grow b{color:#111111;font-weight:800}
+.switch-row .grow span{color:#4A4A52}
+.sw{background:#E8E0D6;border:2px solid #CBBBA6}
+.sw::before{color:#4A4A52}
+.sw::after{background:#FFFFFF;border:2px solid #CBBBA6}
+.sw.on{background:#D81B60;border-color:#AD1457}
+.sw.on::before{color:#FFFFFF}
+.sw.on::after{border-color:#FFFFFF}
+.sw-state{background:#EFE6DA;color:#4A4A52}
+.switch-row.is-on .sw-state{background:#D81B60;color:#FFFFFF}
+.group-btn{background:#FFFFFF;border:1.5px solid #E7D8CB;color:#2B2B33;border-radius:999px;font-weight:800}
+.group-btn.on-btn{background:#D81B60;border-color:#D81B60;color:#FFFFFF}
+.group-btn:hover{border-color:#F3B8CF}
+.settings-bar{background:#FFFFFF;border:1.5px solid #E7D8CB;border-radius:20px}
+.settings-bar .grow{flex:1 1 230px;min-width:210px}
+.settings-bar .grow b{display:block;font-size:17px;color:#111111}
+.settings-bar .grow span{display:block}
+.settings-search{flex:1 1 240px;min-width:220px}
+.settings-bar .bar-actions{flex:0 1 auto;margin-left:auto}
+.empty .ic{background:#FCE4EC;color:#AD1457;border-radius:50%}
+.empty b{color:#111111}
+.avatar{background:#FCE4EC;color:#AD1457}
+.chip{background:#FCE4EC;color:#AD1457}
+.chip.grey{background:#EFE6DA;color:#4A4A52}
+.incall{background:#FFFFFF;color:#111111;border:2px solid #F3B8CF;border-radius:24px}
+.incall .big-av{background:#FCE4EC;border:2px solid #F3B8CF;color:#AD1457}
+.incall h3{color:#111111}
+.incall .state,.incall .timer{color:#4A4A52}
+.ctl .c{background:#FFF8F0;border:1.5px solid #E7D8CB;color:#AD1457}
+.ctl.on .c{background:#D81B60;color:#FFFFFF;border-color:#D81B60}
+.ctl span{color:#4A4A52}
+.panel{background:#FFFCF7;border:1.5px solid #EFE3D6;color:#111111}
+.answer-btn{border-radius:999px}
+.end-btn{border-radius:999px}
+dialog{background:#FFFFFF;color:#111111;border:2px solid #E7D8CB;border-radius:24px}
+dialog::backdrop{background:#EFE0D2}
+.modal-actions{background:#FFFFFF;border-top:1.5px solid #F0E4D8}
+.modal-close{background:#FFF3F7;color:#AD1457;border-radius:50%}
+.more-row{border-radius:14px;color:#111111}
+.more-row:hover{background:#FFF1E6}
+.toast{background:#FFFFFF;color:#111111;border:2px solid #D81B60;border-radius:999px;font-weight:700}
+:focus-visible{outline:3px solid #D81B60;outline-offset:2px}
+.mobile-brand{background:#FFFFFF;border:1.5px solid #E7D8CB;border-radius:18px;color:#111111}
+.mobile-brand b{color:#111111}
 @media(max-width:900px){
-  main{padding:18px 14px 118px}
-  .topbar{padding-bottom:18px;margin-bottom:20px}
-  .card,.display{padding:20px 16px;border-radius:18px}
-  .bottom-nav{left:0;right:0;bottom:0;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#fff}
-  .bottom-nav button{border-radius:12px;min-height:56px}
-  .bottom-nav button.active{background:var(--pink-soft);color:var(--pink-dark)}
-  .switch-row{padding:15px 13px;gap:12px}
-  .sw{width:76px;height:42px}.sw.on::after{left:36px}.sw::after{width:32px;height:32px}
+  main{background:#FFF8F0;padding:18px 14px calc(126px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottom-nav{background:#FFFCF7;border:1.5px solid #E7D8CB;border-radius:26px;padding:8px}
+  .bottom-nav button{background:#FFFCF7;color:#4A4A52;border-radius:18px;font-weight:800}
+  .bottom-nav button .ic{color:#AD1457}
+  .bottom-nav button.active{background:#D81B60;color:#FFFFFF}
+  .bottom-nav button.active .ic{color:#FFFFFF}
+  .card,.display{border-radius:18px}
+  .key{min-height:60px}
 }
-@media(max-width:380px){.switch-row .sw-ic{display:none}}
-
-/* Premium polish v2 2026-12-29: stronger hierarchy, clear buttons/settings, still flat white, no blur */
-.app{grid-template-columns:284px minmax(0,1fr)}
-.side{padding:30px 22px;background:#fff}
-.brand{gap:15px;padding:2px 4px 22px;border-bottom:1px solid var(--line)}
-.brand img{width:52px;height:52px;flex-basis:52px;border-radius:15px}
-.brand h1{font-size:23px}
-.brand p{font-size:12.5px;color:#7a7278;margin-top:2px}
-.nav{gap:6px}
-.nav button{min-height:54px;padding:9px 12px;border-radius:14px;font-size:15.5px;gap:13px}
-.nav button .ic{width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:#faf3f6;color:var(--pink-dark);display:grid;place-items:center}
-.nav button .ic svg{width:21px;height:21px}
-.nav button:hover{background:#faf3f6}
-.nav button.active{background:var(--pink);color:#fff}
-.nav button.active .ic{background:rgba(255,255,255,.2);color:#fff}
-.side-foot{border-radius:18px;padding:18px;gap:12px;background:#fff}
-.side-foot b{font-size:15px}
-main{max-width:1240px;padding:36px clamp(24px,4vw,54px) 110px}
-.topbar{align-items:center;padding-bottom:24px;margin-bottom:28px}
-.topbar h2{font-size:clamp(30px,4vw,40px)}
-.topbar .sub{font-size:15.5px;margin-top:6px}
-.pill{min-height:48px;padding:10px 18px;border-radius:999px;font-size:14.5px;background:#fff}
-.btn{min-height:52px;padding:13px 24px;border-radius:14px;font-size:15.5px;gap:10px;border:1.5px solid var(--pink)}
-.btn .ic{width:20px;height:20px}
-.btn.ghost{background:#fff;color:var(--ink);border-color:#d9cfd5}
-.btn.ghost:hover{border-color:var(--pink);color:var(--pink-dark);background:#fff7fa}
-.btn.soft{background:var(--pink-soft);color:var(--pink-dark);border-color:var(--pink-soft)}
-.btn.danger{background:#fff;color:#b91c1c;border-color:#f0b4b4}
-.btn.danger:hover{background:#fff1f1;border-color:#e57373}
-.btn.small{min-height:46px;padding:10px 18px;font-size:14.5px;border-radius:12px}
-.card,.display{border-radius:22px;padding:28px}
-.card h3{font-size:18.5px;gap:12px;margin-bottom:6px}
-.card h3 .ic{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:var(--pink-soft);color:var(--pink-dark);display:grid;place-items:center}
-.card h3 .ic svg{width:21px;height:21px}
-.card .hint{margin-bottom:20px}
-.call-ready{border-radius:20px;padding:20px 22px;border-left:6px solid #d8ccd2}
-.call-ready.err{border-left-color:#c81e1e}.call-ready.warn{border-left-color:#e08a00}.call-ready.ok{border-left-color:var(--green)}
-.call-ready b{font-size:19px}
-.dial-wrap{grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:28px}
-.display{padding:28px}
-.display input{background:#faf8f9;border:1px solid var(--line);border-radius:16px;padding:16px 12px;margin-top:12px}
-.display input:focus{border-color:var(--pink);background:#fff}
-.display .via{margin:12px 0 2px;font-size:14.5px}
-.keys{gap:14px;margin-top:20px}
-.key{min-height:74px;border-radius:16px;padding:15px 0 11px;background:#fff}
-.key b{font-size:25px}
-.call-row{gap:12px;margin-top:22px}
-.call-btn{min-height:64px;border-radius:16px;font-size:17.5px;padding:16px 18px}
-.icon-btn{width:64px;min-height:64px;border-radius:16px;border:1.5px solid #d9cfd5;background:#fff}
-.icon-btn:hover{border-color:var(--pink);background:#fff7fa}
-.row{padding:17px 2px;gap:15px}
-.avatar{width:50px;height:50px;flex-basis:50px}
-.chip{padding:6px 12px;font-size:12.5px}
-.account-card{padding:22px;border-radius:18px}
-.acc-actions{gap:12px;margin-top:18px}
-.acc-actions .btn{width:100%}
-.switch-row{min-height:92px;padding:19px 20px;border-radius:18px;gap:16px}
-.switch-row .sw-ic{width:48px;height:48px;flex-basis:48px;border-radius:14px}
-.switch-row .grow b{font-size:16.5px}
-.switch-row .grow span{font-size:14px}
-.sw{width:88px;height:46px;flex:0 0 88px}
-.sw::after{width:36px;height:36px}
-.sw.on::after{left:44px}
-.sw:active::after{width:40px}.sw.on:active::after{left:40px}
-label.f{font-size:14.5px;gap:9px;margin-bottom:20px}
-label.f input,label.f select,label.f textarea{min-height:54px;padding:14px 16px;font-size:15.5px}
-.eye-btn{flex-basis:54px;border-radius:12px}
-.modal-actions{position:sticky;bottom:calc(-1*var(--pad));z-index:2}
-.modal-actions .btn{min-width:150px}
-.more-row{min-height:68px;padding:15px 14px;border:1px solid transparent}
-.more-row:hover{border-color:var(--line);background:#fff7fa}
-@media(max-width:900px){
- .app{grid-template-columns:minmax(0,1fr)}
- main{padding:20px 15px 122px}
- .mobile-brand{padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px}
- .topbar{padding-bottom:20px;margin-bottom:22px}
- .topbar h2{font-size:32px}
- .btn{min-height:54px}
- #addAccountTop{width:100%}
- .card,.display{padding:21px 17px;border-radius:20px}
- .dial-wrap{grid-template-columns:minmax(0,1fr);gap:20px}
- .display{padding:21px 16px}
- .keys{gap:11px}.key{min-height:70px}
- .call-row{gap:10px}.icon-btn{width:58px;min-height:62px}
- .call-btn{min-height:62px;padding:14px 10px}
- .switch-row{min-height:88px;padding:16px 14px;gap:13px}
- .switch-row .sw-ic{width:44px;height:44px;flex-basis:44px}
- .sw{width:80px;height:44px;flex-basis:80px}
- .sw::after{width:34px;height:34px}.sw.on::after{left:38px}
- .acc-actions{grid-template-columns:1fr 1fr;gap:10px}
- .modal-actions .btn{min-width:0;flex:1}
- .bottom-nav button{min-height:58px;font-size:12px}
-}
-@media(max-width:380px){.switch-row .sw-ic{display:grid;width:40px;height:40px;flex-basis:40px}.switch-row{gap:10px;padding:14px 12px}.sw{width:74px;flex-basis:74px}.sw.on::after{left:32px}}
-
-/* Compact proportions 2026-12-29: balanced height, not stretched */
-main{max-width:1180px;padding-top:28px;padding-bottom:64px}
-.topbar{padding-bottom:18px;margin-bottom:20px}
-.topbar h2{font-size:clamp(28px,3.4vw,36px)}
-.side{padding:24px 20px;gap:18px}
-.brand{padding-bottom:16px}
-.nav button{min-height:48px;padding:7px 11px}
-.nav button .ic{width:33px;height:33px;flex-basis:33px}
-.side-foot{padding:15px;gap:9px}
-.call-ready{padding:16px 19px;margin-bottom:18px}
-.call-ready .cr-ic{width:46px;height:46px;flex-basis:46px}
-.card,.display{padding:23px}
-.card .hint{margin-bottom:15px}
-.dial-wrap{gap:22px;align-items:start}
-.display{padding:22px}
-.display input{padding:12px 10px;margin-top:9px;font-size:clamp(24px,5vw,34px)}
-.display .via{margin:9px 0 0}
-.keys{gap:11px;margin-top:16px}
-.key{min-height:62px;padding:11px 0 8px;border-radius:14px}
-.key b{font-size:23px}
-.call-row{margin-top:16px}
-.call-btn{min-height:56px;padding:13px 16px}
-.icon-btn{min-height:56px;width:58px}
-.grid{gap:18px}
-.row{padding:13px 2px}
-.empty{padding:26px 18px}
-.switch-row{min-height:78px;padding:15px 17px}
-.btn{min-height:48px;padding:11px 21px}
-.btn.small{min-height:43px}
-@media(max-width:900px){
- main{padding:16px 14px 104px}
- .topbar{padding-bottom:16px;margin-bottom:18px}
- .card,.display{padding:19px 16px}
- .display{padding:19px 15px}
- .keys{gap:10px}.key{min-height:60px;padding:10px 0 7px}
- .call-btn{min-height:56px}.icon-btn{min-height:56px;width:56px}
- .switch-row{min-height:80px;padding:14px 13px}
- .btn{min-height:50px}
-}
+@media(max-width:430px){.key{min-height:56px}}
 </style>
 </head>
 <body>
@@ -582,7 +727,7 @@ main{max-width:1180px;padding-top:28px;padding-bottom:64px}
         <div>
           <div class="display">
             <p class="who">Enter number or SIP address</p>
-            <input id="dialInput" inputmode="tel" autocomplete="off" placeholder="Number or SIP address" aria-label="Number to call">
+            <input id="dialInput" inputmode="text" autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="Number or SIP address" aria-label="Number to call">
             <p class="via" id="dialVia">Add a SIP account to call</p>
             <div class="keys" id="keys"></div>
             <div class="call-row">
@@ -607,11 +752,11 @@ main{max-width:1180px;padding-top:28px;padding-bottom:64px}
           </div>
         </div>
         <div class="grid">
-          <div class="card">
+          <div class="card" id="quickCard">
             <h3><span class="ic" data-icon="star"></span>Quick call</h3><p class="hint">Favourite contacts, one tap to call.</p>
             <div id="quickList"></div>
           </div>
-          <div class="card">
+          <div class="card" id="lineCard">
             <h3><span class="ic" data-icon="signal"></span>Line status</h3><p class="hint">Your SIP lines and registration state.</p>
             <div id="lineList"></div>
           </div>
@@ -686,7 +831,6 @@ main{max-width:1180px;padding-top:28px;padding-bottom:64px}
               <button class="btn ghost" data-go="accounts"><span class="ic" data-icon="accounts"></span>All SIP accounts</button>
             </div>
           </div>
-
           <div class="card">
             <h3><span class="ic" data-icon="plus"></span>Public gateway: use your own SIP account</h3>
             <p class="hint">No provider WSS needed. Enter your own UDP SIP account once. It is sent over HTTPS to the ZEX Call gateway, stored encrypted there, and the gateway registers it for you. You get your own private gateway line. Nobody shares your password or your line.</p>
@@ -763,17 +907,33 @@ main{max-width:1180px;padding-top:28px;padding-bottom:64px}
 
     <!-- SETTINGS -->
     <section class="view" id="view-settings">
-      <div class="grid cols2">
-        <div class="card"><h3><span class="ic" data-icon="settings"></span>Call settings</h3><p class="hint">These switches work right away.</p><div id="callSettings"></div></div>
-        <div class="card"><h3><span class="ic" data-icon="speaker"></span>Audio and codecs</h3><p class="hint">Your browser and the other side agree the codec on each call. This is the usual order, for reference.</p><div id="codecList"></div></div>
-        <div class="card"><h3><span class="ic" data-icon="shield"></span>Security and privacy</h3><p class="hint">What is encrypted, and what is stored.</p><div id="securityInfo"></div>
-          <div class="actions-row"><button class="btn danger" id="clearAll"><span class="ic" data-icon="trash"></span>Clear all saved data</button></div>
+      <div class="card settings-bar">
+        <div class="grow"><b>Advanced settings</b><span id="settingsCount">Every switch works right away.</span></div>
+        <div class="settings-search"><span class="ic" data-icon="search"></span><input id="settingsSearch" placeholder="Search settings" aria-label="Search settings" autocomplete="off"></div>
+        <div class="bar-actions">
+          <button class="btn soft small" id="allOn"><span class="ic" data-icon="check"></span>Turn all on</button>
+          <button class="btn ghost small" id="allOff"><span class="ic" data-icon="x"></span>Turn all off</button>
+          <button class="btn ghost small" id="resetSettings"><span class="ic" data-icon="refresh"></span>Reset defaults</button>
         </div>
-        <div class="card"><h3><span class="ic" data-icon="globe"></span>Network</h3><p class="hint">How calls reach your server.</p><div id="networkSettings"></div>
-          <div class="actions-row" style="margin-top:4px">
+      </div>
+      <div class="card settings-empty" id="settingsNoMatch" hidden>
+        <div class="empty"><span class="ic" data-icon="search"></span><b>No setting found</b>Try another word, or clear the search.</div>
+      </div>
+      <div class="grid cols2">
+        <div class="card"><h3><span class="ic" data-icon="phone"></span>Call settings</h3><p class="hint">Incoming and outgoing call behaviour.</p><div id="callSettings"></div></div>
+        <div class="card"><h3><span class="ic" data-icon="mic"></span>Audio and video</h3><p class="hint">Applied to every new call. The other side still agrees the codec with your browser.</p><div id="audioSettings"></div></div>
+        <div class="card"><h3><span class="ic" data-icon="globe"></span>Network and registration</h3><p class="hint">How your line registers and stays reachable.</p><div id="networkSettings"></div>
+          <div class="actions-row" style="margin-top:16px">
             <button class="btn" data-go="gateway"><span class="ic" data-icon="globe"></span>Open gateway setup</button>
           </div>
           <div id="networkInfo"></div></div>
+        <div class="card"><h3><span class="ic" data-icon="bell"></span>Alerts and privacy</h3><p class="hint">Notifications, history and the screen during calls.</p><div id="alertSettings"></div></div>
+        <div class="card"><h3><span class="ic" data-icon="eye"></span>Appearance</h3><p class="hint">How ZEX Call looks on this device. Solid colours, no blur.</p><div id="appearanceSettings"></div></div>
+        <div class="card"><h3><span class="ic" data-icon="keypad"></span>Dialer</h3><p class="hint">What the Dialer page shows, and keyboard dialling.</p><div id="dialerSettings"></div></div>
+        <div class="card"><h3><span class="ic" data-icon="speaker"></span>Codec order</h3><p class="hint">The usual order, for reference. Your browser and the other side agree the codec on each call.</p><div id="codecList"></div></div>
+        <div class="card"><h3><span class="ic" data-icon="shield"></span>Security and privacy</h3><p class="hint">What is encrypted, and what is stored.</p><div id="securityInfo"></div>
+          <div class="actions-row"><button class="btn danger" id="clearAll"><span class="ic" data-icon="trash"></span>Clear all saved data</button></div>
+        </div>
       </div>
     </section>
   </main>
@@ -818,6 +978,16 @@ main{max-width:1180px;padding-top:28px;padding-bottom:64px}
         <span class="field-hint">Saved with the account. Browsers reach the WSS server directly.</span></label>
     </div>
   </details>
+  <div id="accountToggles" style="margin-bottom:6px">
+    <div class="switch-row is-on" data-acc-row="active"><span class="sw-ic"><span class="ic" data-icon="check"></span></span>
+      <div class="grow"><b>Active line</b><span>Calls go through this account</span></div>
+      <span class="sw-wrap"><button type="button" class="sw on" data-acc-toggle="active" role="switch" aria-checked="true" aria-label="Active line"></button>
+      <span class="sw-state">On</span></span></div>
+    <div class="switch-row is-on" data-acc-row="register"><span class="sw-ic"><span class="ic" data-icon="signal"></span></span>
+      <div class="grow"><b>Register after saving</b><span>Go live as soon as the account is saved</span></div>
+      <span class="sw-wrap"><button type="button" class="sw on" data-acc-toggle="register" role="switch" aria-checked="true" aria-label="Register after saving"></button>
+      <span class="sw-state">On</span></span></div>
+  </div>
   <div class="modal-actions">
     <button type="button" class="btn ghost" data-close="accountDialog">Cancel</button>
     <button type="submit" class="btn" id="saveAccount"><span class="ic" data-icon="check"></span>Save account</button>
@@ -953,7 +1123,7 @@ const ICONS={
  video:'<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/>',
  accounts:'<rect x="2.8" y="5" width="18.4" height="14" rx="2.5"/><circle cx="8.3" cy="10.8" r="2.3"/><path d="M5.4 16.4c.7-1.7 1.7-2.5 2.9-2.5s2.2.8 2.9 2.5M14.8 9.5h3.8M14.8 13h3.8"/>',
  contacts:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.9-3.4 3.6-5 7-5s6.1 1.6 7 5"/>',
- history:'<path d="M4.2 5.2A8.6 8.6 0 1 1 3.6 13"/><path d="M3.4 4.6v4.6h4.6"/><path d="M12 7.6V12l3.4 2.1"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/>',
+ history:'<path d="M3.5 12a8.5 8.5 0 1 1 2.5 6"/><path d="M3.5 12H8M3.5 12V7.5"/><path d="M12 7.5V12l3.2 2"/>',
  messages:'<path d="M20 15.5a2.5 2.5 0 0 1-2.5 2.5H8l-4.5 3.5v-14A2.5 2.5 0 0 1 6 5h11.5A2.5 2.5 0 0 1 20 7.5z"/><path d="M7.5 10h9M7.5 13.5h5.5"/>',
  team:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.2 19.5c.8-3 3-4.5 5.8-4.5s5 1.5 5.8 4.5"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.8 15.3c1.7.7 2.7 2 3.2 4.2"/>',
  settings:'<path d="M4 7h6M16 7h4M4 12h2M12 12h8M4 17h9M19 17h1"/><circle cx="13" cy="7" r="2.4" fill="#fff"/><circle cx="9" cy="12" r="2.4" fill="#fff"/><circle cx="16" cy="17" r="2.4" fill="#fff"/>',
@@ -988,7 +1158,10 @@ const ICONS={
  wand:'<path d="m5 19 9.5-9.5M15 4l.7 1.8L17.5 6.5l-1.8.7L15 9l-.7-1.8L12.5 6.5l1.8-.7zM19.5 11l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5zM6 3.5l.5 1.3 1.3.5-1.3.5L6 7.1l-.5-1.3-1.3-.5 1.3-.5z"/>',
  lock:'<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.3"/>',
  moon:'<path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5z"/>',
- refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5"/>'
+ refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5"/>',
+ bell:'<path d="M6 16.5v-5a6 6 0 0 1 12 0v5l1.6 3.2H4.4z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/>',
+ vibrate:'<rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.5 8.5v7M19.5 8.5v7M2 10.5v3M22 10.5v3"/>'
 };
 function icon(name){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||""}</svg>`}
 function paintIcons(root){(root||document).querySelectorAll("[data-icon]").forEach(el=>{el.innerHTML=icon(el.dataset.icon)})}
@@ -1001,7 +1174,14 @@ let contacts=store.get("contacts",[]).filter(c=>!(c.id==="c1"&&String(c.name).st
 let history=store.get("history",[]).filter(h=>!String(h.type).startsWith("Demo"));
 let inbox=store.get("inbox",[]).filter(m=>!(["m1","m2"].includes(m.id)&&/voicemail|Welcome to ZEX Call/i.test(m.body||"")));
 try{localStorage.removeItem("zexcall.demo")}catch(e){}
-let settings=Object.assign({dnd:false,autoAnswer:false,stun:true,keypadTones:true,autoRegister:true,gatewayWss:""},store.get("settings",{}));
+const DEFAULT_SETTINGS={dnd:false,autoAnswer:false,ringtone:true,keypadTones:true,vibrate:false,confirmCall:false,clearDialAfterCall:false,
+ echoCancellation:true,noiseSuppression:true,autoGainControl:true,answerWithVideo:false,
+ stun:true,autoRegister:true,autoRetry:true,sessionTimers:false,
+ notifications:false,saveHistory:true,wakeLock:true,
+ showAccountPill:true,compact:false,animations:true,largeText:false,stickyTopbar:true,
+ showQuickCall:true,showLineStatus:true,showVideoBtn:true,keyboardDial:true,
+ showCallBanner:true,showKeyLetters:true,gatewayWss:""};
+let settings=Object.assign({...DEFAULT_SETTINGS},store.get("settings",{}));
 let activeId=store.get("activeId",null);
 if(!accounts.some(a=>a.id===activeId))activeId=accounts[0]?accounts[0].id:null;
 /* Live registration state, in memory only: idle | registering | registered | failed */
@@ -1010,7 +1190,29 @@ let ua=null, session=null, callTimer=null, callSeconds=0, currentCall=null, regT
 const VIEWS=[["dialer","Dialer","Call any number or SIP address.","phone"],["gateway","Gateway","Web calling for UDP SIP accounts.","globe"],["accounts","SIP Accounts","Many lines, one active line.","accounts"],
  ["contacts","Contacts","People and extensions.","contacts"],["history","History","Recent calls.","history"],
  ["messages","Messages","SIP messages and drafts.","messages"],["team","Team","Extensions and what needs a PBX.","team"],
- ["settings","Settings","Call behaviour, security and network.","settings"]];
+ ["settings","Settings","Advanced switches for everything.","settings"]];
+function mediaConstraints(video){return{audio:{echoCancellation:!!settings.echoCancellation,noiseSuppression:!!settings.noiseSuppression,autoGainControl:!!settings.autoGainControl},video:!!video}}
+function iceConfig(){return{iceServers:settings.stun?[{urls:"stun:stun.l.google.com:19302"}]:[]}}
+function notifyUser(title,body){try{if(settings.notifications&&"Notification"in window&&Notification.permission==="granted"&&document.hidden)new Notification(title,{body})}catch(e){}}
+let wakeLockObj=null;
+async function requestWakeLock(){if(!settings.wakeLock||!navigator.wakeLock||wakeLockObj)return;try{wakeLockObj=await navigator.wakeLock.request("screen");wakeLockObj.addEventListener("release",()=>{wakeLockObj=null})}catch(e){}}
+function releaseWakeLock(){if(wakeLockObj){try{wakeLockObj.release()}catch(e){}wakeLockObj=null}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&currentCall)requestWakeLock()});
+function applySettings(){
+  document.body.classList.toggle("compact",!!settings.compact);
+  document.body.classList.toggle("no-anim",!settings.animations);
+  document.body.classList.toggle("large-text",!!settings.largeText);
+  document.body.classList.toggle("sticky-top",!!settings.stickyTopbar);
+  document.body.classList.toggle("no-key-letters",!settings.showKeyLetters);
+  const q=$("#quickCard"),l=$("#lineCard"),v=$("#videoBtn"),b=$("#callReady"),p=$("#activeAccountPill");
+  if(p)p.hidden=!settings.showAccountPill;
+  if(q)q.hidden=!settings.showQuickCall;
+  if(l)l.hidden=!settings.showLineStatus;
+  if(v)v.hidden=!settings.showVideoBtn;
+  if(b)b.hidden=!settings.showCallBanner;
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute("content","#D81B60");
+}
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3600)}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function initials(n){return (n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"?"}
@@ -1019,10 +1221,10 @@ function isRegistered(){return reg.state==="registered"&&reg.accountId===activeI
 /* Navigation */
 function buildNav(){
   $("#sideNav").innerHTML=VIEWS.map(([id,label,,ic])=>`<button data-view="${id}"><span class="ic">${icon(ic)}</span>${label}</button>`).join("");
-  const bottom=[["dialer","Dialer","phone"],["gateway","Gateway","globe"],["accounts","Accounts","accounts"],["contacts","Contacts","contacts"]];
+  const bottom=[["dialer","Dialer","phone"],["gateway","Gateway","globe"],["accounts","Accounts","accounts"],["contacts","Contacts","contacts"],["history","History","history"]];
   $("#bottomNav").innerHTML=bottom.map(([id,label,ic])=>`<button data-view="${id}"><span class="ic">${icon(ic)}</span><span class="lbl">${label}</span></button>`).join("")
     +`<button id="moreBtn"><span class="ic">${icon("more")}</span><span class="lbl">More</span></button>`;
-  $("#moreList").innerHTML=[["history","History","Recent calls","history"],["messages","Messages","SIP messages and drafts","messages"],["team","Team","Extensions and PBX features","team"],["settings","Settings","Call behaviour, security, network","settings"]]
+  $("#moreList").innerHTML=[["messages","Messages","SIP messages and drafts","messages"],["team","Team","Extensions and PBX features","team"],["settings","Settings","Advanced switches for everything","settings"]]
     .map(([id,label,sub,ic])=>`<button class="more-row" data-more="${id}"><span class="ic">${icon(ic)}</span><span>${label}<small>${sub}</small></span><span class="ic chev">${icon("chevR")}</span></button>`).join("");
   $$("[data-view]").forEach(b=>b.onclick=()=>go(b.dataset.view));
   $$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -1034,26 +1236,48 @@ function go(id){
   currentView=id;
   $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+id));
   $$("[data-view]").forEach(b=>{const on=b.dataset.view===id;b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
-  const mb=$("#moreBtn");if(mb)mb.classList.toggle("active",["history","messages","team","settings"].includes(id));
+  const mb=$("#moreBtn");if(mb)mb.classList.toggle("active",["messages","team","settings"].includes(id));
   const v=VIEWS.find(x=>x[0]===id);if(v){$("#pageTitle").textContent=v[1];$("#pageSub").textContent=v[2]}
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({top:0,behavior:settings.animations?"smooth":"auto"});
 }
 /* Dialer */
 const KEYS=[["1",""],["2","ABC"],["3","DEF"],["4","GHI"],["5","JKL"],["6","MNO"],["7","PQRS"],["8","TUV"],["9","WXYZ"],["*",""],["0","+"],["#",""]];
 let audioCtx=null;
-function dtmf(k){if(settings.keypadTones===false)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();
+function dtmf(k){if(!settings.keypadTones)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();
   const f={"1":[697,1209],"2":[697,1336],"3":[697,1477],"4":[770,1209],"5":[770,1336],"6":[770,1477],"7":[852,1209],"8":[852,1336],"9":[852,1477],"*":[941,1209],"0":[941,1336],"#":[941,1477]}[k];if(!f)return;
   const g=audioCtx.createGain();g.gain.value=.07;g.connect(audioCtx.destination);
   f.forEach(fr=>{const o=audioCtx.createOscillator();o.frequency.value=fr;o.connect(g);o.start();o.stop(audioCtx.currentTime+.16)})}catch(e){}}
-function pressKey(k){dtmf(k);if(session&&currentCall&&currentCall.live){try{session.sendDTMF(k)}catch(e){}}}
+function pressKey(k){dtmf(k);if(settings.vibrate&&navigator.vibrate)try{navigator.vibrate(15)}catch(e){}if(session&&currentCall&&currentCall.live){try{session.sendDTMF(k)}catch(e){}}}
+let ringTimer=null;
+function ringOnce(){if(settings.vibrate&&navigator.vibrate)try{navigator.vibrate([400,200,400])}catch(e){}
+  if(!settings.ringtone)return;
+  try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  const g=audioCtx.createGain();g.gain.value=.05;g.connect(audioCtx.destination);
+  [440,480].forEach(fr=>{const o=audioCtx.createOscillator();o.frequency.value=fr;o.connect(g);
+    o.start();o.stop(audioCtx.currentTime+.9)})}catch(e){}}
+function startRing(){stopRing();if(!settings.ringtone&&!settings.vibrate)return;ringOnce();ringTimer=setInterval(ringOnce,3000)}
+function stopRing(){if(ringTimer)clearInterval(ringTimer);ringTimer=null;if(navigator.vibrate)try{navigator.vibrate(0)}catch(e){}}
 function buildKeys(){
   $("#keys").innerHTML=KEYS.map(([k,s])=>`<button class="key" data-key="${k}" aria-label="Key ${k}"><b>${k}</b><span>${s||"&nbsp;"}</span></button>`).join("");
-  $$(".key").forEach(b=>b.onclick=()=>{const inp=$("#dialInput");if(inp.value.length<40)inp.value+=b.dataset.key;pressKey(b.dataset.key)});
-  $("#backspace").onclick=()=>{$("#dialInput").value=$("#dialInput").value.slice(0,-1);$("#dialInput").focus()};
+  $$(".key").forEach(b=>{
+    let longTimer=null,longDone=false;
+    b.addEventListener("pointerdown",()=>{longDone=false;
+      if(b.dataset.key==="0")longTimer=setTimeout(()=>{longDone=true;const inp=$("#dialInput");
+        if(inp.value.length<40)inp.value+="+";pressKey("0")},500)});
+    ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>clearTimeout(longTimer)));
+    b.onclick=()=>{if(longDone)return;const inp=$("#dialInput");
+      if(inp.value.length<40)inp.value+=b.dataset.key;pressKey(b.dataset.key)};
+  });
+  let bsTimer=null,bsLong=false;
+  $("#backspace").addEventListener("pointerdown",()=>{bsLong=false;
+    bsTimer=setTimeout(()=>{bsLong=true;$("#dialInput").value="";toast("Number cleared.")},550)});
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>$("#backspace").addEventListener(ev,()=>clearTimeout(bsTimer)));
+  $("#backspace").onclick=()=>{if(bsLong)return;$("#dialInput").value=$("#dialInput").value.slice(0,-1);$("#dialInput").focus()};
   $("#callBtn").onclick=()=>startCall(false);
   $("#videoBtn").onclick=()=>startCall(true);
   $("#endBtn").onclick=()=>endCall("Call ended");
-  $("#declineBtn").onclick=()=>{if(session){try{session.terminate()}catch(e){}}endCall("Call declined")};
+  $("#declineBtn").onclick=()=>{if(currentCall)currentCall.result="Declined";if(session){try{session.terminate()}catch(e){}}endCall("Call declined")};
   $("#answerBtn").onclick=answerIncoming;
 }
 const CONTROLS=[["mute","mic","Mute"],["hold","hold","Hold"],["keypad","keypad","Keypad"],["transfer","transfer","Transfer"],["video","video","Video"]];
@@ -1068,14 +1292,13 @@ function showCallUI(name,state){
   $("#answerRow").hidden=true;$("#endBtn").hidden=false;$("#callPanel").hidden=true;
   $("#remoteVideo").classList.remove("show");$("#remoteVideo").srcObject=null;
   $$("[data-ctl]").forEach(b=>{b.classList.remove("on");b.setAttribute("aria-pressed","false")});
-  $("#incall").classList.add("show");
+  $("#incall").classList.add("show");requestWakeLock();
   $("#incall").scrollIntoView({behavior:"smooth",block:"center"});
 }
 function normalizeDial(t){t=String(t||"").trim();if(t.includes("@"))return t;let d=t.replace(/[^0-9*#]/g,"");if(d.startsWith("00"))d=d.slice(2);if(/^01[3-9][0-9]{8}$/.test(d))d="88"+d;return d}
-function startCall(video,preset){
+function startCall(video,preset,confirmed){
   const target=(preset||$("#dialInput").value).trim();
   if(currentCall){toast("A call is already in progress. End it first.");return}
-  if(settings.dnd){toast("Do not disturb is on. Turn it off in Settings to call.");return}
   const acc=activeAccount();
   if(!acc){toast("Call is not ready yet. Connect your line through the gateway first.");go("gateway");return}
   if(!isRegistered()){
@@ -1085,6 +1308,10 @@ function startCall(video,preset){
     registerAccount(acc);return;
   }
   if(!target){toast("Enter a number first.");$("#dialInput").focus();return}
+  if(settings.confirmCall&&!confirmed){
+    confirmAction("Call "+target+"?","Call through "+acc.name+" ("+acc.user+"@"+acc.server+").","Call now",()=>startCall(video,preset,true));
+    return;
+  }
   const contact=contacts.find(c=>c.number===target);
   currentCall={target,name:contact?contact.name:target,video:!!video,live:true,direction:"Outgoing",connected:false};
   showCallUI(currentCall.name,(video?"Video calling ":"Calling ")+target+" ...");
@@ -1092,8 +1319,7 @@ function startCall(video,preset){
   {
     try{
       const dial=normalizeDial(target);const uri=dial.includes("@")?("sip:"+dial.replace(/^sip:/,"")):("sip:"+dial+"@"+acc.server);
-      session=ua.call(uri,{mediaConstraints:{audio:true,video:!!video},
-        pcConfig:{iceServers:settings.stun?[{urls:"stun:stun.l.google.com:19302"}]:[]}});
+      session=ua.call(uri,{mediaConstraints:mediaConstraints(video),pcConfig:iceConfig()});
       wireSession(session);
     }catch(e){toast("Call could not start. Check microphone permission and the WSS server.");endCall("Call could not start",true)}
   }
@@ -1101,7 +1327,7 @@ function startCall(video,preset){
 function wireSession(s){
   s.on("progress",()=>{if(currentCall)$("#callState").textContent="Ringing..."});
   s.on("accepted",connected);s.on("confirmed",connected);
-  s.on("failed",e=>endCall("Call failed: "+friendlyCause(e&&e.cause)));
+  s.on("failed",e=>{if(currentCall)currentCall.result="Failed";endCall("Call failed: "+friendlyCause(e&&e.cause))});
   s.on("ended",()=>endCall("Call ended"));
   if(s.connection)s.connection.addEventListener("track",e=>{
     if(e.track.kind==="video"){const v=$("#remoteVideo");v.srcObject=e.streams[0];v.classList.add("show")}
@@ -1116,15 +1342,18 @@ function connected(){
   callTimer=setInterval(()=>{callSeconds++;$("#callTimer").textContent=fmt(callSeconds)},1000);
 }
 function endCall(msg,skipHistory){
+  stopRing();releaseWakeLock();
   if(session){try{session.terminate()}catch(e){}session=null}
   clearInterval(callTimer);
-  if(currentCall&&!skipHistory){
+  if(currentCall&&!skipHistory&&settings.saveHistory){
     history.unshift({id:"h"+Date.now(),name:currentCall.name,number:currentCall.target,
       when:new Date().toLocaleString(),duration:fmt(callSeconds),
       type:currentCall.video?"Video":"Voice",
-      direction:currentCall.direction||"Outgoing"});
+      direction:currentCall.direction||"Outgoing",
+      result:currentCall.result||(currentCall.connected?"Connected":currentCall.direction==="Incoming"?"Missed":"No answer")});
     history=history.slice(0,200);store.set("history",history);renderHistory();renderStats();
   }
+  if(settings.clearDialAfterCall&&currentCall&&currentCall.direction!=="Incoming")$("#dialInput").value="";
   currentCall=null;callSeconds=0;
   $("#incall").classList.remove("show");$("#callPanel").hidden=true;
   $("#remoteVideo").classList.remove("show");$("#remoteVideo").srcObject=null;$("#remoteAudio").srcObject=null;
@@ -1132,8 +1361,8 @@ function endCall(msg,skipHistory){
 }
 function answerIncoming(){
   if(!session||!currentCall)return;
-  try{session.answer({mediaConstraints:{audio:true,video:false},
-    pcConfig:{iceServers:settings.stun?[{urls:"stun:stun.l.google.com:19302"}]:[]}});connected()}
+  try{session.answer({mediaConstraints:mediaConstraints(settings.answerWithVideo),pcConfig:iceConfig()});
+    stopRing();$("#callState").textContent="Connecting..."}
   catch(e){toast("Could not answer. Check microphone permission.");endCall("Call failed",true)}
 }
 function control(id,btn){
@@ -1230,7 +1459,7 @@ function renderAccounts(){
           ${isActive?'<span class="chip">Active line</span>':""}
           <span class="chip ${st.chip}"><span class="dot ${st.dot}"></span>${st.chipText}</span>
         </div>
-        <p class="acc-meta">${a.mode==="gateway"?"Via ZEX Gateway · ":""}Transport ${esc(a.transport||"WSS")}${a.wss?" · WSS saved":" · UDP only: gateway needed for web"}${a.callerid?" · Caller ID "+esc(a.callerid):""}${a.display?" · Shows as "+esc(a.display):""}</p>
+        <p class="acc-meta">${a.mode==="gateway"?"Via ZEX Gateway · ":""}Transport ${esc(a.transport||"WSS")}${a.wss?" · WSS saved":" · No WSS: gateway needed for web"}${a.callerid?" · Caller ID "+esc(a.callerid):""}${a.display?" · Shows as "+esc(a.display):""}</p>
         <p class="acc-note ${st.note[0]}"><span class="ic">${icon(st.note[1])}</span><span>${esc(st.note[2])}</span></p>
         <div class="acc-actions">
           ${isActive
@@ -1265,7 +1494,7 @@ function renderAccounts(){
     :"Via "+acc.name+" ("+s.chipText.toLowerCase()+")";
   $("#regText").textContent=s.label;$("#regHint").textContent=s.hint;
   $("#regDot").className="dot "+s.dot;
-  $("#regTextM").textContent=s.label;$("#regDotM").className="dot "+s.dot;
+  $("#regTextM").textContent=s.chipText;$("#regDotM").className="dot "+s.dot;
   renderStats();renderGateway();renderCallReady();
 }
 function renderCallReady(){
@@ -1312,7 +1541,7 @@ function renderCallReady(){
   if(callBtn){
     callBtn.classList.toggle("not-ready",!ready&&!connecting);
     callBtn.classList.toggle("registering",connecting);
-    $("#callBtnText").textContent=ready?"Call":connecting?"Registering...":"Register to call";
+    $("#callBtnText").textContent="Call";
   }
   if(videoBtn){
     videoBtn.classList.toggle("not-ready",!ready&&!connecting);
@@ -1332,6 +1561,7 @@ function flashAccount(id){
 function saveAccounts(){store.set("accounts",accounts.map(({registered,...a})=>a));store.set("activeId",activeId)}
 function scheduleAutoRetry(accId){
   clearTimeout(autoRetryTimer);
+  if(!settings.autoRetry)return;
   autoRetryTimer=setTimeout(()=>{
     const acc=accounts.find(a=>a.id===accId);
     if(acc&&acc.wss&&activeId===accId&&reg.state==="failed"&&!currentCall)registerAccount(acc,{silent:true,auto:true});
@@ -1360,7 +1590,7 @@ function deleteAccount(id){
       if(id===activeId)stopUA();
       accounts=accounts.filter(a=>a.id!==id);
       if(activeId===id)activeId=accounts[0]?accounts[0].id:null;
-      saveAccounts();renderAccounts();toast("Account deleted.");
+      saveAccounts();renderAccounts();toast("Account deleted.");const nextLine=activeAccount();if(settings.autoRegister&&nextLine&&nextLine.wss)registerAccount(nextLine,{silent:true});
     });
 }
 /* JsSIP is bundled in this file. No CDN, so registration never waits on a library download. */
@@ -1387,7 +1617,7 @@ async function registerAccount(acc,opts){
     const socket=new JsSIP.WebSocketInterface(acc.wss);
     ua=new JsSIP.UA({sockets:[socket],uri:"sip:"+acc.user+"@"+acc.server,
       password:acc.pass||undefined,display_name:acc.display||acc.name,
-      register:true,session_timers:true,register_expires:300});
+      register:true,session_timers:!!settings.sessionTimers,register_expires:300});
     regTimeout=setTimeout(()=>{
       if(reg.state==="registering"&&reg.accountId===acc.id){
         stopUA();
@@ -1418,14 +1648,26 @@ async function registerAccount(acc,opts){
     });
     ua.on("newRTCSession",e=>{
       if(e.originator!=="remote")return;
-      if(currentCall||settings.dnd){try{e.session.terminate({status_code:486})}catch(err){}return}
+      if(currentCall||settings.dnd){
+        const missedFrom=(e.request.from&&e.request.from.uri&&e.request.from.uri.user)||"Unknown";
+        const missedContact=contacts.find(c=>c.number===missedFrom);
+        history.unshift({id:"h"+Date.now(),name:missedContact?missedContact.name:missedFrom,number:missedFrom,
+          when:new Date().toLocaleString(),duration:"00:00",type:"Voice",direction:"Incoming",
+          result:settings.dnd?"Missed (Do not disturb)":"Missed (busy)"});
+        if(settings.saveHistory){history=history.slice(0,200);store.set("history",history);renderHistory();renderStats()}
+        else history=history.slice(1);
+        try{e.session.terminate({status_code:486})}catch(err){}
+        toast("Missed call from "+missedFrom+(settings.dnd?" (Do not disturb is on)":" (line busy)"));
+        return}
       session=e.session;
       const from=(e.request.from&&e.request.from.uri&&e.request.from.uri.user)||"Unknown";
       const contact=contacts.find(c=>c.number===from);
       currentCall={target:from,name:contact?contact.name:from,video:false,live:true,direction:"Incoming",connected:false};
       go("dialer");showCallUI(currentCall.name,"Incoming call from "+from);
+      notifyUser("Incoming call","Call from "+from+" on ZEX Call");
       $("#answerRow").hidden=false;$("#endBtn").hidden=true;
       wireSession(session);
+      startRing();
       if(settings.autoAnswer)answerIncoming();
     });
     ua.on("newMessage",e=>{
@@ -1433,6 +1675,7 @@ async function registerAccount(acc,opts){
       const from=(e.request.from&&e.request.from.uri&&e.request.from.uri.user)||"Unknown";
       inbox.unshift({id:"m"+Date.now(),from,body:e.request.body||"",time:new Date().toLocaleString(),kind:"Message"});
       store.set("inbox",inbox);renderInbox();toast("New SIP message from "+from);
+      notifyUser("New SIP message","Message from "+from);
     });
     ua.start();
   }catch(e){
@@ -1469,9 +1712,21 @@ function validHost(h){
   if(!h||h.length>253)return false;
   const host=h.split(":")[0];
   if(/^\d+\.\d+\.\d+\.\d+$/.test(host))return host.split(".").every(n=>+n>=0&&+n<=255);
-  return /^([a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?\.)*[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?$/.test(host)&&host.includes(".");
+  return host==="localhost"||(/^([a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?\.)*[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?$/.test(host)&&host.includes("."));
 }
+let accFormState={active:true,register:true};
+function paintAccToggles(){
+  $$("[data-acc-toggle]").forEach(b=>{
+    const on=!!accFormState[b.dataset.accToggle];
+    b.classList.toggle("on",on);b.setAttribute("aria-checked",on);
+    const row=b.closest(".switch-row");row.classList.toggle("is-on",on);
+    row.querySelector(".sw-state").textContent=on?"On":"Off";
+  });
+}
+$$("[data-acc-toggle]").forEach(b=>b.onclick=()=>{accFormState[b.dataset.accToggle]=!accFormState[b.dataset.accToggle];paintAccToggles()});
+$$("[data-acc-row]").forEach(row=>row.addEventListener("click",e=>{if(!e.target.closest("[data-acc-toggle]"))row.querySelector("[data-acc-toggle]").click()}));
 function openAccount(a){
+  accFormState={active:!a||a.id===activeId,register:true};paintAccToggles();
   $("#accountDialogTitle").textContent=a?"Edit SIP account":"Add SIP account";
   $("#saveAccount").innerHTML=`<span class="ic">${icon("check")}</span>${a?"Save changes":"Save account"}`;
   $("#f-id").value=a?a.id:"";$("#f-name").value=a?a.name:"";$("#f-display").value=a?a.display||"":"";
@@ -1533,15 +1788,21 @@ function saveAccountFromForm(){
   if(!validateAccount(data))return;
   const i=accounts.findIndex(a=>a.id===data.id);
   const wasActive=data.id===activeId;
-  const wasRegistered=wasActive&&reg.state==="registered";
+  const makeActive=!!accFormState.active;
   if(i>=0)accounts[i]={...accounts[i],...data};else accounts.push(data);
-  if(wasActive)stopUA();
-  activeId=data.id;saveAccounts();
+  if(wasActive||makeActive)stopUA();
+  if(makeActive)activeId=data.id;
+  else if(wasActive){const other=accounts.find(a=>a.id!==data.id);activeId=other?other.id:null}
+  saveAccounts();
+  if(data.mode==="gateway"){settings.gatewayWss=data.wss;store.set("settings",settings)}
   $("#accountDialog").close();
   go("accounts");renderAccounts();flashAccount(data.id);
-  toast(i>=0?"Account saved.":"SIP account added."+(wssNote?" "+wssNote:""));
-  if(data.wss)registerAccount(data);
-  else toast("Account saved. Add a WSS server when you are ready to register from this browser.");
+  if(makeActive&&accFormState.register&&data.wss){
+    toast((i>=0?"Account saved.":"SIP account added.")+(wssNote?" "+wssNote:""));
+    registerAccount(data);
+  }else if(!data.wss)toast("Account saved. Add a WSS server when you are ready to register from this browser.");
+  else if(!makeActive)toast("Account saved. Press Use line when you want calls to go through it.");
+  else toast("Account saved, not registered. Press Register when you are ready.");
 }
 </script>
 <script>
@@ -1578,10 +1839,11 @@ function renderContacts(){
       <button class="btn small" data-call="${esc(c.number)}"><span class="ic">${icon("phone")}</span>Call</button></div>`).join("")
     :`<div class="empty"><span class="ic">${icon("star")}</span><b>No favourites yet</b>Star a contact and it appears here for one-tap calling.</div>`;
   $("#teamList").innerHTML=contacts.length?contacts.map(c=>`
-    <div class="row"><div class="avatar">${esc(initials(c.name))}</div>
-      <div class="grow"><b>${esc(c.name)}</b><span>Extension ${esc(c.number)}</span></div>
-      <button class="btn soft small" data-msg="${esc(c.number)}"><span class="ic">${icon("messages")}</span>Message</button>
-      <button class="btn small" data-call="${esc(c.number)}"><span class="ic">${icon("phone")}</span>Call</button></div>`).join("")
+    <article class="account-card">
+      <div class="acc-head"><div class="avatar">${esc(initials(c.name))}</div>
+        <div class="grow"><b>${esc(c.name)}</b><span>Extension ${esc(c.number)}</span></div></div>
+      <div class="acc-actions">${contactActions(c,true)}</div>
+    </article>`).join("")
     :`<div class="empty"><span class="ic">${icon("team")}</span><b>No extensions yet</b>Add contacts and they appear here as team extensions.</div>`;
   bindContactButtons();
   $$("[data-fav]").forEach(b=>b.onclick=()=>{
@@ -1606,45 +1868,124 @@ function openContact(c){
 }
 function renderHistory(){
   $("#historyList").innerHTML=history.length?history.map(h=>`
-    <div class="row"><div class="avatar">${esc(initials(h.name))}</div>
-      <div class="grow"><b>${esc(h.name)}</b><span>${esc(h.number)} · ${esc(h.when)}</span></div>
-      <span class="chip">${esc(h.type)}</span>
-      <span class="chip grey">${esc(h.direction||"Outgoing")}</span>
-      <span class="chip grey">${esc(h.duration)}</span>
-      <button class="btn soft small" data-call="${esc(h.number)}"><span class="ic">${icon("refresh")}</span>Call again</button></div>`).join("")
+    <article class="account-card">
+      <div class="acc-head"><div class="avatar">${esc(initials(h.name))}</div>
+        <div class="grow"><b>${esc(h.name)}</b><span>${esc(h.number)} · ${esc(h.when)}</span></div></div>
+      <div class="hist-meta">
+        <span class="chip ${h.direction==="Incoming"?"green":""}">${esc(h.direction||"Outgoing")}</span>
+        <span class="chip grey">${esc(h.type)}</span>
+        <span class="chip grey">${esc(h.duration)}</span>
+        ${h.result&&h.result!=="Connected"?`<span class="chip ${/Missed|Declined/.test(h.result)?"amber":"red"}">${esc(h.result)}</span>`:""}
+      </div>
+      <div class="acc-actions">
+        <button class="btn small" data-call="${esc(h.number)}"><span class="ic">${icon("phone")}</span>Call again</button>
+        <button class="btn danger small" data-hdel="${h.id}"><span class="ic">${icon("trash")}</span>Delete</button>
+      </div>
+    </article>`).join("")
     :`<div class="empty"><span class="ic">${icon("history")}</span><b>No calls yet</b>Calls you make and receive will appear here.</div>`;
   bindContactButtons($("#historyList"));
+  $$("[data-hdel]").forEach(b=>b.onclick=()=>{
+    history=history.filter(h=>h.id!==b.dataset.hdel);
+    store.set("history",history);renderHistory();renderStats();toast("History entry deleted.");
+  });
 }
 function renderInbox(){
   $("#inboxList").innerHTML=inbox.length?inbox.map(m=>`
-    <div class="row"><div class="avatar">${esc(initials(m.from))}</div>
-      <div class="grow"><b>${esc(m.from)}</b><span>${esc(m.body)}</span></div>
-      <span class="chip ${m.kind==="Draft"?"amber":""}">${esc(m.kind)}</span>
-      <span class="chip grey">${esc(m.time)}</span></div>`).join("")
+    <article class="account-card">
+      <div class="acc-head"><div class="avatar">${esc(initials(m.from))}</div>
+        <div class="grow"><b>${esc(m.from)}</b><span>${esc(m.time)}</span></div>
+        <span class="chip ${m.kind==="Draft"?"amber":m.kind==="Sent"?"grey":"green"}">${esc(m.kind)}</span></div>
+      <p class="acc-meta" style="color:var(--ink);font-size:15px">${esc(m.body)}</p>
+    </article>`).join("")
     :`<div class="empty"><span class="ic">${icon("messages")}</span><b>Inbox is empty</b>SIP messages arrive here while your line is registered.</div>`;
 }
 const SETTING_GROUPS={
- callSettings:[["dnd","Do not disturb","Block outgoing calls and refuse incoming calls","moon"],
+ callSettings:[["dnd","Do not disturb","Refuse incoming calls. You can still call out","moon"],
    ["autoAnswer","Auto answer","Answer incoming calls automatically","phone"],
-   ["keypadTones","Keypad tones","Play a tone when you press a dial key","speaker"]],
+   ["ringtone","Ringtone","Play a ring sound for incoming calls","speaker"],
+   ["keypadTones","Keypad tones","Beep when you press dialer keys","keypad"],
+   ["vibrate","Vibration","Vibrate on key presses and incoming calls","vibrate"],
+   ["confirmCall","Confirm before calling","Ask once before every outgoing call","check"],
+   ["clearDialAfterCall","Clear number after call","Empty the dialer when a call ends","backspace"]],
+ audioSettings:[["echoCancellation","Echo cancellation","Stop the other side hearing their own voice","mic"],
+   ["noiseSuppression","Noise suppression","Reduce background noise from your microphone","speaker"],
+   ["autoGainControl","Auto volume","Keep your microphone level steady","signal"],
+   ["answerWithVideo","Answer with video","Turn your camera on when you answer","video"]],
  networkSettings:[["stun","STUN server","Helps call audio pass through routers","globe"],
-   ["autoRegister","Auto register","Register the active line when this page opens","refresh"]]
+   ["autoRegister","Auto register","Register the active line when the page opens","refresh"],
+   ["autoRetry","Auto retry","Retry registration by itself after a failure","signal"],
+   ["sessionTimers","Session timers","Sends Session-Expires. Some servers reject calls with this on, so it is off unless your provider needs it","history"]],
+ alertSettings:[["notifications","Browser notifications","Notify about calls and messages when this tab is hidden","bell"],
+   ["saveHistory","Save call history","Keep calls in History on this browser","history"],
+   ["wakeLock","Keep screen awake","Stop the screen sleeping during a call","sun"]],
+ appearanceSettings:[["showAccountPill","Account pill on top","Show the active account pill next to the page title","check"],
+   ["compact","Compact layout","Smaller spacing, more on screen","settings"],
+   ["animations","Animations","Page and button motion","play"],
+   ["largeText","Large text","Bigger text and buttons everywhere","eye"],
+   ["stickyTopbar","Sticky page title","Keep the title and Add account button on screen while scrolling","check"]],
+ dialerSettings:[["showQuickCall","Quick call card","Show favourite contacts on the Dialer","star"],
+   ["showLineStatus","Line status card","Show your SIP lines on the Dialer","signal"],
+   ["showVideoBtn","Video button","Show the Video button beside Call","video"],
+   ["keyboardDial","Keyboard dialling","Type digits anywhere to fill the dialer","keypad"],
+   ["showCallBanner","Call ready banner","Show the ready or not ready sign above the dialer","info"],
+   ["showKeyLetters","Keypad letters","Show ABC, DEF letters under the dialer numbers","keypad"]]
 };
+const SETTING_TITLES={};
+Object.values(SETTING_GROUPS).flat().forEach(([k,t])=>SETTING_TITLES[k]=t);
+function settingsCountText(){
+  const keys=Object.keys(SETTING_TITLES);
+  const on=keys.filter(k=>settings[k]).length;
+  return on+" of "+keys.length+" switches on. Saved in this browser.";
+}
+async function applySettingSideEffect(k){
+  applySettings();
+  if(k==="notifications"&&settings.notifications){
+    if(!("Notification"in window)){settings.notifications=false;store.set("settings",settings);renderSettings();toast("This browser does not support notifications.");return}
+    if(Notification.permission==="default")await Notification.requestPermission();
+    if(Notification.permission!=="granted"){settings.notifications=false;store.set("settings",settings);renderSettings();toast("Notifications are blocked in this browser. Allow them in the browser site settings.");return}
+  }
+  if(k==="sessionTimers"){
+    const acc=activeAccount();
+    if(acc&&acc.wss&&(reg.state==="registered"||reg.state==="registering")){toast("Session timers "+(settings.sessionTimers?"on":"off")+". Re-registering your line now.");registerAccount(acc,{silent:true});return}
+  }
+  if(k==="autoRegister"&&settings.autoRegister){
+    const acc=activeAccount();
+    if(acc&&acc.wss&&reg.state!=="registered"&&reg.state!=="registering")registerAccount(acc,{silent:true});
+  }
+  if(k==="wakeLock"){if(settings.wakeLock&&currentCall)requestWakeLock();else releaseWakeLock()}
+  if(k==="ringtone"||k==="vibrate"){if(currentCall&&!currentCall.connected&&currentCall.direction==="Incoming")startRing()}
+}
 function renderSettings(){
   for(const[el,items]of Object.entries(SETTING_GROUPS)){
-    $("#"+el).innerHTML=items.map(([k,t,s,ic])=>`
+    $("#"+el).innerHTML=items.map(([k,t,sub,ic])=>`
       <div class="switch-row ${settings[k]?"is-on":""}"><span class="sw-ic"><span class="ic">${icon(ic)}</span></span>
-        <div class="grow"><b>${t}</b><span>${s}</span></div>
+        <div class="grow"><b>${t}</b><span>${sub}</span></div>
         <span class="sw-wrap"><button class="sw ${settings[k]?"on":""}" data-set="${k}" role="switch" aria-checked="${!!settings[k]}" aria-label="${t}"></button>
         <span class="sw-state">${settings[k]?"On":"Off"}</span></span></div>`).join("");
   }
-  $$(".switch-row").forEach(row=>row.onclick=e=>{if(!e.target.closest(".sw"))row.querySelector(".sw").click()});
-  $$("[data-set]").forEach(b=>b.onclick=()=>{
-    const k=b.dataset.set;settings[k]=!settings[k];store.set("settings",settings);
-    b.classList.toggle("on",settings[k]);b.setAttribute("aria-checked",settings[k]);
-    const row=b.closest(".switch-row");row.classList.toggle("is-on",settings[k]);
-    row.querySelector(".sw-state").textContent=settings[k]?"On":"Off";
-    toast("Setting saved.");
+  for(const el of Object.keys(SETTING_GROUPS)){
+    const box=$("#"+el);if(!box||!box.parentNode)continue;
+    if(!box.parentNode.querySelector(".group-tools")){
+      const tools=document.createElement("div");tools.className="group-tools";
+      tools.innerHTML=`<button type="button" class="group-btn on-btn" data-group-on="${el}"><span class="ic">${icon("check")}</span>Group all on</button><button type="button" class="group-btn" data-group-off="${el}"><span class="ic">${icon("x")}</span>Group all off</button>`;
+      box.parentNode.insertBefore(tools,box);
+      tools.querySelector("[data-group-on]").onclick=()=>setGroup(el,true);
+      tools.querySelector("[data-group-off]").onclick=()=>setGroup(el,false);
+    }
+  }
+  const count=$("#settingsCount");if(count)count.textContent=settingsCountText();
+  $$("[data-set]").forEach(b=>{
+    b.onclick=async()=>{
+      const k=b.dataset.set;settings[k]=!settings[k];store.set("settings",settings);
+      b.classList.toggle("on",settings[k]);b.setAttribute("aria-checked",settings[k]);
+      const row=b.closest(".switch-row");row.classList.toggle("is-on",settings[k]);
+      row.querySelector(".sw-state").textContent=settings[k]?"On":"Off";
+      const c=$("#settingsCount");if(c)c.textContent=settingsCountText();
+      toast(SETTING_TITLES[k]+" "+(settings[k]?"on":"off")+".");
+      await applySettingSideEffect(k);
+    };
+    const row=b.closest(".switch-row");
+    row.addEventListener("click",e=>{if(!e.target.closest("[data-set]"))b.click()});
   });
   const codecs=[["Opus","HD voice, best quality on WebRTC"],["G.722","HD wideband, when the PBX offers it"],["G.711 u-law","Standard phone quality"],["G.711 a-law","Standard phone quality"]];
   $("#codecList").innerHTML=codecs.map(([n,s],i)=>`
@@ -1658,22 +1999,75 @@ function renderSettings(){
     ["signal","WSS only, gateway for UDP","Browsers cannot send plain UDP, TCP or TLS SIP. Use a provider WSS endpoint, or the ZEX Gateway page: the gateway holds the UDP account on its server and this page registers to it over WSS."],
     ["globe","Outbound proxy","Saved with each account for reference. The browser connects to the WSS server directly."]
   ].map(([ic,t,s])=>`<div class="info-row"><span class="ic">${icon(ic)}</span><div><b>${t}</b><span>${s}</span></div></div>`).join("");
+  filterSettings();
 }
+async function setGroup(el,on){
+  const items=SETTING_GROUPS[el]||[];
+  items.forEach(([k])=>settings[k]=on);
+  store.set("settings",settings);renderSettings();applySettings();
+  const card=$("#"+el)&&$("#"+el).closest(".card");
+  const title=card&&card.querySelector("h3")?card.querySelector("h3").textContent.trim():"Group";
+  toast(title+": all switches "+(on?"on":"off")+".");
+  for(const[k]of items){
+    if(["notifications","sessionTimers","autoRegister","wakeLock"].includes(k))await applySettingSideEffect(k);
+  }
+  if(!on)releaseWakeLock();
+}
+function filterSettings(){
+  const input=$("#settingsSearch");if(!input)return;
+  const q=input.value.trim().toLowerCase();let visible=0;
+  for(const el of Object.keys(SETTING_GROUPS)){
+    const box=$("#"+el);if(!box)continue;
+    let shown=0;
+    box.querySelectorAll(".switch-row").forEach(row=>{
+      const match=!q||row.textContent.toLowerCase().includes(q);
+      row.hidden=!match;if(match)shown++;
+    });
+    const card=box.closest(".card");if(card)card.hidden=shown===0;
+    visible+=shown;
+  }
+  $$("#view-settings .grid .card").forEach(card=>{
+    if(card.querySelector(".switch-row"))return;
+    card.hidden=!!q&&!card.textContent.toLowerCase().includes(q);
+  });
+  const none=$("#settingsNoMatch");if(none)none.hidden=visible!==0;
+}
+$("#settingsSearch").addEventListener("input",filterSettings);
+$("#resetSettings").onclick=()=>{
+  const gw=settings.gatewayWss;
+  settings={...DEFAULT_SETTINGS,gatewayWss:gw};
+  store.set("settings",settings);renderSettings();applySettings();releaseWakeLock();
+  toast("Settings reset to defaults.");
+};
+$("#allOn").onclick=async()=>{
+  Object.keys(SETTING_TITLES).forEach(k=>settings[k]=true);
+  store.set("settings",settings);renderSettings();applySettings();
+  toast("All switches on. Note: Do not disturb refuses incoming calls.");
+  await applySettingSideEffect("notifications");
+  await applySettingSideEffect("sessionTimers");
+};
+$("#allOff").onclick=()=>{
+  Object.keys(SETTING_TITLES).forEach(k=>settings[k]=false);
+  store.set("settings",settings);renderSettings();applySettings();releaseWakeLock();
+  toast("All switches off.");
+};
 /* Confirm dialog (no blocking browser popups) */
 let confirmCallback=null;
 function confirmAction(title,text,yesText,cb){
   $("#confirmTitle").textContent=title;$("#confirmText").textContent=text;
   $("#confirmYesText").textContent=yesText;confirmCallback=cb;
+  const ic=$("#confirmYes .ic");if(ic)ic.innerHTML=icon(/delete|clear/i.test(yesText)?"trash":"phone");
+  $("#confirmYes").className="btn "+(/delete|clear/i.test(yesText)?"danger":"");
   $("#confirmDialog").showModal();
 }
 /* Wire up */
-paintIcons();
+paintIcons();applySettings();
 let appStarted=false;
 function startApp(){
   if(appStarted)return;appStarted=true;
   buildNav();buildKeys();buildControls();
   renderAccounts();renderContacts();renderHistory();renderInbox();renderSettings();go("dialer");
-  if(settings.autoRegister!==false&&activeAccount()&&activeAccount().wss)setTimeout(()=>registerAccount(activeAccount(),{silent:true}),400);
+  if(settings.autoRegister&&activeAccount()&&activeAccount().wss)setTimeout(()=>registerAccount(activeAccount(),{silent:true}),400);
   loadJsSIP();
 }
 $$("[data-close]").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.close).close());
@@ -1720,6 +2114,9 @@ function renderGateway(){
     if(reg.state==="registered")gwSetStatus("ok","check","Registered through the gateway. Open the Dialer and call any number. Incoming calls ring here while this page stays open.");
     else if(reg.state==="registering")gwSetStatus("warn","refresh","Registering with the gateway... this can take a few seconds.");
     else if(reg.state==="failed")gwSetStatus("err","alert",reg.error||"Registration failed. Check the gateway address, username and password, then try again.");
+    else gwSetStatus("warn","signal","Gateway line is saved but offline. Press Save and register to go live.");
+  }else{
+    gwSetStatus("info","info","Gateway line is saved but not active. Press Use gateway line to call through it.");
   }
   const wssIn=$("#gw-wss");
   if(wssIn&&document.activeElement!==wssIn&&!wssIn.value)wssIn.value=settings.gatewayWss||gw.wss||"";
@@ -1727,6 +2124,8 @@ function renderGateway(){
   if(userIn&&document.activeElement!==userIn&&!userIn.value)userIn.value=gw.user||"zexweb";
   const nameIn=$("#gw-name");
   if(nameIn&&document.activeElement!==nameIn&&!nameIn.value)nameIn.value=gw.name||"";
+  const passIn=$("#gw-pass");
+  if(passIn)passIn.placeholder="Saved password will be reused";
 }
 function readGatewayForm(){
   const n=normalizeWss($("#gw-wss").value);
@@ -1764,6 +2163,8 @@ $("#gwTest").onclick=()=>{
 };
 $("#gwConnect").onclick=()=>{
   const f=readGatewayForm();if(!f.ok){$("#gw-wss").focus();return}
+  const savedGw=gatewayAccount();
+  if(!f.pass&&savedGw&&savedGw.pass)f.pass=savedGw.pass;
   if(!f.pass){setError("gw-pass","e-gw-pass","Gateway password is needed to register.");$("#gw-pass").focus();return}
   setError("gw-pass","e-gw-pass","");
   settings.gatewayWss=f.wss;store.set("settings",settings);
@@ -1789,7 +2190,6 @@ $("#f-server").addEventListener("blur",()=>{
   const server=normalizeServer($("#f-server").value);
   if(server)$("#f-server").value=server;
 });
-
 const createPublicBtn=$("#createPublicLine");
 if(createPublicBtn)createPublicBtn.onclick=async()=>{
   const n=normalizeWss($("#gw-wss").value||settings.gatewayWss||"wss://gw.sip.zexibo.com/ws");
@@ -1854,14 +2254,17 @@ $("#clearAll").onclick=()=>confirmAction("Clear all saved data?",
     ["accounts","contacts","history","inbox","settings","activeId","admin","authAttempts"].forEach(k=>localStorage.removeItem("zexcall."+k));
     try{sessionStorage.removeItem("zexcall.session")}catch(e){}
     accounts=[];contacts=[];history=[];inbox=[];activeId=null;
-    settings={dnd:false,autoAnswer:false,stun:true,gatewayWss:""};
+    settings={...DEFAULT_SETTINGS};applySettings();
+    ["gw-wss","gw-user","gw-pass","gw-name","dialInput","msgTo","msgBody","contactSearch"].forEach(id=>{const el=document.getElementById(id);if(el)el.value=""});
+    $("#gw-pass").placeholder="Gateway password";
+    gwSetStatus("","info","Not connected yet. Enter the gateway address, test it, then save and register.");
     renderAccounts();renderContacts();renderHistory();renderInbox();renderSettings();
     toast("All saved data cleared.");go("gateway");
   });
 $("#confirmYes").onclick=()=>{$("#confirmDialog").close();if(confirmCallback)confirmCallback();confirmCallback=null};
 $("#exportCsv").onclick=()=>{
   if(!history.length)return toast("No calls to export yet.");
-  const csv="Name,Number,When,Duration,Type,Direction\n"+history.map(h=>[h.name,h.number,h.when,h.duration,h.type,h.direction||"Outgoing"]
+  const csv="\ufeffName,Number,When,Duration,Type,Direction,Result\n"+history.map(h=>[h.name,h.number,h.when,h.duration,h.type,h.direction||"Outgoing",h.result||""]
     .map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
   a.download="zex-call-history.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
@@ -1883,14 +2286,17 @@ $("#sendMsg").onclick=()=>{
   inbox=inbox.slice(0,200);store.set("inbox",inbox);renderInbox();$("#msgBody").value="";
 };
 document.addEventListener("keydown",e=>{
-  if(e.target.matches("input,textarea,select")||document.querySelector("dialog[open]"))return;
+  if(document.querySelector("dialog[open]"))return;
+  if(e.key==="Enter"&&e.target.id==="dialInput"&&currentView==="dialer"&&!currentCall){startCall(false);return}
+  if(e.target.matches("input,textarea,select"))return;
+  if(!settings.keyboardDial)return;
   if(/^[0-9*#]$/.test(e.key)){const inp=$("#dialInput");if(inp.value.length<40)inp.value+=e.key;pressKey(e.key)}
   if(e.key==="Backspace")$("#dialInput").value=$("#dialInput").value.slice(0,-1);
   if(e.key==="Enter"&&currentView==="dialer"&&!currentCall)startCall(false);
 });
 window.addEventListener("online",()=>{
   const acc=activeAccount();
-  if(acc&&acc.wss&&reg.state!=="registered"&&reg.state!=="registering")registerAccount(acc,{silent:true,auto:true});
+  if(settings.autoRetry&&acc&&acc.wss&&reg.state!=="registered"&&reg.state!=="registering")registerAccount(acc,{silent:true,auto:true});
 });
 startApp();
 </script>
