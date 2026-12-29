@@ -1,6 +1,6 @@
 {
   "versionName": "1.0",
-  "versionCode": 19,
+  "versionCode": 20,
   "apkUrl": "https://www.sip.zexibo.com/zex-call-1.0.apk",
-  "notes": "ZEX Call 1.0 update: registration compatibility fix for strict providers, longer expiry, outbound/path support, clearer debug log."
+  "notes": "ZEX Call 1.0 update: incoming call reachability fix, reachable contact learned from provider, keepalive and OPTIONS ping."
 }
