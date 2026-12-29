@@ -159,3 +159,14 @@ Notes:
 - `vercel.json` - Vercel headers and the sip to www.sip redirect
 
 Private repository. Not for public distribution.
+
+## Gateway for UDP provider accounts
+
+Browsers cannot register a plain UDP SIP account. The `gateway/` folder
+solves that with a free Asterisk + Caddy server you run on a small VPS:
+the gateway registers your UDP provider account on the server, and this
+web phone registers to the gateway over WSS. In Settings, Network,
+**Gateway WSS**, save `wss://gw.sip.zexibo.com/ws` (your gateway domain),
+then **Add gateway line** and enter the gateway password. Full deploy
+guide, firewall ports and troubleshooting: `gateway/README.md`.
+The provider password stays in `gateway/.env` on the server only.
