@@ -1,6 +1,6 @@
 {
   "versionName": "1.0",
-  "versionCode": 17,
+  "versionCode": 18,
   "apkUrl": "https://www.sip.zexibo.com/zex-call-1.0.apk",
-  "notes": "ZEX Call 1.0 update: fixes 403 Forbidden registration rejection. Authenticated registration cleanup, no fast retry hammering on wrong password, Auth username field, and clearer guidance to check password, server and outbound proxy."
+  "notes": "ZEX Call 1.0 update: one-time automatic setup. Alaap Cloud accounts fill outbound proxy, UDP 5060, Auth ID and STUN/TURN automatically, messy input is cleaned, saved accounts repair themselves, and registration refresh and retry stay automatic."
 }

@@ -1041,7 +1041,7 @@ html{scrollbar-color:#F3B8CF #FFF3F7}
 <dialog id="accountDialog" aria-labelledby="accountDialogTitle"><form class="modal-body" id="accountForm" novalidate>
   <div class="modal-head"><div class="grow"><h3 id="accountDialogTitle">Add SIP account</h3></div>
   <button type="button" class="modal-close" data-close="accountDialog" aria-label="Close"><span class="ic" data-icon="x"></span></button></div>
-  <p class="hint">Your provider or PBX gives you these details. The password is stored in this browser only and sent only to your SIP server when registering.</p>
+  <p class="hint">One-time setup: username, password and server are enough. Known providers (like Alaap Cloud) fill proxy, port, transport and Auth ID automatically. The password is stored in this browser only.</p>
   <input type="hidden" id="f-id">
   <label class="f"><span>Account name <span class="opt">(optional)</span></span><input id="f-name" placeholder="Office line" autocomplete="off" maxlength="60">
     <span class="field-hint">Leave empty and we name it from the username.</span></label>
@@ -1054,6 +1054,7 @@ html{scrollbar-color:#F3B8CF #FFF3F7}
       <span class="field-hint" id="passHint">Needed by most servers to register.</span></label>
   </div>
   <label class="f">SIP server / domain<input id="f-server" placeholder="sip.example.com" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <span class="field-hint" id="autoHint" hidden></span>
     <span class="field-error" id="e-server"></span></label>
   <label class="f"><span>WSS server for web calling <span class="opt">(needed for real calls)</span></span>
     <input id="f-wss" placeholder="Paste the exact WSS address from your provider or gateway" autocomplete="off" autocapitalize="none" spellcheck="false">
@@ -1070,7 +1071,11 @@ html{scrollbar-color:#F3B8CF #FFF3F7}
       <label class="f">Port<input id="f-port" inputmode="numeric" placeholder="5060" autocomplete="off">
         <span class="field-error" id="e-port"></span></label>
       <label class="f">Outbound proxy<input id="f-proxy" placeholder="Optional" autocomplete="off" autocapitalize="none" spellcheck="false">
-        <span class="field-hint">Saved with the account. Browsers reach the WSS server directly.</span></label>
+        <span class="field-hint">Filled automatically for known providers like Alaap Cloud. Browsers reach the WSS server directly.</span></label>
+      <label class="f">Auth username / Auth ID<input id="f-auth" placeholder="Same as username" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <span class="field-hint">Automatic: same as username unless your provider gave a different Auth ID.</span></label>
+      <label class="f">STUN server<input id="f-stun" placeholder="Automatic" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+      <label class="f">TURN server<input id="f-turn" placeholder="Automatic" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
     </div>
   </details>
   <div id="accountToggles" style="margin-bottom:6px">
@@ -1287,7 +1292,15 @@ const VIEWS=[["dialer","Dialer","Call any number or SIP address.","phone"],["gat
  ["messages","Messages","SIP messages and drafts.","messages"],["team","Team","Extensions and what needs a PBX.","team"],
  ["settings","Settings","Advanced switches for everything.","settings"]];
 function mediaConstraints(video){return{audio:{echoCancellation:!!settings.echoCancellation,noiseSuppression:!!settings.noiseSuppression,autoGainControl:!!settings.autoGainControl},video:!!video}}
-function iceConfig(){return{iceServers:settings.stun?[{urls:"stun:stun.l.google.com:19302"}]:[]}}
+function iceConfig(){
+  if(!settings.stun)return{iceServers:[]};
+  const acc=typeof activeAccount==="function"?activeAccount():null;
+  const urls=[];
+  if(acc&&acc.stun)urls.push(acc.stun);
+  if(acc&&acc.turn)urls.push(acc.turn);
+  if(!urls.length)urls.push("stun:stun.l.google.com:19302");
+  return{iceServers:[{urls}]};
+}
 function notifyUser(title,body){try{if(settings.notifications&&"Notification"in window&&Notification.permission==="granted"&&document.hidden)new Notification(title,{body})}catch(e){}}
 let wakeLockObj=null;
 async function requestWakeLock(){if(!settings.wakeLock||!navigator.wakeLock||wakeLockObj)return;try{wakeLockObj=await navigator.wakeLock.request("screen");wakeLockObj.addEventListener("release",()=>{wakeLockObj=null})}catch(e){}}
@@ -1792,6 +1805,53 @@ function normalizeServer(raw){
   s=s.split("/")[0];
   return s;
 }
+/* One-time automatic setup: known-provider presets only, never guess WSS. */
+function cleanSipHost(raw){
+  let s=(raw||"").trim().replace(/\s+/g,"");
+  s=s.replace(/^(sips?|https?):\/\//i,"").replace(/^sips?:/i,"");
+  if(s.startsWith("<"))s=s.slice(1);if(s.endsWith(">"))s=s.slice(0,-1);
+  if(s.includes("@"))s=s.split("@").pop();
+  s=s.split("/")[0].split(";")[0].replace(/\.+$/,"");
+  return s.toLowerCase();
+}
+function hostOnly(s){s=cleanSipHost(s);const hp=s.lastIndexOf(":");return hp>0&&s.indexOf(":")===hp?s.slice(0,hp):s}
+function isAlaapHost(raw){const h=hostOnly(raw);return h==="alaapcloud.gov.bd"||h.endsWith(".alaapcloud.gov.bd")}
+function autoSetupAccount(a){
+  a.user=(a.user||"").trim().replace(/\s+/g,"").replace(/^sips?:/i,"");
+  if(a.user.includes("@")){const parts=a.user.split("@");a.user=parts[0];if(!a.server)a.server=parts.slice(1).join("@")}
+  a.server=hostOnly(a.server||"");
+  a.proxy=a.proxy?cleanSipHost(a.proxy):"";
+  a.authUser=(a.authUser||"").trim().replace(/\s+/g,"").split("@")[0]||a.user;
+  a.pass=(a.pass||"").trim();
+  a.preset="";
+  if(isAlaapHost(a.server)){
+    if(!a.proxy||(isAlaapHost(a.proxy)&&hostOnly(a.proxy)!=="ippbx.alaapcloud.gov.bd"))a.proxy="ippbx.alaapcloud.gov.bd";
+    if(!a.wss)a.transport="UDP";
+    a.port="5060";
+    a.stun="stun:ippbx.alaapcloud.gov.bd:3478";
+    a.turn="turn:ippbx.alaapcloud.gov.bd:3478?transport=udp";
+    if(!a.name||/^sip account$/i.test(a.name))a.name="Alaap";
+    a.preset="Alaap Cloud";
+  }else if(!a.stun)a.stun="stun:stun.l.google.com:19302";
+  return a.preset;
+}
+function applyAutoToForm(){
+  const server=$("#f-server").value;
+  const hint=$("#autoHint");
+  if(isAlaapHost(server)){
+    const proxy=$("#f-proxy");
+    if(!proxy.value.trim()||(isAlaapHost(proxy.value)&&hostOnly(proxy.value)!=="ippbx.alaapcloud.gov.bd"))
+      proxy.value="ippbx.alaapcloud.gov.bd";
+    if(!$("#f-auth").value.trim())$("#f-auth").value=$("#f-user").value.trim().split("@")[0];
+    if(!$("#f-wss").value.trim())$("#f-transport").value="UDP";
+    $("#f-port").value="5060";
+    $("#f-stun").value="stun:ippbx.alaapcloud.gov.bd:3478";
+    $("#f-turn").value="turn:ippbx.alaapcloud.gov.bd:3478?transport=udp";
+    if(!$("#f-name").value.trim())$("#f-name").value="Alaap";
+    hint.hidden=false;
+    hint.textContent="Alaap Cloud detected: outbound proxy ippbx.alaapcloud.gov.bd, UDP 5060, Auth ID = username, STUN/TURN set automatically. Web calling still needs the gateway or the Android app, we never guess a WSS address.";
+  }else hint.hidden=true;
+}
 function normalizeWss(raw){
   let s=(raw||"").trim().replace(/\s+/g,"");
   if(!s)return{value:"",note:""};
@@ -1827,11 +1887,12 @@ function openAccount(a){
   $("#f-id").value=a?a.id:"";$("#f-name").value=a?a.name:"";$("#f-display").value=a?a.display||"":"";
   $("#f-user").value=a?a.user:"";$("#f-pass").value=a?a.pass||"":"";$("#f-server").value=a?a.server:"";
   $("#f-wss").value=a?a.wss||"":"";$("#f-proxy").value=a?a.proxy||"":"";$("#f-port").value=a?a.port||"":"";
+  $("#f-auth").value=a?a.authUser||"":"";$("#f-stun").value=a?a.stun||"":"";$("#f-turn").value=a?a.turn||"":"";
   $("#f-transport").value=a?a.transport||"WSS":"WSS";$("#f-callerid").value=a?a.callerid||"":"";
   $("#f-pass").type="password";$("#togglePass").innerHTML=`<span class="ic">${icon("eye")}</span>`;
   $("#wssHint").textContent="Paste only the exact WSS address your provider gave you. We never guess it. A UDP-only account cannot register in a browser; use the ZEX Call gateway or the Android app.";
   ["f-user","f-server","f-wss","f-port"].forEach((id,i)=>setError(id,["e-user","e-server","e-wss","e-port"][i],""));
-  updatePassHint();
+  updatePassHint();applyAutoToForm();
   $("#accountDialog").showModal();
   setTimeout(()=>$(a?"#f-name":"#f-user").focus(),60);
 }
@@ -1848,10 +1909,12 @@ function readAccountForm(){
   const existing=accounts.find(a=>a.id===id);
   const data={id,mode:existing?existing.mode||"direct":"direct",name:$("#f-name").value.trim(),display:$("#f-display").value.trim(),user,
     pass:$("#f-pass").value,server,wss:wssNorm.value,proxy:$("#f-proxy").value.trim(),
-    port:$("#f-port").value.trim(),transport:$("#f-transport").value,callerid:$("#f-callerid").value.trim()};
+    port:$("#f-port").value.trim(),transport:$("#f-transport").value,callerid:$("#f-callerid").value.trim(),
+    authUser:$("#f-auth").value.trim(),stun:$("#f-stun").value.trim(),turn:$("#f-turn").value.trim(),preset:""};
+  const preset=autoSetupAccount(data);
   if(!data.name)data.name=data.user?data.user+" line":"SIP account";
   if(data.wss)data.transport="WSS";
-  return{data,wssNote:wssNorm.note};
+  return{data,wssNote:wssNorm.note,preset};
 }
 function validateAccount(data){
   let firstBad=null;
@@ -1879,7 +1942,7 @@ function validateAccount(data){
   return !firstBad;
 }
 function saveAccountFromForm(){
-  const{data,wssNote}=readAccountForm();
+  const{data,wssNote,preset}=readAccountForm();
   if(!validateAccount(data))return;
   const i=accounts.findIndex(a=>a.id===data.id);
   const wasActive=data.id===activeId;
@@ -1895,7 +1958,7 @@ function saveAccountFromForm(){
   if(makeActive&&accFormState.register&&data.wss){
     toast((i>=0?"Account saved.":"SIP account added.")+(wssNote?" "+wssNote:""));
     registerAccount(data);
-  }else if(!data.wss)toast("Account saved. Add a WSS server when you are ready to register from this browser.");
+  }else if(!data.wss)toast((preset?preset+" auto setup done. ":"Account saved. ")+"UDP account: call from the Android app, or connect the gateway for web calling.");
   else if(!makeActive)toast("Account saved. Press Use line when you want calls to go through it.");
   else toast("Account saved, not registered. Press Register when you are ready.");
 }
@@ -2160,6 +2223,10 @@ paintIcons();applySettings();
 let appStarted=false;
 function startApp(){
   if(appStarted)return;appStarted=true;
+  // Repair already-saved accounts once (Alaap proxy/UDP/Auth ID/STUN-TURN).
+  let migrated=false;
+  accounts.forEach(a=>{const before=JSON.stringify(a);autoSetupAccount(a);if(JSON.stringify(a)!==before)migrated=true});
+  if(migrated)saveAccounts();
   buildNav();buildKeys();buildControls();
   renderAccounts();renderContacts();renderHistory();renderInbox();renderSettings();go("dialer");
   if(settings.autoRegister&&activeAccount()&&activeAccount().wss)setTimeout(()=>registerAccount(activeAccount(),{silent:true}),400);
@@ -2284,7 +2351,10 @@ $("#gwTogglePass").onclick=()=>{
 $("#f-server").addEventListener("blur",()=>{
   const server=normalizeServer($("#f-server").value);
   if(server)$("#f-server").value=server;
+  applyAutoToForm();
 });
+$("#f-server").addEventListener("input",applyAutoToForm);
+$("#f-user").addEventListener("input",applyAutoToForm);
 const createPublicBtn=$("#createPublicLine");
 if(createPublicBtn)createPublicBtn.onclick=async()=>{
   const n=normalizeWss($("#gw-wss").value||settings.gatewayWss||"wss://gw.sip.zexibo.com/ws");
