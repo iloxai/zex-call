@@ -1,6 +1,6 @@
 {
   "versionName": "1.0",
-  "versionCode": 16,
+  "versionCode": 17,
   "apkUrl": "https://www.sip.zexibo.com/zex-call-1.0.apk",
-  "notes": "ZEX Call 1.0 update: registration never gets stuck. Automatic refresh and retry with backoff, offline to online replaces the old registration instead of duplicating it, and the Register button always works."
+  "notes": "ZEX Call 1.0 update: fixes 403 Forbidden registration rejection. Authenticated registration cleanup, no fast retry hammering on wrong password, Auth username field, and clearer guidance to check password, server and outbound proxy."
 }
