@@ -766,6 +766,17 @@ html{scrollbar-color:#F3B8CF #FFF3F7}
 ::-webkit-scrollbar-track{background:#FFF3F7}
 ::-webkit-scrollbar-thumb{background:#F3B8CF;border:2px solid #FFF3F7;border-radius:999px}
 ::-webkit-scrollbar-thumb:hover{background:#F48FB1}
+
+/* Bottom button system solve 2026-12-29: 5 equal items, centered, safe-area, content never hidden */
+@media(max-width:900px){
+  .bottom-nav{display:flex;align-items:stretch;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:7px;gap:6px;border-radius:24px;background:#FFFCF7}
+  .bottom-nav button{flex:1 1 0;min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px;border-radius:17px;font-size:11px;line-height:1.1;font-weight:800;color:#6B5D63;text-align:center}
+  .bottom-nav button .ic{width:23px;height:23px;display:grid;place-items:center;flex:none}
+  .bottom-nav button .lbl{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bottom-nav button.active{background:#D81B60;color:#FFFFFF}
+  .main,.content,main{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
+  .dial-actions,.call-actions{margin-bottom:8px}
+}
 </style>
 </head>
 <body>
@@ -1291,10 +1302,10 @@ function isRegistered(){return reg.state==="registered"&&reg.accountId===activeI
 /* Navigation */
 function buildNav(){
   $("#sideNav").innerHTML=VIEWS.map(([id,label,,ic])=>`<button data-view="${id}"><span class="ic">${icon(ic)}</span>${label}</button>`).join("");
-  const bottom=[["dialer","Dialer","phone"],["gateway","Gateway","globe"],["accounts","Accounts","accounts"],["contacts","Contacts","contacts"],["history","History","history"]];
+  const bottom=[["dialer","Dialer","phone"],["accounts","Accounts","accounts"],["contacts","Contacts","contacts"],["history","History","history"]];
   $("#bottomNav").innerHTML=bottom.map(([id,label,ic])=>`<button data-view="${id}"><span class="ic">${icon(ic)}</span><span class="lbl">${label}</span></button>`).join("")
     +`<button id="moreBtn"><span class="ic">${icon("more")}</span><span class="lbl">More</span></button>`;
-  $("#moreList").innerHTML=[["messages","Messages","SIP messages and drafts","messages"],["team","Team","Extensions and PBX features","team"],["settings","Settings","Advanced switches for everything","settings"]]
+  $("#moreList").innerHTML=[["gateway","Gateway","Connect your line for web calls","globe"],["messages","Messages","SIP messages and drafts","messages"],["team","Team","Extensions and PBX features","team"],["settings","Settings","Advanced switches for everything","settings"]]
     .map(([id,label,sub,ic])=>`<button class="more-row" data-more="${id}"><span class="ic">${icon(ic)}</span><span>${label}<small>${sub}</small></span><span class="ic chev">${icon("chevR")}</span></button>`).join("");
   $$("[data-view]").forEach(b=>b.onclick=()=>go(b.dataset.view));
   $$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
