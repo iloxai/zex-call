@@ -1,6 +1,6 @@
 {
   "versionName": "1.0",
-  "versionCode": 10,
+  "versionCode": 11,
   "apkUrl": "https://www.sip.zexibo.com/zex-call-1.0.apk",
-  "notes": "ZEX Call 1.0 update: outgoing call fix, clearer History icon, and in-app updates."
+  "notes": "ZEX Call 1.0 update: compact balanced layout, History row fixed, outgoing call fix, clearer History icon, and in-app updates."
 }
