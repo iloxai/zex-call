@@ -669,6 +669,7 @@ function showCallUI(name,state){
   $("#incall").classList.add("show");
   $("#incall").scrollIntoView({behavior:"smooth",block:"center"});
 }
+function normalizeDial(t){t=String(t||"").trim();if(t.includes("@"))return t;let d=t.replace(/[^0-9*#]/g,"");if(d.startsWith("00"))d=d.slice(2);if(/^01[3-9][0-9]{8}$/.test(d))d="88"+d;return d}
 function startCall(video,preset){
   const target=(preset||$("#dialInput").value).trim();
   if(!target){toast("Enter a number first.");$("#dialInput").focus();return}
@@ -686,7 +687,7 @@ function startCall(video,preset){
   callSeconds=0;clearInterval(callTimer);
   {
     try{
-      const uri=target.includes("@")?("sip:"+target.replace(/^sip:/,"")):("sip:"+target+"@"+acc.server);
+      const dial=normalizeDial(target);const uri=dial.includes("@")?("sip:"+dial.replace(/^sip:/,"")):("sip:"+dial+"@"+acc.server);
       session=ua.call(uri,{mediaConstraints:{audio:true,video:!!video},
         pcConfig:{iceServers:settings.stun?[{urls:"stun:stun.l.google.com:19302"}]:[]}});
       wireSession(session);
@@ -750,7 +751,7 @@ function control(id,btn){
           <p class="field-hint" style="margin-top:12px">Blind transfer: the caller goes straight to the new number.</p>`;
       const bt=$("#blindT");if(bt)bt.onclick=()=>{const t=$("#transferTo").value.trim();
         if(!t)return toast("Enter where to transfer.");
-        try{session.refer(t.includes("@")?("sip:"+t):("sip:"+t+"@"+activeAccount().server))}catch(e){}
+        try{session.refer(normalizeDial(t).includes("@")?("sip:"+normalizeDial(t)):("sip:"+normalizeDial(t)+"@"+activeAccount().server))}catch(e){}
         endCall("Call transferred to "+t)};
     }
     return;
