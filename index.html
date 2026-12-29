@@ -4,164 +4,314 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ZEX Call</title>
-<meta name="description" content="ZEX Call, an advanced SIP web phone. Many SIP accounts, dialer, contacts, history, messages, voicemail, team presence and full call settings.">
+<meta name="description" content="ZEX Call, a SIP web phone. Add SIP accounts, register over secure WebSocket, and call from this browser.">
 <meta name="theme-color" content="#D81B60">
+<link rel="canonical" href="https://www.sip.zexibo.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZEX Call">
+<meta property="og:title" content="ZEX Call">
+<meta property="og:description" content="SIP web phone. Add SIP accounts, register over secure WebSocket, and call from this browser.">
+<meta property="og:url" content="https://www.sip.zexibo.com/">
+<meta property="og:image" content="https://www.sip.zexibo.com/assets/logo.svg">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <style>
 :root{
   --pink:#D81B60; --pink-dark:#AD1457; --pink-soft:#FCE4EC; --pink-faint:#FFF5F8;
-  --ink:#1d1d22; --muted:#6b6b76; --line:#f0d7e0; --card:#ffffff; --bg:#fff9fb;
-  --green:#1e9e62; --amber:#e08a00; --red:#d92d20; --radius:18px;
+  --ink:#1d1d22; --muted:#62626e; --line:#f0d7e0; --card:#ffffff; --bg:#fff9fb;
+  --green:#178a52; --green-bg:#e3f6ec; --amber:#9a5f00; --amber-bg:#fdf0dc;
+  --red:#c81e1e; --red-bg:#fdecec; --grey-bg:#eeeef2; --radius:18px;
   --shadow:0 10px 30px rgba(216,27,96,.10);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+html{scroll-behavior:smooth;scrollbar-color:var(--pink) var(--pink-soft)}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;overflow-x:hidden}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer;border:0;background:none;color:inherit}
-:focus-visible{outline:3px solid rgba(216,27,96,.45);outline-offset:2px;border-radius:8px}
-.app{display:grid;grid-template-columns:264px 1fr;min-height:100dvh}
+button:disabled{cursor:not-allowed;opacity:.55}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid rgba(216,27,96,.5);outline-offset:2px;border-radius:8px}
+.ic{display:inline-grid;place-items:center;width:20px;height:20px;flex:0 0 auto}
+.ic svg{width:100%;height:100%;display:block}
+.app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100dvh}
+.app>*{min-width:0}
 /* Sidebar */
-.side{background:#fff;border-right:1px solid var(--line);padding:28px 22px;display:flex;flex-direction:column;gap:28px;position:sticky;top:0;height:100dvh}
-.brand{display:flex;align-items:center;gap:14px;padding:4px 6px}
-.brand img{width:46px;height:46px}
-.brand h1{font-size:22px;letter-spacing:.2px}
+.side{background:#fff;border-right:1px solid var(--line);padding:28px 22px;display:flex;flex-direction:column;gap:28px;position:sticky;top:0;height:100dvh;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:14px;padding:4px 6px;min-width:0}
+.brand img{width:46px;height:46px;flex:0 0 46px}
+.brand h1{font-size:22px;letter-spacing:.2px;line-height:1.2}
 .brand p{font-size:12.5px;color:var(--muted)}
 .nav{display:flex;flex-direction:column;gap:8px}
-.nav button{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:14px;font-weight:600;color:#44434d;text-align:left;transition:background .15s,color .15s}
+.nav button{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:14px;font-weight:600;color:#44434d;text-align:left;min-height:50px;transition:background .15s,color .15s}
 .nav button:hover{background:var(--pink-faint)}
 .nav button.active{background:var(--pink);color:#fff;box-shadow:var(--shadow)}
-.nav .ic{width:22px;height:22px;flex:0 0 22px}
+.nav .ic{width:22px;height:22px}
 .side-foot{margin-top:auto;background:var(--pink-faint);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:grid;gap:10px}
-.side-foot b{font-size:14px}
+.side-foot b{font-size:14px;display:flex;align-items:center;gap:9px}
 .side-foot p{font-size:13px;color:var(--muted)}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--amber);display:inline-block;flex:0 0 10px}
-.dot.on{background:var(--green)} .dot.off{background:#c9c9d1}
+.dot{width:10px;height:10px;border-radius:50%;background:#e08a00;display:inline-block;flex:0 0 10px}
+.dot.on{background:var(--green)} .dot.off{background:#c9c9d1} .dot.err{background:var(--red)}
+.dot.pulse{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
 /* Main */
-main{padding:34px clamp(20px,4vw,48px) 120px;max-width:1180px;width:100%;margin:0 auto}
-.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-bottom:30px}
-.topbar h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.4px}
+main{padding:34px clamp(20px,4vw,48px) 120px;max-width:1180px;width:100%;margin:0 auto;min-width:0}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;margin-bottom:30px}
+.topbar .titles{min-width:0}
+.topbar h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.4px;line-height:1.15}
 .topbar .sub{color:var(--muted);margin-top:4px}
 .topbar .spacer{flex:1}
-.pill{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--pink);color:#fff;font-weight:700;padding:13px 22px;border-radius:14px;box-shadow:var(--shadow);transition:background .15s,transform .1s}
+.pill{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;max-width:100%;min-height:44px}
+.pill .pill-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--pink);color:#fff;font-weight:700;padding:13px 22px;border-radius:14px;box-shadow:var(--shadow);min-height:50px;transition:background .15s,transform .1s;text-align:center}
 .btn:hover{background:var(--pink-dark)} .btn:active{transform:scale(.98)}
+.btn .ic{width:19px;height:19px}
 .btn.ghost{background:#fff;color:var(--pink);border:1.5px solid var(--pink);box-shadow:none}
+.btn.ghost:hover{background:var(--pink-faint)}
 .btn.soft{background:var(--pink-soft);color:var(--pink-dark);box-shadow:none}
-.btn.small{padding:9px 16px;border-radius:11px;font-size:14px}
+.btn.soft:hover{background:#f8c9da}
+.btn.danger{background:#fff;color:var(--red);border:1.5px solid #f3b8b8;box-shadow:none}
+.btn.danger:hover{background:var(--red-bg)}
+.btn.small{padding:10px 16px;border-radius:11px;font-size:14px;min-height:44px}
+.btn.small .ic{width:17px;height:17px}
 .view{display:none;animation:fade .2s ease}
 .view.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.grid{display:grid;gap:22px}
-.grid.cols2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-.grid.cols3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 4px 18px rgba(216,27,96,.05)}
-.card h3{font-size:18px;margin-bottom:8px}
+.grid{display:grid;gap:22px;min-width:0}
+.grid.cols2{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
+.grid.cols3{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 4px 18px rgba(216,27,96,.05);min-width:0}
+.card h3{font-size:18px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.card h3 .ic{color:var(--pink);width:22px;height:22px}
 .card .hint{color:var(--muted);font-size:14px;margin-bottom:18px}
-.stat b{font-size:34px;display:block;color:var(--pink)}
+.stat b{font-size:32px;display:block;color:var(--pink);line-height:1.2;overflow-wrap:anywhere}
+.stat b.text{font-size:21px;padding-top:6px}
 .stat span{color:var(--muted);font-size:14px;font-weight:600}
+.actions-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
 /* Dialer */
 .dial-wrap{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:26px;align-items:start}
 .display{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
 .display .who{color:var(--muted);font-size:14px;font-weight:600;text-align:center}
 .display input{width:100%;min-width:0;border:0;text-align:center;font-size:clamp(26px,7vw,38px);font-weight:700;letter-spacing:1px;padding:14px 6px;color:var(--ink);background:transparent}
+.display input::placeholder{font-size:19px;font-weight:600;letter-spacing:0;color:#b9a7ae}
 .display input:focus{outline:none}
-.display .via{text-align:center;color:var(--pink);font-weight:700;font-size:14px;margin-bottom:8px}
+.display .via{text-align:center;color:var(--pink);font-weight:700;font-size:14px;margin-bottom:8px;overflow-wrap:anywhere;padding:0 6px}
 .keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
-.key{background:var(--pink-faint);border:1px solid var(--line);border-radius:18px;padding:18px 0 14px;text-align:center;transition:background .12s,transform .08s}
+.key{background:var(--pink-faint);border:1px solid var(--line);border-radius:18px;padding:18px 0 14px;text-align:center;min-height:76px;transition:background .12s,transform .08s}
 .key:hover{background:var(--pink-soft)} .key:active{transform:scale(.96)}
 .key b{font-size:26px;display:block;line-height:1.1}
 .key span{font-size:11px;letter-spacing:2.5px;color:var(--muted);font-weight:700}
-.call-row{display:flex;gap:16px;margin-top:24px}
-.call-btn{flex:1;background:var(--green);color:#fff;font-size:18px;font-weight:800;padding:18px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 26px rgba(30,158,98,.28)}
-.call-btn.video{background:var(--pink);box-shadow:var(--shadow);flex:0 0 76px}
-.icon-btn{width:56px;height:56px;border-radius:16px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:22px}
-.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 4px;border-bottom:1px solid #f7e6ec}
+.call-row{display:flex;gap:14px;margin-top:24px;align-items:stretch}
+.call-btn{flex:1;background:var(--green);color:#fff;font-size:18px;font-weight:800;padding:16px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;box-shadow:0 12px 26px rgba(23,138,82,.28)}
+.call-btn .ic{width:24px;height:24px}
+.call-btn.video{background:var(--pink);box-shadow:var(--shadow);flex:0 0 72px}
+.icon-btn{width:60px;min-height:62px;border-radius:16px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--pink-dark)}
+.icon-btn .ic{width:26px;height:26px}
+.icon-btn:hover{background:var(--pink-faint)}
+/* Rows and cards */
+.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 4px;border-bottom:1px solid #f7e6ec;min-width:0}
 .row:last-child{border-bottom:0}
 .avatar{width:48px;height:48px;border-radius:50%;background:var(--pink-soft);color:var(--pink-dark);font-weight:800;display:grid;place-items:center;flex:0 0 48px;position:relative}
 .avatar .dot{position:absolute;right:0;bottom:2px;border:2px solid #fff}
-.row .grow{flex:1;min-width:0}
-.row .grow b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .grow span{color:var(--muted);font-size:13.5px}
-.chip{font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;background:var(--pink-soft);color:var(--pink-dark);white-space:nowrap}
-.chip.green{background:#e3f6ec;color:#147a49}.chip.amber{background:#fdf0dc;color:#9a5f00}.chip.grey{background:#eeeef2;color:#55555f}
-.search{width:100%;padding:15px 18px;border:1.5px solid var(--line);border-radius:14px;background:#fff;margin-bottom:18px}
+.grow{flex:1;min-width:0}
+.grow b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grow span{color:var(--muted);font-size:13.5px;overflow-wrap:anywhere}
+.chip{font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;background:var(--pink-soft);color:var(--pink-dark);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.chip.green{background:var(--green-bg);color:#0f6b3e}.chip.amber{background:var(--amber-bg);color:var(--amber)}
+.chip.grey{background:var(--grey-bg);color:#55555f}.chip.red{background:var(--red-bg);color:var(--red)}
+.account-card{border:1.5px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;background:#fff;min-width:0}
+.account-card:last-child{margin-bottom:0}
+.account-card.is-active{border-color:var(--pink);background:var(--pink-faint)}
+.account-card.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,60%{box-shadow:0 0 0 4px rgba(216,27,96,.45)}100%{box-shadow:none}}
+.acc-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.acc-meta{color:var(--muted);font-size:13.5px;margin-top:12px;overflow-wrap:anywhere}
+.acc-note{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--pink-faint);color:#5c4a52}
+.acc-note .ic{width:18px;height:18px;color:var(--pink);margin-top:1px}
+.acc-note.ok{background:var(--green-bg);color:#0f5132}.acc-note.ok .ic{color:var(--green)}
+.acc-note.warn{background:var(--amber-bg);color:#6b4700}.acc-note.warn .ic{color:#b97a00}
+.acc-note.err{background:var(--red-bg);color:#7a1212}.acc-note.err .ic{color:var(--red)}
+.acc-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-top:16px}
+.spinner{width:17px;height:17px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite;flex:0 0 17px}
+.btn.soft .spinner,.btn.ghost .spinner{border-color:rgba(216,27,96,.3);border-top-color:var(--pink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.search-wrap{position:relative;margin-bottom:18px}
+.search-wrap .ic{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--pink);width:20px;height:20px;pointer-events:none}
+.search{width:100%;padding:15px 18px 15px 48px;border:1.5px solid var(--line);border-radius:14px;background:#fff;min-height:54px}
 .search:focus{outline:none;border-color:var(--pink)}
-label.f{display:grid;gap:8px;font-weight:700;font-size:14px;margin-bottom:18px}
-label.f input,label.f select,label.f textarea{padding:14px 16px;border:1.5px solid var(--line);border-radius:13px;background:#fff;font-weight:500;width:100%}
+/* Forms */
+label.f{display:grid;gap:8px;font-weight:700;font-size:14px;margin-bottom:18px;min-width:0}
+label.f .opt{color:var(--muted);font-weight:600}
+label.f input,label.f select,label.f textarea{padding:14px 16px;border:1.5px solid var(--line);border-radius:13px;background:#fff;font-weight:500;width:100%;min-height:52px;min-width:0}
+label.f textarea{min-height:0}
 label.f input:focus,label.f select:focus,label.f textarea:focus{outline:none;border-color:var(--pink)}
+label.f input[aria-invalid="true"]{border-color:var(--red);background:#fffafa}
+.field-hint{font-size:13px;color:var(--muted);font-weight:500}
+.field-error{font-size:13px;color:var(--red);font-weight:700;display:none}
+.field-error.show{display:block}
+.input-row{display:flex;gap:10px;align-items:stretch}
+.input-row input{flex:1}
+.eye-btn{flex:0 0 52px;border:1.5px solid var(--line);border-radius:13px;background:#fff;display:grid;place-items:center;color:var(--pink-dark)}
+.eye-btn .ic{width:22px;height:22px}
+.fill-btn{align-self:start;font-size:13px;font-weight:800;color:var(--pink);display:inline-flex;gap:7px;align-items:center;padding:6px 2px;min-height:36px}
+.fill-btn .ic{width:16px;height:16px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+details.advanced{border:1px solid var(--line);border-radius:14px;padding:6px 18px;margin-bottom:20px;background:var(--pink-faint)}
+details.advanced summary{cursor:pointer;font-weight:800;color:var(--pink-dark);padding:13px 0;display:flex;align-items:center;gap:10px;list-style:none;min-height:48px}
+details.advanced summary::-webkit-details-marker{display:none}
+details.advanced summary .ic{transition:transform .15s}
+details.advanced[open ] summary .ic{transform:rotate(180deg)}
 .switch-row{display:flex;align-items:center;gap:16px;padding:17px 4px;border-bottom:1px solid #f7e6ec}
 .switch-row:last-child{border-bottom:0}
-.switch-row .grow{flex:1}.switch-row .grow b{display:block}.switch-row .grow span{color:var(--muted);font-size:13.5px}
-.sw{width:54px;height:31px;border-radius:999px;background:#e3e3ea;position:relative;flex:0 0 54px;transition:background .15s}
-.sw::after{content:"";position:absolute;top:3.5px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:left .15s}
-.sw.on{background:var(--pink)} .sw.on::after{left:26px}
+.switch-row .grow b{display:block}.switch-row .grow span{color:var(--muted);font-size:13.5px}
+.sw{width:54px;height:31px;border-radius:999px;background:#e3e3ea;position:relative;flex:0 0 54px;transition:background .15s;min-height:44px;background-clip:content-box;padding:6.5px 0}
+.sw::after{content:"";position:absolute;top:10px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:left .15s}
+.sw.on{background-color:var(--pink)} .sw.on::after{left:26px}
+.info-row{display:flex;gap:12px;padding:14px 4px;border-bottom:1px solid #f7e6ec;align-items:flex-start}
+.info-row:last-child{border-bottom:0}
+.info-row .ic{color:var(--pink);width:22px;height:22px;margin-top:2px}
+.info-row b{display:block}.info-row span{color:var(--muted);font-size:13.5px}
 .empty{text-align:center;color:var(--muted);padding:38px 20px}
+.empty .ic{width:40px;height:40px;color:var(--pink);margin:0 auto 12px}
 .empty b{color:var(--ink);display:block;font-size:17px;margin-bottom:6px}
 /* In-call */
-.incall{display:none;background:linear-gradient(160deg,#AD1457,#D81B60 55%,#EC407A);color:#fff;border-radius:26px;padding:40px 30px;text-align:center;box-shadow:var(--shadow)}
+.incall{display:none;background:var(--pink-dark);color:#fff;border-radius:26px;padding:38px 28px;text-align:center;box-shadow:var(--shadow);margin-top:26px}
 .incall.show{display:block}
-.incall .big-av{width:104px;height:104px;border-radius:50%;background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.55);margin:0 auto 20px;display:grid;place-items:center;font-size:40px;font-weight:800}
-.incall h3{font-size:30px}.incall .state{opacity:.92;margin:8px 0 4px;font-weight:600}
+.incall .big-av{width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.18);border:3px solid rgba(255,255,255,.55);margin:0 auto 18px;display:grid;place-items:center;font-size:38px;font-weight:800}
+.incall h3{font-size:29px;overflow-wrap:anywhere}.incall .state{opacity:.94;margin:8px 0 4px;font-weight:600}
 .incall .timer{font-size:20px;font-variant-numeric:tabular-nums;opacity:.95}
-.incall .controls{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:34px 0 8px}
-.ctl{display:grid;justify-items:center;gap:9px;font-size:13px;font-weight:700;color:#fff}
-.ctl .c{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:25px;transition:background .15s}
+.incall video{width:100%;max-height:300px;border-radius:16px;background:#000;margin-top:18px;display:none}
+.incall video.show{display:block}
+.incall .controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:30px 0 6px}
+.ctl{display:grid;justify-items:center;gap:9px;font-size:13px;font-weight:700;color:#fff;padding:6px 2px;border-radius:16px}
+.ctl .c{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;transition:background .15s}
+.ctl .c .ic{width:27px;height:27px}
 .ctl.on .c{background:#fff;color:var(--pink-dark)}
-.ctl.end .c{background:var(--red);width:72px;height:72px;font-size:29px}
-.panel{background:#fff;color:var(--ink);border-radius:18px;padding:24px;margin-top:26px;text-align:left}
+.end-btn{width:100%;background:var(--red);color:#fff;font-size:17px;font-weight:800;padding:17px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:11px;margin-top:20px;min-height:60px}
+.end-btn .ic{width:24px;height:24px}
+.answer-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.answer-btn{background:var(--green);color:#fff;font-size:17px;font-weight:800;padding:17px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:11px;min-height:60px}
+.answer-btn .ic{width:24px;height:24px}
+.panel{background:#fff;color:var(--ink);border-radius:18px;padding:24px;margin-top:24px;text-align:left}
 .panel h4{margin-bottom:14px}
-.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);background:#22131a;color:#fff;padding:14px 24px;border-radius:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:#22131a;color:#fff;padding:12px 20px;font-size:15px;width:max-content;border-radius:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:min(92vw,560px);text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.3)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-dialog{border:0;border-radius:24px;padding:0;max-width:640px;width:calc(100vw - 36px);box-shadow:0 30px 80px rgba(0,0,0,.3)}
-dialog::backdrop{background:rgba(34,10,20,.45)}
-.modal-body{padding:32px}
-.modal-body h3{font-size:23px;margin-bottom:6px}
-.modal-body .hint{color:var(--muted);margin-bottom:24px;font-size:14.5px}
-.modal-actions{display:flex;gap:14px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}
+dialog{border:0;border-radius:24px;padding:0;max-width:640px;width:calc(100vw - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,.3);margin:auto}
+dialog::backdrop{background:rgba(34,10,20,.5)}
+.modal-body{--pad:30px;padding:var(--pad)}
+.modal-head{display:flex;align-items:flex-start;gap:14px}
+.modal-head .grow h3{font-size:23px;white-space:normal}
+.modal-close{width:44px;height:44px;border-radius:12px;background:var(--pink-faint);display:grid;place-items:center;color:var(--pink-dark);flex:0 0 44px}
+.modal-close .ic{width:21px;height:21px}
+.modal-body .hint{color:var(--muted);margin:6px 0 24px;font-size:14.5px}
+.modal-actions{display:flex;gap:14px;justify-content:flex-end;flex-wrap:wrap;position:sticky;bottom:calc(-1*var(--pad));background:#fff;padding:16px var(--pad);margin:6px calc(-1*var(--pad)) calc(-1*var(--pad));border-top:1px solid #f7e6ec}
+.more-row{display:flex;align-items:center;gap:16px;width:100%;padding:17px 12px;border-radius:16px;text-align:left;font-weight:700;min-height:64px}
+.more-row:hover{background:var(--pink-faint)}
+.more-row .ic{width:25px;height:25px;color:var(--pink)}
+.more-row .chev{margin-left:auto;color:var(--muted)}
+.more-row small{display:block;color:var(--muted);font-weight:600;font-size:13px}
 .bottom-nav{display:none}
+.mobile-brand{display:none;align-items:center;gap:12px;margin-bottom:22px;min-width:0}
+.mobile-brand img{width:40px;height:40px;flex:0 0 40px}
+.mobile-brand b{font-size:20px;white-space:nowrap}
+.mobile-brand .spacer{flex:1}
 @media(max-width:900px){
-  .app{grid-template-columns:1fr}
+  .app{grid-template-columns:minmax(0,1fr)}
   .side{display:none}
-  main{padding:24px 18px 118px}
-  .dial-wrap{grid-template-columns:minmax(0,1fr)}
-  .display{padding:22px 18px}
-  .keys{gap:12px}
-  .card{padding:22px 18px}
-  #activeAccountPill{display:none}
+  main{padding:22px 16px 124px}
+  .mobile-brand{display:flex}
   .topbar{gap:12px;margin-bottom:24px}
+  .topbar .titles{flex:1 1 100%}
+  .topbar .spacer{display:none}
+  #activeAccountPill{flex:1 1 auto;justify-content:center}
+  #addAccountTop{flex:1 1 auto}
+  .dial-wrap{grid-template-columns:minmax(0,1fr)}
+  .display{padding:22px 16px}
+  .keys{gap:12px}
+  .key{min-height:70px;padding:15px 0 12px}
+  .card{padding:22px 18px}
   .form-grid{grid-template-columns:1fr}
-  .bottom-nav{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 44px rgba(216,27,96,.18);padding:10px;gap:6px;z-index:50}
-  .bottom-nav button{flex:1;display:grid;justify-items:center;gap:4px;padding:10px 2px;border-radius:15px;font-size:11.5px;font-weight:700;color:#55555f}
+  .modal-body{--pad:20px}
+  .grid.cols3{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .grid.cols3 .card{padding:16px 13px}
+  .stat b{font-size:25px}
+  .stat b.text{font-size:15px;padding-top:4px;overflow-wrap:anywhere}
+  .stat span{font-size:12px}
+  .modal-actions{gap:10px}
+  .modal-actions .btn{flex:1;padding:12px 8px;font-size:15px}
+  .incall{padding:30px 18px}
+  .incall .controls{gap:8px}
+  .ctl .c{width:54px;height:54px}
+  .ctl{font-size:12px}
+  .acc-actions{grid-template-columns:1fr 1fr}
+  .actions-row .btn{flex:1 1 100%}
+  .toast{bottom:118px}
+  .bottom-nav{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 44px rgba(216,27,96,.18);padding:9px;gap:5px;z-index:50}
+  .bottom-nav button{flex:1 1 0;min-width:0;display:grid;justify-items:center;gap:4px;padding:9px 1px;border-radius:15px;font-size:11.5px;font-weight:700;color:#55555f;min-height:58px}
+  .bottom-nav button span.lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .bottom-nav button.active{background:var(--pink);color:#fff}
-  .bottom-nav .ic{width:22px;height:22px}
-  .mobile-brand{display:flex!important}
+  .bottom-nav .ic{width:23px;height:23px}
 }
-.mobile-brand{display:none;align-items:center;gap:12px;margin-bottom:22px}
-.mobile-brand img{width:40px;height:40px}
-.mobile-brand b{font-size:20px}
+@media(max-width:380px){
+  .call-row{gap:10px}
+  .icon-btn{width:54px}
+  .call-btn.video{flex-basis:62px}
+  .mobile-brand .pill{padding:8px 12px;font-size:13px}
+}
+/* Admin login gate */
+body.locked .app,body.locked .bottom-nav{display:none}
+.auth-wrap{min-height:100dvh;display:grid;place-items:center;padding:24px 16px}
+.auth-card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:36px 32px;width:100%;max-width:440px}
+.auth-brand{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.auth-brand img{width:52px;height:52px}
+.auth-brand h1{font-size:25px;line-height:1.15}
+.auth-brand p{color:var(--muted);font-size:13.5px}
+.auth-card h2{font-size:21px;margin-bottom:6px}
+.auth-card .hint{color:var(--muted);font-size:14px;margin-bottom:24px}
+.auth-error{display:none;background:var(--red-bg);color:#7a1212;font-weight:700;font-size:14px;padding:13px 16px;border-radius:12px;margin-bottom:18px}
+.auth-error.show{display:block}
+.auth-submit{width:100%;min-height:56px;font-size:16px}
+.auth-note{color:var(--muted);font-size:13px;margin-top:20px;display:flex;gap:9px;align-items:flex-start}
+.auth-note .ic{width:17px;height:17px;color:var(--pink);margin-top:1px}
+@media(max-width:480px){.auth-card{padding:30px 22px}}
 </style>
 </head>
-<body>
+<body class="locked">
+<section class="auth-wrap" id="authWrap">
+  <form class="auth-card" id="authForm" novalidate>
+    <div class="auth-brand"><img src="assets/logo.svg" alt="ZEX Call logo"><div><h1>ZEX Call</h1><p>www.sip.zexibo.com</p></div></div>
+    <h2 id="authTitle">Admin login</h2>
+    <p class="hint" id="authSub">Sign in to open the web phone.</p>
+    <div class="auth-error" id="authError" role="alert"></div>
+    <label class="f"><span>Admin username</span>
+      <span class="input-row"><input id="authUser" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Username"></span></label>
+    <label class="f"><span>Password</span>
+      <span class="input-row"><input id="authPass" type="password" autocomplete="current-password" placeholder="Password">
+      <button type="button" class="eye-btn" id="authTogglePass" aria-label="Show password"><span class="ic" data-icon="eye"></span></button></span>
+      <span class="field-hint" id="authPassHint"></span></label>
+    <label class="f" id="authPass2Wrap" hidden><span>Repeat password</span>
+      <input id="authPass2" type="password" autocomplete="new-password" placeholder="Repeat password"></label>
+    <button type="submit" class="btn auth-submit" id="authSubmit"><span class="ic" data-icon="lock"></span><span id="authSubmitText">Sign in</span></button>
+    <p class="auth-note"><span class="ic" data-icon="info"></span><span id="authNote">This is a static site, so this login is a browser-side gate, not server security. The password is stored only as a salted hash in this browser.</span></p>
+  </form>
+</section>
 <div class="app">
   <aside class="side">
-    <div class="brand"><img src="assets/logo.svg" alt="ZEX Call logo"><div><h1>ZEX Call</h1><p>Advanced SIP web phone</p></div></div>
+    <div class="brand"><img src="assets/logo.svg" alt="ZEX Call logo"><div><h1>ZEX Call</h1><p>SIP web phone</p></div></div>
     <nav class="nav" id="sideNav" aria-label="Main"></nav>
     <div class="side-foot">
-      <b><span class="dot" id="regDot"></span>&nbsp; <span id="regText">Demo mode</span></b>
-      <p id="regHint">Add a SIP account with a WSS server to register and call for real from this browser.</p>
-      <button class="btn soft small" data-go="accounts">SIP accounts</button>
+      <b><span class="dot" id="regDot"></span><span id="regText">No SIP account</span></b>
+      <p id="regHint">Add a SIP account with a WSS server to register and call.</p>
+      <button class="btn soft small" data-go="accounts"><span class="ic" data-icon="accounts"></span>SIP accounts</button>
+      <button class="btn ghost small" data-logout><span class="ic" data-icon="lock"></span>Log out</button>
     </div>
   </aside>
 
   <main>
-    <div class="mobile-brand"><img src="assets/logo.svg" alt=""><b>ZEX Call</b><span class="spacer" style="flex:1"></span><span class="pill"><span class="dot" id="regDotM"></span><span id="regTextM">Demo</span></span></div>
+    <div class="mobile-brand"><img src="assets/logo.svg" alt=""><b>ZEX Call</b><span class="spacer"></span><span class="pill"><span class="dot" id="regDotM"></span><span class="pill-text" id="regTextM">No account</span></span></div>
     <div class="topbar">
-      <div><h2 id="pageTitle">Dialer</h2><p class="sub" id="pageSub">Call any number or SIP address.</p></div>
+      <div class="titles"><h2 id="pageTitle">Dialer</h2><p class="sub" id="pageSub">Call any number or SIP address.</p></div>
       <div class="spacer"></div>
-      <span class="pill" id="activeAccountPill">No account selected</span>
-      <button class="btn" id="addAccountTop">+ Add SIP account</button>
+      <span class="pill" id="activeAccountPill"><span class="dot" id="pillDot"></span><span class="pill-text" id="pillText">No SIP account</span></span>
+      <button class="btn" id="addAccountTop"><span class="ic" data-icon="plus"></span>Add SIP account</button>
     </div>
 
     <!-- DIALER -->
@@ -170,31 +320,37 @@ dialog::backdrop{background:rgba(34,10,20,.45)}
         <div>
           <div class="display">
             <p class="who">Enter number or SIP address</p>
-            <input id="dialInput" inputmode="tel" placeholder="01XXXXXXXXX" aria-label="Number to call">
-            <p class="via" id="dialVia">Demo line</p>
+            <input id="dialInput" inputmode="tel" autocomplete="off" placeholder="Number or SIP address" aria-label="Number to call">
+            <p class="via" id="dialVia">Add a SIP account to call</p>
             <div class="keys" id="keys"></div>
             <div class="call-row">
-              <button class="icon-btn" id="backspace" aria-label="Delete last digit">&#9003;</button>
-              <button class="call-btn" id="callBtn">&#128222; Call</button>
-              <button class="call-btn video" id="videoBtn" aria-label="Video call">&#127909;</button>
+              <button class="icon-btn" id="backspace" aria-label="Delete last digit"><span class="ic" data-icon="backspace"></span></button>
+              <button class="call-btn" id="callBtn"><span class="ic" data-icon="phone"></span>Call</button>
+              <button class="call-btn video" id="videoBtn" aria-label="Video call"><span class="ic" data-icon="video"></span></button>
             </div>
           </div>
-          <div class="incall" id="incall" style="margin-top:26px">
+          <div class="incall" id="incall" aria-live="polite">
             <div class="big-av" id="callAvatar">?</div>
             <h3 id="callName">Unknown</h3>
             <p class="state" id="callState">Calling...</p>
             <p class="timer" id="callTimer">00:00</p>
+            <video id="remoteVideo" autoplay playsinline></video>
             <div class="controls" id="callControls"></div>
+            <div class="answer-row" id="answerRow" hidden>
+              <button class="answer-btn" id="answerBtn"><span class="ic" data-icon="phone"></span>Answer</button>
+              <button class="end-btn" id="declineBtn" style="margin-top:0"><span class="ic" data-icon="phoneDown"></span>Decline</button>
+            </div>
+            <button class="end-btn" id="endBtn"><span class="ic" data-icon="phoneDown"></span>End call</button>
             <div class="panel" id="callPanel" hidden></div>
           </div>
         </div>
         <div class="grid">
           <div class="card">
-            <h3>Quick call</h3><p class="hint">Favourite contacts, one tap to call.</p>
+            <h3><span class="ic" data-icon="star"></span>Quick call</h3><p class="hint">Favourite contacts, one tap to call.</p>
             <div id="quickList"></div>
           </div>
           <div class="card">
-            <h3>Line status</h3><p class="hint">Your SIP lines and registration state.</p>
+            <h3><span class="ic" data-icon="signal"></span>Line status</h3><p class="hint">Your SIP lines and registration state.</p>
             <div id="lineList"></div>
           </div>
         </div>
@@ -204,18 +360,17 @@ dialog::backdrop{background:rgba(34,10,20,.45)}
     <!-- ACCOUNTS -->
     <section class="view" id="view-accounts">
       <div class="grid cols3" style="margin-bottom:22px">
-        <div class="card stat"><b id="statAccounts">0</b><span>SIP accounts</span></div>
-        <div class="card stat"><b id="statRegistered">0</b><span>Registered lines</span></div>
-        <div class="card stat"><b id="statCalls">0</b><span>Calls in history</span></div>
+        <div class="card stat"><b id="statAccounts">0</b><span>Accounts</span></div>
+        <div class="card stat"><b class="text" id="statLine">No account</b><span>Active line</span></div>
+        <div class="card stat"><b id="statCalls">0</b><span>Calls</span></div>
       </div>
       <div class="card">
-        <h3>Your SIP accounts</h3>
-        <p class="hint">Add as many SIP accounts as you like. Accounts stay saved in this browser only. For real browser calling the account needs a secure WebSocket (WSS) server, for example from your PBX or provider.</p>
+        <h3><span class="ic" data-icon="accounts"></span>Your SIP accounts</h3>
+        <p class="hint">Add as many SIP accounts as you like. Accounts stay saved in this browser only. For real browser calling the account needs a secure WebSocket (WSS) server from your PBX or provider. A plain UDP, TCP or TLS account cannot register from a web page.</p>
         <div id="accountList"></div>
-        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:22px">
-          <button class="btn" id="addAccountBtn">+ Add SIP account</button>
-          <button class="btn ghost" id="provisionBtn">QR provisioning</button>
-          <button class="btn soft" id="demoBtn">Use demo line</button>
+        <div class="actions-row">
+          <button class="btn" id="addAccountBtn"><span class="ic" data-icon="plus"></span>Add SIP account</button>
+          <button class="btn ghost" id="provisionBtn"><span class="ic" data-icon="qr"></span>Provisioning code</button>
         </div>
       </div>
     </section>
@@ -223,21 +378,21 @@ dialog::backdrop{background:rgba(34,10,20,.45)}
     <!-- CONTACTS -->
     <section class="view" id="view-contacts">
       <div class="card">
-        <h3>Contacts</h3><p class="hint">Tap call to dial, tap message to write.</p>
-        <input class="search" id="contactSearch" placeholder="Search contacts">
+        <h3><span class="ic" data-icon="contacts"></span>Contacts</h3><p class="hint">Saved in this browser. Star a contact to pin it to Quick call.</p>
+        <div class="search-wrap"><span class="ic" data-icon="search"></span><input class="search" id="contactSearch" placeholder="Search contacts" aria-label="Search contacts"></div>
         <div id="contactList"></div>
-        <button class="btn" id="addContactBtn" style="margin-top:20px">+ Add contact</button>
+        <div class="actions-row"><button class="btn" id="addContactBtn"><span class="ic" data-icon="plus"></span>Add contact</button></div>
       </div>
     </section>
 
     <!-- HISTORY -->
     <section class="view" id="view-history">
       <div class="card">
-        <h3>Call history</h3><p class="hint">Every call made from this browser.</p>
+        <h3><span class="ic" data-icon="history"></span>Call history</h3><p class="hint">Calls made and received in this browser.</p>
         <div id="historyList"></div>
-        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:20px">
-          <button class="btn soft" id="exportCsv">Export CSV</button>
-          <button class="btn ghost" id="clearHistory">Clear history</button>
+        <div class="actions-row">
+          <button class="btn soft" id="exportCsv"><span class="ic" data-icon="download"></span>Export CSV</button>
+          <button class="btn ghost" id="clearHistory"><span class="ic" data-icon="trash"></span>Clear history</button>
         </div>
       </div>
     </section>
@@ -245,12 +400,12 @@ dialog::backdrop{background:rgba(34,10,20,.45)}
     <!-- MESSAGES -->
     <section class="view" id="view-messages">
       <div class="grid cols2">
-        <div class="card"><h3>Inbox</h3><p class="hint">SIP messages and voicemail.</p><div id="inboxList"></div></div>
+        <div class="card"><h3><span class="ic" data-icon="messages"></span>Inbox</h3><p class="hint">SIP messages received while your line is registered, plus your saved drafts. Voicemail stays on your PBX or provider mailbox.</p><div id="inboxList"></div></div>
         <div class="card">
-          <h3>New message</h3><p class="hint">Send a SIP MESSAGE to a number or address.</p>
-          <label class="f">To<input id="msgTo" placeholder="Number or sip address"></label>
+          <h3><span class="ic" data-icon="send"></span>New message</h3><p class="hint">Sends a real SIP MESSAGE when your line is registered. While unregistered it is saved as a draft, not sent.</p>
+          <label class="f">To<input id="msgTo" placeholder="Number or SIP address"></label>
           <label class="f">Message<textarea id="msgBody" rows="4" placeholder="Write your message"></textarea></label>
-          <button class="btn" id="sendMsg">Send message</button>
+          <button class="btn" id="sendMsg"><span class="ic" data-icon="send"></span>Send message</button>
         </div>
       </div>
     </section>
@@ -258,10 +413,12 @@ dialog::backdrop{background:rgba(34,10,20,.45)}
     <!-- TEAM -->
     <section class="view" id="view-team">
       <div class="grid cols2">
-        <div class="card"><h3>Team presence</h3><p class="hint">Busy lamp field, see who is free, busy or away. Pickup a ringing shared line.</p><div id="teamList"></div></div>
+        <div class="card"><h3><span class="ic" data-icon="team"></span>Team extensions</h3><p class="hint">Your saved contacts as team extensions. Call or message in one tap.</p><div id="teamList"></div></div>
         <div class="card">
-          <h3>Call queue</h3><p class="hint">Agent controls for shared queues.</p>
-          <div id="queueList"></div>
+          <h3><span class="ic" data-icon="info"></span>Presence, BLF and queues</h3>
+          <p class="hint">Live presence, busy lamps, shared-line pickup and call queues come from your PBX. They are not connected in this web phone yet, so nothing here pretends to show them. When your PBX offers them over WSS, this is where they will appear.</p>
+          <div class="info-row"><span class="ic" data-icon="signal"></span><div><b>What works today</b><span>Register one active line over WSS, call, receive calls, transfer, and send SIP messages.</span></div></div>
+          <div class="info-row"><span class="ic" data-icon="accounts"></span><div><b>Many accounts, one active line</b><span>Save many SIP accounts and switch the active line any time. Only the active line registers.</span></div></div>
         </div>
       </div>
     </section>
@@ -269,10 +426,22 @@ dialog::backdrop{background:rgba(34,10,20,.45)}
     <!-- SETTINGS -->
     <section class="view" id="view-settings">
       <div class="grid cols2">
-        <div class="card"><h3>Call settings</h3><p class="hint">Everyday calling behaviour.</p><div id="callSettings"></div></div>
-        <div class="card"><h3>Audio and codecs</h3><p class="hint">Codec priority for your calls.</p><div id="codecList"></div></div>
-        <div class="card"><h3>Security</h3><p class="hint">Encryption and privacy.</p><div id="securitySettings"></div></div>
-        <div class="card"><h3>Network</h3><p class="hint">Transport, STUN and proxy.</p><div id="networkSettings"></div></div>
+        <div class="card"><h3><span class="ic" data-icon="settings"></span>Call settings</h3><p class="hint">These switches work right away.</p><div id="callSettings"></div></div>
+        <div class="card"><h3><span class="ic" data-icon="speaker"></span>Audio and codecs</h3><p class="hint">Your browser and the other side agree the codec on each call. This is the usual order, for reference.</p><div id="codecList"></div></div>
+        <div class="card"><h3><span class="ic" data-icon="shield"></span>Security and privacy</h3><p class="hint">What is encrypted, and what is stored.</p><div id="securityInfo"></div>
+          <div class="actions-row"><button class="btn danger" id="clearAll"><span class="ic" data-icon="trash"></span>Clear all saved data</button></div>
+        </div>
+        <div class="card"><h3><span class="ic" data-icon="lock"></span>Admin login</h3><p class="hint">Signed in as <b id="adminUserLabel">admin</b>. This login is a browser-side gate on a static site, not server security.</p>
+          <div class="auth-error" id="cpError" role="alert"></div>
+          <label class="f"><span>Current password</span><input id="cp-current" type="password" autocomplete="current-password"></label>
+          <label class="f"><span>New password</span><input id="cp-new" type="password" autocomplete="new-password"><span class="field-hint">At least 8 characters.</span></label>
+          <label class="f"><span>Repeat new password</span><input id="cp-new2" type="password" autocomplete="new-password"></label>
+          <div class="actions-row" style="margin-top:4px">
+            <button class="btn" id="changePassBtn"><span class="ic" data-icon="check"></span>Change password</button>
+            <button class="btn ghost" data-logout><span class="ic" data-icon="lock"></span>Log out</button>
+          </div>
+        </div>
+        <div class="card"><h3><span class="ic" data-icon="globe"></span>Network</h3><p class="hint">How calls reach your server.</p><div id="networkSettings"></div><div id="networkInfo"></div></div>
       </div>
     </section>
   </main>
@@ -280,346 +449,963 @@ dialog::backdrop{background:rgba(34,10,20,.45)}
 
 <nav class="bottom-nav" id="bottomNav" aria-label="Main"></nav>
 <div class="toast" id="toast" role="status"></div>
+<audio id="remoteAudio" autoplay></audio>
 
-<dialog id="accountDialog"><form method="dialog" class="modal-body" id="accountForm">
-  <h3 id="accountDialogTitle">Add SIP account</h3>
-  <p class="hint">Your provider or PBX gives you these details. The password stays in this browser and is never sent anywhere except your SIP server.</p>
+<dialog id="accountDialog" aria-labelledby="accountDialogTitle"><form class="modal-body" id="accountForm" novalidate>
+  <div class="modal-head"><div class="grow"><h3 id="accountDialogTitle">Add SIP account</h3></div>
+  <button type="button" class="modal-close" data-close="accountDialog" aria-label="Close"><span class="ic" data-icon="x"></span></button></div>
+  <p class="hint">Your provider or PBX gives you these details. The password is stored in this browser only and sent only to your SIP server when registering.</p>
   <input type="hidden" id="f-id">
+  <label class="f"><span>Account name <span class="opt">(optional)</span></span><input id="f-name" placeholder="Office line" autocomplete="off" maxlength="60">
+    <span class="field-hint">Leave empty and we name it from the username.</span></label>
   <div class="form-grid">
-    <label class="f">Account name<input id="f-name" placeholder="Office line" required></label>
-    <label class="f">Display name<input id="f-display" placeholder="Your name"></label>
-    <label class="f">Username<input id="f-user" placeholder="1001" required></label>
-    <label class="f">Password<input id="f-pass" type="password" autocomplete="off"></label>
-    <label class="f">SIP server / domain<input id="f-server" placeholder="sip.example.com" required></label>
-    <label class="f">WSS server for web calling<input id="f-wss" placeholder="wss://sip.example.com:8089/ws"></label>
-    <label class="f">Outbound proxy<input id="f-proxy" placeholder="Optional"></label>
-    <label class="f">Port<input id="f-port" inputmode="numeric" placeholder="5060"></label>
-    <label class="f">Transport<select id="f-transport"><option>WSS</option><option>TLS</option><option>TCP</option><option>UDP</option></select></label>
-    <label class="f">Caller ID<input id="f-callerid" placeholder="Optional"></label>
+    <label class="f">Username<input id="f-user" placeholder="1001" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <span class="field-error" id="e-user"></span></label>
+    <label class="f">Password
+      <span class="input-row"><input id="f-pass" type="password" autocomplete="off" placeholder="SIP password">
+      <button type="button" class="eye-btn" id="togglePass" aria-label="Show password"><span class="ic" data-icon="eye"></span></button></span>
+      <span class="field-hint" id="passHint">Needed by most servers to register.</span></label>
   </div>
+  <label class="f">SIP server / domain<input id="f-server" placeholder="sip.example.com" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <span class="field-error" id="e-server"></span></label>
+  <label class="f"><span>WSS server for web calling <span class="opt">(needed for real calls)</span></span>
+    <input id="f-wss" placeholder="wss://sip.example.com:8089/ws" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <span class="field-hint" id="wssHint">Secure WebSocket address from your PBX or provider. Without it the account is saved but cannot register from a browser.</span>
+    <span class="field-error" id="e-wss"></span>
+    <button type="button" class="fill-btn" id="fillWss"><span class="ic" data-icon="wand"></span>Fill from server name</button></label>
+  <details class="advanced" id="advancedBox">
+    <summary><span class="ic" data-icon="chevron"></span>Advanced settings</summary>
+    <div class="form-grid">
+      <label class="f">Display name<input id="f-display" placeholder="Your name" autocomplete="off"></label>
+      <label class="f">Caller ID<input id="f-callerid" placeholder="Optional" autocomplete="off"></label>
+      <label class="f">Transport<select id="f-transport"><option>WSS</option><option>TLS</option><option>TCP</option><option>UDP</option></select>
+        <span class="field-hint">Browsers register over WSS only. Other transports are saved for reference.</span></label>
+      <label class="f">Port<input id="f-port" inputmode="numeric" placeholder="5060" autocomplete="off">
+        <span class="field-error" id="e-port"></span></label>
+      <label class="f">Outbound proxy<input id="f-proxy" placeholder="Optional" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <span class="field-hint">Saved with the account. Browsers reach the WSS server directly.</span></label>
+    </div>
+  </details>
   <div class="modal-actions">
-    <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
-    <button class="btn" id="saveAccount" value="save">Save account</button>
+    <button type="button" class="btn ghost" data-close="accountDialog">Cancel</button>
+    <button type="submit" class="btn" id="saveAccount"><span class="ic" data-icon="check"></span>Save account</button>
   </div>
 </form></dialog>
 
-<dialog id="contactDialog"><form method="dialog" class="modal-body" id="contactForm">
-  <h3>Add contact</h3><p class="hint">Saved in this browser.</p>
-  <label class="f">Name<input id="c-name" required placeholder="Full name"></label>
-  <label class="f">Number or SIP address<input id="c-number" required placeholder="01XXXXXXXXX"></label>
-  <div class="modal-actions"><button class="btn ghost" value="cancel" formnovalidate>Cancel</button><button class="btn" value="save">Save contact</button></div>
+<dialog id="contactDialog" aria-labelledby="contactDialogTitle"><form class="modal-body" id="contactForm" novalidate>
+  <div class="modal-head"><div class="grow"><h3 id="contactDialogTitle">Add contact</h3></div>
+  <button type="button" class="modal-close" data-close="contactDialog" aria-label="Close"><span class="ic" data-icon="x"></span></button></div>
+  <p class="hint">Saved in this browser.</p>
+  <input type="hidden" id="c-id">
+  <label class="f">Name<input id="c-name" placeholder="Full name" autocomplete="off"><span class="field-error" id="e-cname"></span></label>
+  <label class="f">Number or SIP address<input id="c-number" placeholder="01XXXXXXXXX" autocomplete="off"><span class="field-error" id="e-cnumber"></span></label>
+  <div class="modal-actions">
+    <button type="button" class="btn ghost" data-close="contactDialog">Cancel</button>
+    <button type="submit" class="btn"><span class="ic" data-icon="check"></span>Save contact</button>
+  </div>
 </form></dialog>
 
-<dialog id="provisionDialog"><div class="modal-body">
-  <h3>QR provisioning</h3>
-  <p class="hint">Share this provisioning code with the ZEX Call app or another phone to set up the selected account fast. It contains the account settings, so share it only with people you trust.</p>
+<dialog id="provisionDialog" aria-labelledby="provisionTitle"><div class="modal-body">
+  <div class="modal-head"><div class="grow"><h3 id="provisionTitle">Provisioning code</h3></div>
+  <button type="button" class="modal-close" data-close="provisionDialog" aria-label="Close"><span class="ic" data-icon="x"></span></button></div>
+  <p class="hint">Settings of the active account as a copyable code, for setting up another phone fast. The password is not included. Share it only with people you trust.</p>
   <label class="f">Provisioning code<textarea id="provisionCode" rows="5" readonly></textarea></label>
-  <div class="modal-actions"><button class="btn ghost" id="closeProvision">Close</button><button class="btn" id="copyProvision">Copy code</button></div>
+  <div class="modal-actions">
+    <button type="button" class="btn ghost" data-close="provisionDialog">Close</button>
+    <button type="button" class="btn" id="copyProvision"><span class="ic" data-icon="copy"></span>Copy code</button>
+  </div>
 </div></dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/jssip@3.10.0/dist/jssip.min.js"></script>
+<dialog id="confirmDialog" aria-labelledby="confirmTitle"><div class="modal-body">
+  <div class="modal-head"><div class="grow"><h3 id="confirmTitle">Are you sure?</h3></div>
+  <button type="button" class="modal-close" data-close="confirmDialog" aria-label="Close"><span class="ic" data-icon="x"></span></button></div>
+  <p class="hint" id="confirmText"></p>
+  <div class="modal-actions">
+    <button type="button" class="btn ghost" data-close="confirmDialog">Cancel</button>
+    <button type="button" class="btn danger" id="confirmYes"><span class="ic" data-icon="trash"></span><span id="confirmYesText">Delete</span></button>
+  </div>
+</div></dialog>
+
+<dialog id="moreDialog" aria-labelledby="moreTitle"><div class="modal-body">
+  <div class="modal-head"><div class="grow"><h3 id="moreTitle">More</h3></div>
+  <button type="button" class="modal-close" data-close="moreDialog" aria-label="Close"><span class="ic" data-icon="x"></span></button></div>
+  <p class="hint">Everything else in ZEX Call.</p>
+  <div id="moreList"></div>
+  <button class="more-row" data-logout><span class="ic" data-icon="lock"></span><span>Log out<small>Lock the web phone</small></span><span class="ic chev" data-icon="chevR"></span></button>
+</div></dialog>
+
 <script>
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const store={get(k,d){try{const v=localStorage.getItem("zexcall."+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("zexcall."+k,JSON.stringify(v))}catch(e){}}};
-let accounts=store.get("accounts",[]), contacts=store.get("contacts",[
- {id:"c1",name:"Support Desk",number:"1000",fav:true,presence:"online"},
- {id:"c2",name:"Sales Team",number:"1001",fav:true,presence:"busy"},
- {id:"c3",name:"Reception",number:"1002",fav:false,presence:"online"}]);
-let history=store.get("history",[]), inbox=store.get("inbox",[
- {id:"m1",from:"Voicemail",body:"You have a new voicemail. Open your mailbox to listen.",time:"Today",kind:"Voicemail"},
- {id:"m2",from:"1000",body:"Welcome to ZEX Call. Add your SIP account to start calling.",time:"Today",kind:"Message"}]);
-let settings=store.get("settings",{dnd:false,forward:false,record:false,bluetooth:true,autoAnswer:false,tls:true,srtp:true,zrtp:false,hideCaller:false,stun:true,proxy:false,keepAlive:true});
-let activeId=store.get("activeId",null), demoMode=store.get("demo",true);
-let ua=null, session=null, callTimer=null, callSeconds=0, currentCall=null;
-const VIEWS=[["dialer","Dialer","Call any number or SIP address.","☎"],["accounts","SIP Accounts","Many lines, one phone.","▦"],["contacts","Contacts","People and extensions.","◎"],["history","History","Recent calls.","↺"],["messages","Messages","SIP messages and voicemail.","✉"],["team","Team","Presence, BLF and queues.","⬢"],["settings","Settings","Codecs, security and network.","⚙"]];
-function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3200)}
+/* Custom line icons: one consistent set, stroke only, drawn for ZEX Call. */
+const ICONS={
+ phone:'<path d="M5.5 3.5h3.6l1.7 4.6-2.3 1.8a13.5 13.5 0 0 0 5.6 5.6l1.8-2.3 4.6 1.7v3.6a2 2 0 0 1-2.1 2A17.5 17.5 0 0 1 3.5 5.6a2 2 0 0 1 2-2.1z"/>',
+ phoneDown:'<path d="M5.5 3.5h3.6l1.7 4.6-2.3 1.8a13.5 13.5 0 0 0 5.6 5.6l1.8-2.3 4.6 1.7v3.6a2 2 0 0 1-2.1 2A17.5 17.5 0 0 1 3.5 5.6a2 2 0 0 1 2-2.1z" transform="rotate(135 12 12)"/>',
+ video:'<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/>',
+ accounts:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.8 16.2c.6-1.5 1.5-2.2 2.7-2.2s2.1.7 2.7 2.2M14.5 9.5h4M14.5 13h4"/>',
+ contacts:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.9-3.4 3.6-5 7-5s6.1 1.6 7 5"/>',
+ history:'<path d="M4 5v5h5"/><path d="M4.6 10a8 8 0 1 1-.4 4.5"/><path d="M12 8v4.4l3 1.8"/>',
+ messages:'<path d="M20 15.5a2.5 2.5 0 0 1-2.5 2.5H8l-4.5 3.5v-14A2.5 2.5 0 0 1 6 5h11.5A2.5 2.5 0 0 1 20 7.5z"/><path d="M7.5 10h9M7.5 13.5h5.5"/>',
+ team:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.2 19.5c.8-3 3-4.5 5.8-4.5s5 1.5 5.8 4.5"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.8 15.3c1.7.7 2.7 2 3.2 4.2"/>',
+ settings:'<path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h11M19.5 17H20"/><circle cx="15" cy="7" r="2.3"/><circle cx="9.5" cy="12" r="2.3"/><circle cx="17" cy="17" r="2.3"/>',
+ more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ backspace:'<path d="M9 5h10.5A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5H9L3 12z"/><path d="m12 9.5 5 5M17 9.5l-5 5"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+ hold:'<path d="M9 5v14M15 5v14"/>',
+ speaker:'<path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9.5a3.6 3.6 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/>',
+ keypad:'<circle cx="6" cy="6" r="1.4"/><circle cx="12" cy="6" r="1.4"/><circle cx="18" cy="6" r="1.4"/><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/><circle cx="6" cy="18" r="1.4"/><circle cx="12" cy="18" r="1.4"/><circle cx="18" cy="18" r="1.4"/>',
+ transfer:'<path d="M4 8h13M13.5 4.5 17 8l-3.5 3.5M20 16H7M10.5 12.5 7 16l3.5 3.5"/>',
+ star:'<path d="m12 3.8 2.5 5.2 5.7.7-4.2 4 1.1 5.6L12 16.6l-5.1 2.7L8 13.7l-4.2-4 5.7-.7z"/>',
+ signal:'<path d="M4.5 19.5v-3M9.2 19.5v-6.5M13.8 19.5v-10M18.5 19.5v-14"/>',
+ search:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/>',
+ edit:'<path d="M14.5 5.5 18.5 9.5 8 20H4v-4z"/><path d="m12.8 7.2 4 4"/>',
+ trash:'<path d="M4.5 6.5h15M9.5 6V4.5A1.5 1.5 0 0 1 11 3h2a1.5 1.5 0 0 1 1.5 1.5V6M6.5 6.5l1 13a1.5 1.5 0 0 0 1.5 1.4h6A1.5 1.5 0 0 0 16.5 19.5l1-13M10 10.5v6M14 10.5v6"/>',
+ check:'<path d="m4.5 12.5 5 5L19.5 7"/>',
+ x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ alert:'<path d="M12 4 21.5 20h-19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>',
+ info:'<circle cx="12" cy="12" r="8.8"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".7" fill="currentColor"/>',
+ copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/>',
+ qr:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M13.5 13.5h3v3h-3zM20 17v3h-3.5"/>',
+ play:'<path d="M7.5 5.2v13.6c0 .8.9 1.3 1.6.9l10-6.8c.6-.4.6-1.4 0-1.8l-10-6.8c-.7-.4-1.6.1-1.6.9z"/>',
+ download:'<path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15"/>',
+ send:'<path d="M21 3.5 10.8 13.7M21 3.5l-6.8 17-2.7-6.8L4.7 10.8z"/>',
+ eye:'<path d="M2.8 12S6 5.8 12 5.8 21.2 12 21.2 12 18 18.2 12 18.2 2.8 12 2.8 12z"/><circle cx="12" cy="12" r="3"/>',
+ eyeOff:'<path d="M4 4l16 16M9.9 6.2A9.6 9.6 0 0 1 12 5.8c6 0 9.2 6.2 9.2 6.2a17.6 17.6 0 0 1-3.2 3.7M6 8.1A16.9 16.9 0 0 0 2.8 12S6 18.2 12 18.2c1.2 0 2.3-.3 3.3-.7"/>',
+ chevron:'<path d="m6 9.5 6 6 6-6"/>',
+ chevR:'<path d="m9.5 6 6 6-6 6"/>',
+ shield:'<path d="M12 3.5 5 6v5.5c0 4.4 2.9 7.6 7 9 4.1-1.4 7-4.6 7-9V6z"/><path d="m9 11.8 2.2 2.2L15.4 9.8"/>',
+ globe:'<circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6M12 3.2c2.4 2.4 3.6 5.4 3.6 8.8s-1.2 6.4-3.6 8.8c-2.4-2.4-3.6-5.4-3.6-8.8S9.6 5.6 12 3.2z"/>',
+ wand:'<path d="m5 19 9.5-9.5M15 4l.7 1.8L17.5 6.5l-1.8.7L15 9l-.7-1.8L12.5 6.5l1.8-.7zM19.5 11l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5zM6 3.5l.5 1.3 1.3.5-1.3.5L6 7.1l-.5-1.3-1.3-.5 1.3-.5z"/>',
+ lock:'<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.3"/>',
+ moon:'<path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5z"/>',
+ refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5"/>'
+};
+function icon(name){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||""}</svg>`}
+function paintIcons(root){(root||document).querySelectorAll("[data-icon]").forEach(el=>{el.innerHTML=icon(el.dataset.icon)})}
+/* Storage: everything stays in this browser. Registration state is never stored. */
+const store={get(k,d){try{const v=localStorage.getItem("zexcall."+k);return v?JSON.parse(v):d}catch(e){return d}},
+ set(k,v){try{localStorage.setItem("zexcall."+k,JSON.stringify(v))}catch(e){toast("Browser storage is full or blocked. Changes may not be saved.")}}};
+let accounts=store.get("accounts",[]).map(a=>({...a,registered:undefined}));
+let contacts=store.get("contacts",[]).filter(c=>!(c.id==="c1"&&String(c.name).startsWith("Sample:")));
+let history=store.get("history",[]).filter(h=>!String(h.type).startsWith("Demo"));
+let inbox=store.get("inbox",[]).filter(m=>!(["m1","m2"].includes(m.id)&&/voicemail|Welcome to ZEX Call/i.test(m.body||"")));
+try{localStorage.removeItem("zexcall.demo")}catch(e){}
+let settings=Object.assign({dnd:false,autoAnswer:false,stun:true},store.get("settings",{}));
+let activeId=store.get("activeId",null);
+if(!accounts.some(a=>a.id===activeId))activeId=accounts[0]?accounts[0].id:null;
+/* Live registration state, in memory only: idle | registering | registered | failed */
+let reg={state:"idle",error:"",accountId:null};
+let ua=null, session=null, callTimer=null, callSeconds=0, currentCall=null, regTimeout=null, jssipPromise=null;
+const VIEWS=[["dialer","Dialer","Call any number or SIP address.","phone"],["accounts","SIP Accounts","Many lines, one active line.","accounts"],
+ ["contacts","Contacts","People and extensions.","contacts"],["history","History","Recent calls.","history"],
+ ["messages","Messages","SIP messages and drafts.","messages"],["team","Team","Extensions and what needs a PBX.","team"],
+ ["settings","Settings","Call behaviour, security and network.","settings"]];
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3600)}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function initials(n){return (n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"?"}
-function activeAccount(){return accounts.find(a=>a.id===activeId)||accounts[0]||null}
+function activeAccount(){return accounts.find(a=>a.id===activeId)||null}
+function isRegistered(){return reg.state==="registered"&&reg.accountId===activeId}
 /* Navigation */
 function buildNav(){
-  const html=VIEWS.map(([id,label,,ic])=>`<button data-view="${id}"><span class="ic" aria-hidden="true" style="display:grid;place-items:center;font-size:20px">${ic}</span>${label}</button>`).join("");
-  $("#sideNav").innerHTML=html;
-  $("#bottomNav").innerHTML=VIEWS.slice(0,5).map(([id,label,,ic])=>`<button data-view="${id}"><span class="ic" aria-hidden="true" style="display:grid;place-items:center;font-size:20px">${ic}</span>${label.split(" ")[0]}</button>`).join("")
-    +`<button data-view="settings"><span class="ic" aria-hidden="true" style="display:grid;place-items:center;font-size:20px">⚙</span>More</button>`;
+  $("#sideNav").innerHTML=VIEWS.map(([id,label,,ic])=>`<button data-view="${id}"><span class="ic">${icon(ic)}</span>${label}</button>`).join("");
+  const bottom=[["dialer","Dialer","phone"],["accounts","Accounts","accounts"],["contacts","Contacts","contacts"],["history","History","history"]];
+  $("#bottomNav").innerHTML=bottom.map(([id,label,ic])=>`<button data-view="${id}"><span class="ic">${icon(ic)}</span><span class="lbl">${label}</span></button>`).join("")
+    +`<button id="moreBtn"><span class="ic">${icon("more")}</span><span class="lbl">More</span></button>`;
+  $("#moreList").innerHTML=[["messages","Messages","SIP messages and drafts","messages"],["team","Team","Extensions and PBX features","team"],["settings","Settings","Call behaviour, security, network","settings"]]
+    .map(([id,label,sub,ic])=>`<button class="more-row" data-more="${id}"><span class="ic">${icon(ic)}</span><span>${label}<small>${sub}</small></span><span class="ic chev">${icon("chevR")}</span></button>`).join("");
   $$("[data-view]").forEach(b=>b.onclick=()=>go(b.dataset.view));
   $$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+  $$("[data-more]").forEach(b=>b.onclick=()=>{$("#moreDialog").close();go(b.dataset.more)});
+  $("#moreBtn").onclick=()=>$("#moreDialog").showModal();
 }
+let currentView="dialer";
 function go(id){
+  currentView=id;
   $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+id));
-  $$("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
-  const v=VIEWS.find(x=>x[0]===id); if(v){$("#pageTitle").textContent=v[1];$("#pageSub").textContent=v[2]}
+  $$("[data-view]").forEach(b=>{const on=b.dataset.view===id;b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  const mb=$("#moreBtn");if(mb)mb.classList.toggle("active",["messages","team","settings"].includes(id));
+  const v=VIEWS.find(x=>x[0]===id);if(v){$("#pageTitle").textContent=v[1];$("#pageSub").textContent=v[2]}
   window.scrollTo({top:0,behavior:"smooth"});
 }
 /* Dialer */
 const KEYS=[["1",""],["2","ABC"],["3","DEF"],["4","GHI"],["5","JKL"],["6","MNO"],["7","PQRS"],["8","TUV"],["9","WXYZ"],["*",""],["0","+"],["#",""]];
 let audioCtx=null;
-function dtmf(k){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const f={"1":[697,1209],"2":[697,1336],"3":[697,1477],"4":[770,1209],"5":[770,1336],"6":[770,1477],"7":[852,1209],"8":[852,1336],"9":[852,1477],"*":[941,1209],"0":[941,1336],"#":[941,1477]}[k];if(!f)return;const g=audioCtx.createGain();g.gain.value=.08;g.connect(audioCtx.destination);f.forEach(fr=>{const o=audioCtx.createOscillator();o.frequency.value=fr;o.connect(g);o.start();o.stop(audioCtx.currentTime+.16)})}catch(e){}}
+function dtmf(k){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();
+  const f={"1":[697,1209],"2":[697,1336],"3":[697,1477],"4":[770,1209],"5":[770,1336],"6":[770,1477],"7":[852,1209],"8":[852,1336],"9":[852,1477],"*":[941,1209],"0":[941,1336],"#":[941,1477]}[k];if(!f)return;
+  const g=audioCtx.createGain();g.gain.value=.07;g.connect(audioCtx.destination);
+  f.forEach(fr=>{const o=audioCtx.createOscillator();o.frequency.value=fr;o.connect(g);o.start();o.stop(audioCtx.currentTime+.16)})}catch(e){}}
+function pressKey(k){dtmf(k);if(session&&currentCall&&currentCall.live){try{session.sendDTMF(k)}catch(e){}}}
 function buildKeys(){
   $("#keys").innerHTML=KEYS.map(([k,s])=>`<button class="key" data-key="${k}" aria-label="Key ${k}"><b>${k}</b><span>${s||"&nbsp;"}</span></button>`).join("");
-  $$(".key").forEach(b=>b.onclick=()=>{$("#dialInput").value+=b.dataset.key;dtmf(b.dataset.key);if(session&&currentCall&&currentCall.live){try{session.sendDTMF(b.dataset.key)}catch(e){}}});
-  $("#backspace").onclick=()=>{$("#dialInput").value=$("#dialInput").value.slice(0,-1)};
+  $$(".key").forEach(b=>b.onclick=()=>{const inp=$("#dialInput");if(inp.value.length<40)inp.value+=b.dataset.key;pressKey(b.dataset.key)});
+  $("#backspace").onclick=()=>{$("#dialInput").value=$("#dialInput").value.slice(0,-1);$("#dialInput").focus()};
   $("#callBtn").onclick=()=>startCall(false);
   $("#videoBtn").onclick=()=>startCall(true);
+  $("#endBtn").onclick=()=>endCall("Call ended");
+  $("#declineBtn").onclick=()=>{if(session){try{session.terminate()}catch(e){}}endCall("Call declined")};
+  $("#answerBtn").onclick=answerIncoming;
 }
-const CONTROLS=[["mute","🎙","Mute"],["hold","⏸","Hold"],["speaker","🔊","Speaker"],["keypad","⌨","Keypad"],["transfer","⇄","Transfer"],["conference","👥","Conference"],["park","🅿","Park"],["record","⏺","Record"],["video","🎥","Video"],["end","📞","End"]];
+const CONTROLS=[["mute","mic","Mute"],["hold","hold","Hold"],["keypad","keypad","Keypad"],["transfer","transfer","Transfer"],["video","video","Video"]];
 function buildControls(){
-  $("#callControls").innerHTML=CONTROLS.map(([id,ic,label])=>`<button class="ctl ${id==="end"?"end":""}" data-ctl="${id}"><span class="c">${ic}</span>${label}</button>`).join("");
+  $("#callControls").innerHTML=CONTROLS.map(([id,ic,label])=>`<button class="ctl" data-ctl="${id}" aria-pressed="false"><span class="c"><span class="ic">${icon(ic)}</span></span>${label}</button>`).join("");
   $$("[data-ctl]").forEach(b=>b.onclick=()=>control(b.dataset.ctl,b));
 }
 function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function showCallUI(name,state){
+  $("#callName").textContent=name;$("#callAvatar").textContent=initials(name);
+  $("#callState").textContent=state;$("#callTimer").textContent="00:00";
+  $("#answerRow").hidden=true;$("#endBtn").hidden=false;$("#callPanel").hidden=true;
+  $("#remoteVideo").classList.remove("show");$("#remoteVideo").srcObject=null;
+  $$("[data-ctl]").forEach(b=>{b.classList.remove("on");b.setAttribute("aria-pressed","false")});
+  $("#incall").classList.add("show");
+  $("#incall").scrollIntoView({behavior:"smooth",block:"center"});
+}
 function startCall(video,preset){
   const target=(preset||$("#dialInput").value).trim();
   if(!target){toast("Enter a number first.");$("#dialInput").focus();return}
+  if(currentCall){toast("A call is already in progress. End it first.");return}
   if(settings.dnd){toast("Do not disturb is on. Turn it off in Settings to call.");return}
-  const contact=contacts.find(c=>c.number===target);
-  currentCall={target,name:contact?contact.name:target,video:!!video,live:false,started:Date.now()};
-  $("#callName").textContent=currentCall.name;
-  $("#callAvatar").textContent=initials(currentCall.name);
-  $("#callState").textContent=(video?"Video calling ":"Calling ")+target+" ...";
-  $("#incall").classList.add("show");
-  $("#incall").scrollIntoView({behavior:"smooth",block:"center"});
-  callSeconds=0;$("#callTimer").textContent="00:00";
-  clearInterval(callTimer);
   const acc=activeAccount();
-  if(!demoMode&&acc&&acc.wss&&window.JsSIP&&ua&&ua.isRegistered()){
+  if(!acc){toast("Add a SIP account first, then register it to call.");go("accounts");return}
+  if(!isRegistered()){
+    toast(reg.state==="registering"?"Your line is still registering. Wait a moment, then call.":"Your line is not registered, so the call cannot start. Register it here first.");
+    go("accounts");flashAccount(acc.id);return;
+  }
+  const contact=contacts.find(c=>c.number===target);
+  currentCall={target,name:contact?contact.name:target,video:!!video,live:true,direction:"Outgoing",connected:false};
+  showCallUI(currentCall.name,(video?"Video calling ":"Calling ")+target+" ...");
+  callSeconds=0;clearInterval(callTimer);
+  {
     try{
-      session=ua.call(target.includes("@")?("sip:"+target):("sip:"+target+"@"+acc.server),{mediaConstraints:{audio:true,video:!!video},pcConfig:{iceServers:[{urls:"stun:stun.l.google.com:19302"}]}});
-      currentCall.live=true;
-      session.on("progress",()=>{$("#callState").textContent="Ringing..."});
-      session.on("accepted",()=>{connected()});
-      session.on("confirmed",()=>{connected()});
-      session.on("failed",e=>{endCall("Call failed: "+(e&&e.cause?e.cause:"no answer"))});
-      session.on("ended",()=>{endCall("Call ended")});
-      session.connection&&session.connection.addEventListener("track",e=>{const a=document.createElement("audio");a.srcObject=e.streams[0];a.autoplay=true;document.body.appendChild(a)});
-    }catch(e){toast("Live call could not start. Check the WSS server.");demoConnect()}
-  }else{
-    if(!demoMode&&acc&&!acc.wss)toast("This account has no WSS server, so the browser cannot call live yet. Demo call started.");
-    demoConnect();
+      const uri=target.includes("@")?("sip:"+target.replace(/^sip:/,"")):("sip:"+target+"@"+acc.server);
+      session=ua.call(uri,{mediaConstraints:{audio:true,video:!!video},
+        pcConfig:{iceServers:settings.stun?[{urls:"stun:stun.l.google.com:19302"}]:[]}});
+      wireSession(session);
+    }catch(e){toast("Call could not start. Check microphone permission and the WSS server.");endCall("Call could not start",true)}
   }
 }
-function demoConnect(){setTimeout(()=>{if(currentCall)connected()},1600)}
+function wireSession(s){
+  s.on("progress",()=>{if(currentCall)$("#callState").textContent="Ringing..."});
+  s.on("accepted",connected);s.on("confirmed",connected);
+  s.on("failed",e=>endCall("Call failed: "+friendlyCause(e&&e.cause)));
+  s.on("ended",()=>endCall("Call ended"));
+  if(s.connection)s.connection.addEventListener("track",e=>{
+    if(e.track.kind==="video"){const v=$("#remoteVideo");v.srcObject=e.streams[0];v.classList.add("show")}
+    else{const a=$("#remoteAudio");a.srcObject=e.streams[0];a.play&&a.play().catch(()=>{})}
+  });
+}
 function connected(){
   if(!currentCall||currentCall.connected)return;currentCall.connected=true;
-  $("#callState").textContent=currentCall.live?"Connected, secure line":"Connected (demo)";
+  $("#callState").textContent="Connected";
+  $("#answerRow").hidden=true;$("#endBtn").hidden=false;
+  clearInterval(callTimer);
   callTimer=setInterval(()=>{callSeconds++;$("#callTimer").textContent=fmt(callSeconds)},1000);
 }
-function endCall(msg){
+function endCall(msg,skipHistory){
   if(session){try{session.terminate()}catch(e){}session=null}
   clearInterval(callTimer);
-  if(currentCall){
-    history.unshift({id:"h"+Date.now(),name:currentCall.name,number:currentCall.target,when:new Date().toLocaleString(),duration:fmt(callSeconds),type:currentCall.video?"Video":"Voice",direction:"Outgoing"});
-    store.set("history",history);renderHistory();renderStats();
+  if(currentCall&&!skipHistory){
+    history.unshift({id:"h"+Date.now(),name:currentCall.name,number:currentCall.target,
+      when:new Date().toLocaleString(),duration:fmt(callSeconds),
+      type:currentCall.video?"Video":"Voice",
+      direction:currentCall.direction||"Outgoing"});
+    history=history.slice(0,200);store.set("history",history);renderHistory();renderStats();
   }
   currentCall=null;callSeconds=0;
   $("#incall").classList.remove("show");$("#callPanel").hidden=true;
-  $$("[data-ctl]").forEach(b=>b.classList.remove("on"));
-  toast(msg||"Call ended");
+  $("#remoteVideo").classList.remove("show");$("#remoteVideo").srcObject=null;$("#remoteAudio").srcObject=null;
+  if(msg)toast(msg);
+}
+function answerIncoming(){
+  if(!session||!currentCall)return;
+  try{session.answer({mediaConstraints:{audio:true,video:false},
+    pcConfig:{iceServers:settings.stun?[{urls:"stun:stun.l.google.com:19302"}]:[]}});connected()}
+  catch(e){toast("Could not answer. Check microphone permission.");endCall("Call failed",true)}
 }
 function control(id,btn){
-  if(id==="end"){endCall("Call ended");return}
   if(!currentCall){toast("No call in progress.");return}
-  btn.classList.toggle("on");
-  const on=btn.classList.contains("on");
   const panel=$("#callPanel");
-  if(id==="mute"&&session){try{on?session.mute({audio:true}):session.unmute({audio:true})}catch(e){}}
-  if(id==="hold"&&session){try{on?session.hold():session.unhold()}catch(e){}}
-  if(id==="transfer"){
-    panel.hidden=!on;
-    panel.innerHTML=`<h4>Transfer call</h4><label class="f">Transfer to<input id="transferTo" placeholder="Extension or number"></label>
-      <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn small" id="blindT">Blind transfer</button><button class="btn soft small" id="attT">Attended transfer</button></div>`;
-    $("#blindT").onclick=()=>{const t=$("#transferTo").value.trim();if(!t)return toast("Enter where to transfer.");if(session){try{session.refer(t)}catch(e){}}toast("Transferring to "+t);endCall("Call transferred")};
-    $("#attT").onclick=()=>toast("Attended transfer: speak to the other side first, then complete the transfer.");
-    return;
-  }
   if(id==="keypad"){
+    const on=btn.classList.toggle("on");btn.setAttribute("aria-pressed",on);
     panel.hidden=!on;
-    panel.innerHTML=`<h4>Keypad</h4><div class="keys" style="margin-top:6px">${KEYS.map(([k])=>`<button class="key" data-dtmf="${k}"><b>${k}</b></button>`).join("")}</div>`;
-    $$("[data-dtmf]").forEach(b=>b.onclick=()=>{dtmf(b.dataset.dtmf);if(session){try{session.sendDTMF(b.dataset.dtmf)}catch(e){}}});
+    if(on){panel.innerHTML=`<h4>Keypad</h4><div class="keys" style="margin-top:6px">${KEYS.map(([k])=>`<button class="key" data-dtmf="${k}" aria-label="Key ${k}"><b>${k}</b></button>`).join("")}</div>`;
+      $$("[data-dtmf]").forEach(b=>b.onclick=()=>pressKey(b.dataset.dtmf));}
     return;
   }
-  if(id==="conference"){toast(on?"Conference started. Add people from Contacts.":"Conference ended.");return}
-  if(id==="park"){toast(on?"Call parked. Pick it up from any phone with the park code.":"Call taken back from park.");return}
-  if(id==="record"){toast(on?"Recording started.":"Recording saved to inbox.");if(!on){inbox.unshift({id:"m"+Date.now(),from:"Recording",body:"Call recording with "+currentCall.name+", "+fmt(callSeconds)+".",time:"Now",kind:"Recording"});store.set("inbox",inbox);renderInbox()}return}
-  toast(btn.textContent.trim()+" "+(on?"on":"off"));
+  if(id==="transfer"){
+    const on=btn.classList.toggle("on");btn.setAttribute("aria-pressed",on);
+    panel.hidden=!on;
+    if(on){
+      panel.innerHTML=`<h4>Transfer call</h4><label class="f">Transfer to<input id="transferTo" placeholder="Extension or number"></label>
+          <button class="btn small" id="blindT"><span class="ic">${icon("transfer")}</span>Transfer now</button>
+          <p class="field-hint" style="margin-top:12px">Blind transfer: the caller goes straight to the new number.</p>`;
+      const bt=$("#blindT");if(bt)bt.onclick=()=>{const t=$("#transferTo").value.trim();
+        if(!t)return toast("Enter where to transfer.");
+        try{session.refer(t.includes("@")?("sip:"+t):("sip:"+t+"@"+activeAccount().server))}catch(e){}
+        endCall("Call transferred to "+t)};
+    }
+    return;
+  }
+  if(!currentCall.live){toast("That control works on a live call.");return}
+  const on=btn.classList.toggle("on");btn.setAttribute("aria-pressed",on);
+  try{
+    if(id==="mute")on?session.mute({audio:true}):session.unmute({audio:true});
+    if(id==="hold")on?session.hold():session.unhold();
+    if(id==="video"){
+      const pc=session.connection;
+      const track=pc&&pc.getSenders().map(s=>s.track).find(t=>t&&t.kind==="video");
+      if(track)track.enabled=!on;else{btn.classList.remove("on");toast("No camera track on this call. Start a video call to use video.");return}
+    }
+  }catch(e){btn.classList.toggle("on");toast("That control is not available on this call.")}
 }
-/* Accounts */
+function friendlyCause(c){
+  if(!c)return "no answer";
+  const s=String(c);
+  if(/401|403|unauthorized|forbidden/i.test(s))return "username or password was refused by the server";
+  if(/404|not found/i.test(s))return "that number or user was not found on the server";
+  if(/486|busy/i.test(s))return "the other side is busy";
+  if(/408|timeout/i.test(s))return "no answer (timed out)";
+  if(/603|decline/i.test(s))return "the other side declined";
+  if(/transport|websocket|connection/i.test(s))return "connection to the WSS server failed";
+  return s;
+}
+</script>
+<script>
+"use strict";
+/* Accounts: status, registration, add / edit / delete */
+function lineStatus(){
+  const acc=activeAccount();
+  if(!acc)return{label:"No SIP account",dot:"off",chip:"grey",chipText:"No account",
+    hint:"Add a SIP account with a WSS server to register and call."};
+  if(reg.accountId===acc.id&&reg.state==="registered")return{label:"Registered",dot:"on",chip:"green",chipText:"Registered",
+    hint:acc.name+" is registered. Calls and messages go through "+acc.server+"."};
+  if(reg.accountId===acc.id&&reg.state==="registering")return{label:"Registering...",dot:"pulse",chip:"amber",chipText:"Registering",
+    hint:"Connecting to "+acc.wss+" ..."};
+  if(reg.accountId===acc.id&&reg.state==="failed")return{label:"Registration failed",dot:"err",chip:"red",chipText:"Failed",
+    hint:reg.error||"Registration failed. Check the account details and try again."};
+  return{label:"Not registered",dot:"off",chip:"grey",chipText:"Not registered",
+    hint:acc.wss?"Press Register on "+acc.name+" to go live.":"Add a WSS server to "+acc.name+" to register from this browser."};
+}
+function accountStatus(a){
+  const isActive=a.id===activeId;
+  if(!isActive)return{chip:"grey",chipText:"Not active",dot:"off",
+    note:["info","",a.wss?"Press Use line to make this the active line and register it.":"No WSS server saved, so this account cannot register from a browser yet."]};
+  const s=lineStatus();
+  if(reg.state==="registered")return{chip:s.chip,chipText:s.chipText,dot:s.dot,note:["ok","check","Registered and ready. Incoming calls ring here while this page stays open."]};
+  if(reg.state==="registering")return{chip:s.chip,chipText:s.chipText,dot:s.dot,note:["warn","refresh","Registering with "+a.server+" ... this can take a few seconds."]};
+  if(reg.state==="failed")return{chip:s.chip,chipText:s.chipText,dot:s.dot,note:["err","alert",reg.error||"Registration failed."]};
+  return{chip:s.chip,chipText:s.chipText,dot:s.dot,note:a.wss
+    ?["warn","info","Active line, not registered yet. Press Register to go live."]
+    :["warn","alert","Active line, but no WSS server is saved. Edit the account and add the WSS address from your PBX or provider to register from this browser."]};
+}
 function renderAccounts(){
   const list=$("#accountList");
-  if(!accounts.length){list.innerHTML=`<div class="empty"><b>No SIP account yet</b>Add your first account, or keep using the demo line.</div>`}
-  else list.innerHTML=accounts.map(a=>`
-    <div class="row">
-      <div class="avatar">${esc(initials(a.name))}<span class="dot ${a.registered?"on":"off"}"></span></div>
-      <div class="grow"><b>${esc(a.name)} ${a.id===activeId?'<span class="chip">Active line</span>':""}</b>
-      <span>${esc(a.user)}@${esc(a.server)} · ${esc(a.transport)}${a.wss?" · WSS ready":" · no WSS"}</span></div>
-      <span class="chip ${a.registered?"green":"grey"}">${a.registered?"Registered":"Not registered"}</span>
-      <button class="btn soft small" data-use="${a.id}">Use</button>
-      <button class="btn soft small" data-reg="${a.id}">${a.registered?"Unregister":"Register"}</button>
-      <button class="btn ghost small" data-edit="${a.id}">Edit</button>
-      <button class="btn ghost small" data-del="${a.id}">Delete</button>
-    </div>`).join("");
-  $$("[data-use]").forEach(b=>b.onclick=()=>{activeId=b.dataset.use;demoMode=false;store.set("activeId",activeId);store.set("demo",false);renderAll();toast("Active line changed.")});
+  if(!accounts.length){
+    list.innerHTML=`<div class="empty"><span class="ic">${icon("accounts")}</span><b>No SIP account yet</b>Add your first account below to start calling.</div>`;
+  }else{
+    list.innerHTML=accounts.map(a=>{
+      const st=accountStatus(a),isActive=a.id===activeId;
+      const registering=isActive&&reg.state==="registering",registered=isActive&&reg.state==="registered";
+      const regBtn=registered
+        ?`<button class="btn soft small" data-unreg="${a.id}"><span class="ic">${icon("x")}</span>Unregister</button>`
+        :`<button class="btn small" data-reg="${a.id}" ${registering?"disabled":""}>${registering?'<span class="spinner"></span>Registering...':`<span class="ic">${icon("signal")}</span>${isActive&&reg.state==="failed"?"Retry register":"Register"}`}</button>`;
+      return `<article class="account-card ${isActive?"is-active":""}" id="acc-${a.id}">
+        <div class="acc-head">
+          <div class="avatar">${esc(initials(a.name))}<span class="dot ${st.dot}"></span></div>
+          <div class="grow"><b>${esc(a.name)}</b><span>${esc(a.user)}@${esc(a.server)}</span></div>
+          ${isActive?'<span class="chip">Active line</span>':""}
+          <span class="chip ${st.chip}"><span class="dot ${st.dot}"></span>${st.chipText}</span>
+        </div>
+        <p class="acc-meta">Transport ${esc(a.transport||"WSS")}${a.wss?" · WSS ready":" · No WSS server"}${a.callerid?" · Caller ID "+esc(a.callerid):""}${a.display?" · Shows as "+esc(a.display):""}</p>
+        <p class="acc-note ${st.note[0]}"><span class="ic">${icon(st.note[1])}</span><span>${esc(st.note[2])}</span></p>
+        <div class="acc-actions">
+          ${isActive
+            ?`<button class="btn soft small" disabled><span class="ic">${icon("check")}</span>Active line</button>`
+            :`<button class="btn soft small" data-use="${a.id}"><span class="ic">${icon("play")}</span>Use line</button>`}
+          ${regBtn}
+          <button class="btn ghost small" data-edit="${a.id}"><span class="ic">${icon("edit")}</span>Edit</button>
+          <button class="btn danger small" data-del="${a.id}"><span class="ic">${icon("trash")}</span>Delete</button>
+        </div>
+      </article>`;
+    }).join("");
+  }
+  $$("[data-use]").forEach(b=>b.onclick=()=>useLine(b.dataset.use));
   $$("[data-edit]").forEach(b=>b.onclick=()=>openAccount(accounts.find(a=>a.id===b.dataset.edit)));
-  $$("[data-del]").forEach(b=>b.onclick=()=>{accounts=accounts.filter(a=>a.id!==b.dataset.del);if(activeId===b.dataset.del)activeId=accounts[0]?.id||null;store.set("accounts",accounts);store.set("activeId",activeId);renderAll();toast("Account deleted.")});
+  $$("[data-del]").forEach(b=>b.onclick=()=>deleteAccount(b.dataset.del));
   $$("[data-reg]").forEach(b=>b.onclick=()=>registerAccount(accounts.find(a=>a.id===b.dataset.reg)));
-  $("#lineList").innerHTML=accounts.length?accounts.map(a=>`<div class="row"><span class="dot ${a.registered?"on":"off"}"></span><div class="grow"><b>${esc(a.name)}</b><span>${esc(a.user)}@${esc(a.server)}</span></div><span class="chip ${a.registered?"green":"grey"}">${a.registered?"Online":"Offline"}</span></div>`).join("")
-    :`<div class="row"><span class="dot"></span><div class="grow"><b>Demo line</b><span>Add a SIP account to go live</span></div><span class="chip amber">Demo</span></div>`;
-  const acc=activeAccount();
-  $("#activeAccountPill").textContent=demoMode||!acc?"Demo line":acc.name+" · "+acc.user+"@"+acc.server;
-  $("#dialVia").textContent=demoMode||!acc?"Demo line":"Via "+acc.name;
-  const reg=acc&&acc.registered&&!demoMode;
-  $("#regText").textContent=reg?"Registered":(demoMode||!acc?"Demo mode":"Not registered");
-  $("#regTextM").textContent=reg?"Registered":"Demo";
-  $("#regDot").className="dot "+(reg?"on":"");$("#regDotM").className="dot "+(reg?"on":"");
+  $$("[data-unreg]").forEach(b=>b.onclick=unregister);
+  /* Dialer line list */
+  $("#lineList").innerHTML=accounts.length?accounts.map(a=>{
+      const st=accountStatus(a);
+      return `<div class="row"><span class="dot ${st.dot}"></span>
+        <div class="grow"><b>${esc(a.name)}</b><span>${esc(a.user)}@${esc(a.server)}</span></div>
+        <span class="chip ${st.chip}">${st.chipText}</span></div>`;
+    }).join("")
+    :`<div class="row"><span class="dot off"></span><div class="grow"><b>No SIP account</b><span>Add an account with a WSS server to call</span></div><span class="chip grey">No account</span></div>`;
+  /* Header and sidebar status */
+  const acc=activeAccount(),s=lineStatus();
+  $("#pillText").textContent=!acc?"No SIP account":acc.name+" · "+s.chipText;
+  $("#pillDot").className="dot "+s.dot;
+  $("#dialVia").textContent=!acc?"Add a SIP account to call"
+    :reg.state==="registered"&&reg.accountId===acc.id?"Via "+acc.name+" (registered)"
+    :"Via "+acc.name+" ("+s.chipText.toLowerCase()+")";
+  $("#regText").textContent=s.label;$("#regHint").textContent=s.hint;
+  $("#regDot").className="dot "+s.dot;
+  $("#regTextM").textContent=s.label;$("#regDotM").className="dot "+s.dot;
   renderStats();
 }
-function renderStats(){$("#statAccounts").textContent=accounts.length;$("#statRegistered").textContent=accounts.filter(a=>a.registered).length;$("#statCalls").textContent=history.length}
+function renderStats(){
+  const acc=activeAccount();
+  $("#statAccounts").textContent=accounts.length;
+  $("#statLine").textContent=!acc?"No account":acc.name;
+  $("#statCalls").textContent=history.length;
+}
+function flashAccount(id){
+  const el=document.getElementById("acc-"+id);
+  if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}
+}
+function saveAccounts(){store.set("accounts",accounts.map(({registered,...a})=>a));store.set("activeId",activeId)}
+function stopUA(){
+  clearTimeout(regTimeout);
+  if(session){try{session.terminate()}catch(e){}session=null}
+  if(ua){try{ua.stop()}catch(e){}ua=null}
+  reg={state:"idle",error:"",accountId:null};
+}
+function useLine(id){
+  const acc=accounts.find(a=>a.id===id);if(!acc)return;
+  stopUA();activeId=id;saveAccounts();renderAccounts();
+  toast(acc.name+" is now the active line.");
+  if(acc.wss)registerAccount(acc);else flashAccount(id);
+}
+function unregister(){
+  stopUA();renderAccounts();toast("Unregistered. The line is offline until you register again.");
+}
+function deleteAccount(id){
+  const acc=accounts.find(a=>a.id===id);if(!acc)return;
+  confirmAction("Delete SIP account?",
+    "Delete "+acc.name+" ("+acc.user+"@"+acc.server+") from this browser? This cannot be undone.",
+    "Delete account",()=>{
+      if(id===activeId)stopUA();
+      accounts=accounts.filter(a=>a.id!==id);
+      if(activeId===id)activeId=accounts[0]?accounts[0].id:null;
+      saveAccounts();renderAccounts();toast("Account deleted.");
+    });
+}
+/* JsSIP loads in the background so the page never waits on the network. */
+function loadJsSIP(){
+  if(window.JsSIP)return Promise.resolve(true);
+  if(jssipPromise)return jssipPromise;
+  jssipPromise=new Promise(resolve=>{
+    const s=document.createElement("script");
+    s.src="https://cdn.jsdelivr.net/npm/jssip@3.10.0/dist/jssip.min.js";
+    const done=ok=>{clearTimeout(t);resolve(ok)};
+    const t=setTimeout(()=>done(!!window.JsSIP),12000);
+    s.onload=()=>done(true);s.onerror=()=>{jssipPromise=null;done(false)};
+    document.head.appendChild(s);
+  });
+  return jssipPromise;
+}
+async function registerAccount(acc,opts){
+  if(!acc)return;
+  if(acc.id!==activeId){stopUA();activeId=acc.id;saveAccounts()}
+  if(reg.state==="registering"&&reg.accountId===acc.id)return;
+  if(!acc.wss){
+    reg={state:"failed",accountId:acc.id,error:"No WSS server saved. Browsers can only register over secure WebSocket. Edit the account and add the WSS address from your PBX or provider."};
+    renderAccounts();flashAccount(acc.id);
+    toast("Add a WSS server first. Browsers can only register over secure WebSocket.");
+    return;
+  }
+  stopUA();
+  reg={state:"registering",error:"",accountId:acc.id};renderAccounts();
+  const ok=await loadJsSIP();
+  if(reg.state!=="registering"||reg.accountId!==acc.id)return;
+  if(!ok){
+    reg={state:"failed",accountId:acc.id,error:"The SIP library could not load. Check your internet connection, then press Retry register."};
+    renderAccounts();toast("SIP library could not load. Check your internet and retry.");return;
+  }
+  try{
+    const socket=new JsSIP.WebSocketInterface(acc.wss);
+    ua=new JsSIP.UA({sockets:[socket],uri:"sip:"+acc.user+"@"+acc.server,
+      password:acc.pass||undefined,display_name:acc.display||acc.name,
+      register:true,session_timers:false,register_expires:300});
+    regTimeout=setTimeout(()=>{
+      if(reg.state==="registering"&&reg.accountId===acc.id){
+        stopUA();
+        reg={state:"failed",accountId:acc.id,error:"No answer from "+acc.wss+" within 15 seconds. Check the WSS address and port, and that WebSocket is switched on at the PBX or provider."};
+        renderAccounts();toast("Registration timed out. Check the WSS server address.");
+      }
+    },15000);
+    ua.on("registered",()=>{
+      clearTimeout(regTimeout);
+      reg={state:"registered",error:"",accountId:acc.id};renderAccounts();
+      if(!(opts&&opts.silent))toast("Registered. "+acc.name+" can call and receive calls now.");
+    });
+    ua.on("unregistered",()=>{
+      if(reg.state==="registered"){reg={state:"idle",error:"",accountId:acc.id};renderAccounts()}
+    });
+    ua.on("registrationFailed",e=>{
+      clearTimeout(regTimeout);
+      reg={state:"failed",accountId:acc.id,error:"Registration failed: "+friendlyCause(e&&e.cause)+". Check username, password, server and WSS address, then retry."};
+      renderAccounts();toast("Registration failed. See the account card for the reason.");
+    });
+    ua.on("disconnected",()=>{
+      if(reg.state==="registered"){
+        reg={state:"failed",accountId:acc.id,error:"Connection to the WSS server dropped. Press Retry register to reconnect."};
+        renderAccounts();
+      }
+    });
+    ua.on("newRTCSession",e=>{
+      if(e.originator!=="remote")return;
+      if(currentCall||settings.dnd){try{e.session.terminate({status_code:486})}catch(err){}return}
+      session=e.session;
+      const from=(e.request.from&&e.request.from.uri&&e.request.from.uri.user)||"Unknown";
+      const contact=contacts.find(c=>c.number===from);
+      currentCall={target:from,name:contact?contact.name:from,video:false,live:true,direction:"Incoming",connected:false};
+      go("dialer");showCallUI(currentCall.name,"Incoming call from "+from);
+      $("#answerRow").hidden=false;$("#endBtn").hidden=true;
+      wireSession(session);
+      if(settings.autoAnswer)answerIncoming();
+    });
+    ua.on("newMessage",e=>{
+      if(e.originator!=="remote")return;
+      const from=(e.request.from&&e.request.from.uri&&e.request.from.uri.user)||"Unknown";
+      inbox.unshift({id:"m"+Date.now(),from,body:e.request.body||"",time:new Date().toLocaleString(),kind:"Message"});
+      store.set("inbox",inbox);renderInbox();toast("New SIP message from "+from);
+    });
+    ua.start();
+  }catch(e){
+    clearTimeout(regTimeout);
+    reg={state:"failed",accountId:acc.id,error:"Could not start registration. Check the WSS address looks like wss://sip.example.com:8089/ws."};
+    renderAccounts();
+  }
+}
+/* Account form: forgiving input, clear inline errors */
+function setError(inputId,errorId,msg){
+  const inp=$("#"+inputId),err=$("#"+errorId);
+  if(msg){inp.setAttribute("aria-invalid","true");err.textContent=msg;err.classList.add("show")}
+  else{inp.removeAttribute("aria-invalid");err.textContent="";err.classList.remove("show")}
+  return !msg;
+}
+function normalizeServer(raw){
+  let s=(raw||"").trim().replace(/\s+/g,"");
+  s=s.replace(/^(sips?|https?):\/\//i,"").replace(/^sips?:/i,"");
+  s=s.split("/")[0];
+  return s;
+}
+function normalizeWss(raw){
+  let s=(raw||"").trim().replace(/\s+/g,"");
+  if(!s)return{value:"",note:""};
+  let note="";
+  if(/^ws:\/\//i.test(s)&&!/^ws:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(s)){
+    s="wss://"+s.slice(5);note="Changed ws:// to wss:// because browsers require a secure WebSocket on HTTPS pages.";
+  }else if(!/^wss?:\/\//i.test(s)){
+    s="wss://"+s;note="Added wss:// to the start of the address.";
+  }
+  return{value:s,note};
+}
+function validHost(h){
+  if(!h||h.length>253)return false;
+  const host=h.split(":")[0];
+  if(/^\d+\.\d+\.\d+\.\d+$/.test(host))return host.split(".").every(n=>+n>=0&&+n<=255);
+  return /^([a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?\.)*[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?$/.test(host)&&host.includes(".");
+}
 function openAccount(a){
   $("#accountDialogTitle").textContent=a?"Edit SIP account":"Add SIP account";
+  $("#saveAccount").innerHTML=`<span class="ic">${icon("check")}</span>${a?"Save changes":"Save account"}`;
   $("#f-id").value=a?a.id:"";$("#f-name").value=a?a.name:"";$("#f-display").value=a?a.display||"":"";
   $("#f-user").value=a?a.user:"";$("#f-pass").value=a?a.pass||"":"";$("#f-server").value=a?a.server:"";
   $("#f-wss").value=a?a.wss||"":"";$("#f-proxy").value=a?a.proxy||"":"";$("#f-port").value=a?a.port||"":"";
   $("#f-transport").value=a?a.transport||"WSS":"WSS";$("#f-callerid").value=a?a.callerid||"":"";
+  $("#f-pass").type="password";$("#togglePass").innerHTML=`<span class="ic">${icon("eye")}</span>`;
+  $("#wssHint").textContent="Secure WebSocket address from your PBX or provider. Without it the account is saved but cannot register from a browser.";
+  ["f-user","f-server","f-wss","f-port"].forEach((id,i)=>setError(id,["e-user","e-server","e-wss","e-port"][i],""));
+  updatePassHint();
   $("#accountDialog").showModal();
+  setTimeout(()=>$(a?"#f-name":"#f-user").focus(),60);
+}
+function updatePassHint(){
+  $("#passHint").textContent=$("#f-pass").value?"Stored in this browser only."
+    :"No password entered. Most servers refuse registration without one.";
+}
+function readAccountForm(){
+  const id=$("#f-id").value||("a"+Date.now());
+  let user=$("#f-user").value.trim().replace(/^sips?:/i,"");
+  let server=normalizeServer($("#f-server").value);
+  if(user.includes("@")){const parts=user.split("@");user=parts[0];if(!server)server=normalizeServer(parts.slice(1).join("@"))}
+  const wssNorm=normalizeWss($("#f-wss").value);
+  const data={id,name:$("#f-name").value.trim(),display:$("#f-display").value.trim(),user,
+    pass:$("#f-pass").value,server,wss:wssNorm.value,proxy:$("#f-proxy").value.trim(),
+    port:$("#f-port").value.trim(),transport:$("#f-transport").value,callerid:$("#f-callerid").value.trim()};
+  if(!data.name)data.name=data.user?data.user+" line":"SIP account";
+  if(data.wss)data.transport="WSS";
+  return{data,wssNote:wssNorm.note};
+}
+function validateAccount(data){
+  let firstBad=null;
+  const check=(ok,input,err,msg)=>{if(!setError(input,err,ok?"":msg)&&!firstBad)firstBad=input;return ok};
+  check(!!data.user&&!/[\s@]/.test(data.user),"f-user","e-user",
+    data.user?"Username cannot contain spaces or @. Put the domain in the server field.":"Username is needed, for example 1001.");
+  const portInServer=data.server.includes(":")?data.server.split(":")[1]:"";
+  check(validHost(data.server)&&(!portInServer||(/^\d+$/.test(portInServer)&&+portInServer>=1&&+portInServer<=65535)),
+    "f-server","e-server","Enter a server like sip.example.com, without https:// or spaces.");
+  let wssOk=true,wssMsg="";
+  if(data.wss){
+    try{const u=new URL(data.wss);
+      if(u.protocol!=="wss:"&&!(u.protocol==="ws:"&&["localhost","127.0.0.1"].includes(u.hostname))){wssOk=false;wssMsg="Use wss:// (secure). Browsers block plain ws:// on HTTPS pages."}
+      else if(!validHost(u.hostname)&&u.hostname!=="localhost"){wssOk=false;wssMsg="The WSS address needs a real host, like wss://sip.example.com:8089/ws."}
+    }catch(e){wssOk=false;wssMsg="That WSS address does not look right. Example: wss://sip.example.com:8089/ws."}
+  }
+  check(wssOk,"f-wss","e-wss",wssMsg);
+  check(!data.port||(/^\d+$/.test(data.port)&&+data.port>=1&&+data.port<=65535),
+    "f-port","e-port","Port must be a number between 1 and 65535.");
+  if(!firstBad){
+    const dup=accounts.find(a=>a.id!==data.id&&a.user.toLowerCase()===data.user.toLowerCase()&&a.server.toLowerCase()===data.server.toLowerCase());
+    if(dup)check(false,"f-user","e-user","This username and server are already saved as "+dup.name+". Edit that account instead.");
+  }
+  if(firstBad){$("#"+firstBad).focus();$("#"+firstBad).scrollIntoView({behavior:"smooth",block:"center"})}
+  return !firstBad;
 }
 function saveAccountFromForm(){
-  const id=$("#f-id").value||("a"+Date.now());
-  const data={id,name:$("#f-name").value.trim(),display:$("#f-display").value.trim(),user:$("#f-user").value.trim(),
-    pass:$("#f-pass").value,server:$("#f-server").value.trim(),wss:$("#f-wss").value.trim(),proxy:$("#f-proxy").value.trim(),
-    port:$("#f-port").value.trim(),transport:$("#f-transport").value,callerid:$("#f-callerid").value.trim(),registered:false};
-  if(!data.name||!data.user||!data.server){toast("Name, username and server are needed.");return false}
-  const i=accounts.findIndex(a=>a.id===id);
+  const{data,wssNote}=readAccountForm();
+  if(!validateAccount(data))return;
+  const i=accounts.findIndex(a=>a.id===data.id);
+  const wasActive=data.id===activeId;
+  const wasRegistered=wasActive&&reg.state==="registered";
   if(i>=0)accounts[i]={...accounts[i],...data};else accounts.push(data);
-  activeId=id;demoMode=false;
-  store.set("accounts",accounts);store.set("activeId",activeId);store.set("demo",false);
-  renderAll();toast("SIP account saved.");return true;
+  if(wasActive)stopUA();
+  activeId=data.id;saveAccounts();
+  $("#accountDialog").close();
+  go("accounts");renderAccounts();flashAccount(data.id);
+  toast(i>=0?"Account saved.":"SIP account added."+(wssNote?" "+wssNote:""));
+  if(data.wss)registerAccount(data);
+  else toast("Account saved. Add a WSS server when you are ready to register from this browser.");
 }
-function registerAccount(acc){
-  if(!acc)return;
-  if(acc.registered){if(ua){try{ua.stop()}catch(e){}ua=null}acc.registered=false;store.set("accounts",accounts);renderAll();toast("Unregistered.");return}
-  if(!acc.wss){toast("Add a WSS server first. Browsers can only register over secure WebSocket.");openAccount(acc);return}
-  if(!window.JsSIP){toast("SIP library could not load. Check your internet and try again.");return}
-  try{
-    if(ua){try{ua.stop()}catch(e){}}
-    const socket=new JsSIP.WebSocketInterface(acc.wss);
-    ua=new JsSIP.UA({sockets:[socket],uri:"sip:"+acc.user+"@"+acc.server,password:acc.pass||undefined,
-      display_name:acc.display||acc.name,register:true,session_timers:false});
-    ua.on("registered",()=>{acc.registered=true;activeId=acc.id;demoMode=false;store.set("accounts",accounts);store.set("activeId",activeId);store.set("demo",false);renderAll();toast("Registered. You can call for real now.")});
-    ua.on("unregistered",()=>{acc.registered=false;store.set("accounts",accounts);renderAll()});
-    ua.on("registrationFailed",e=>{acc.registered=false;store.set("accounts",accounts);renderAll();toast("Registration failed: "+(e&&e.cause?e.cause:"check username, password and WSS server"))});
-    ua.on("newRTCSession",e=>{
-      if(e.originator==="remote"){
-        session=e.session;const from=e.request.from.uri.user;
-        currentCall={target:from,name:from,video:false,live:true,started:Date.now()};
-        $("#callName").textContent=from;$("#callAvatar").textContent=initials(from);
-        $("#callState").textContent="Incoming call";$("#incall").classList.add("show");
-        if(settings.autoAnswer){session.answer({mediaConstraints:{audio:true,video:false}})}
-        else if(confirm("Incoming call from "+from+". Answer?")){session.answer({mediaConstraints:{audio:true,video:false}});connected()}
-        else{session.terminate();endCall("Call declined")}
-        session.on("ended",()=>endCall("Call ended"));session.on("failed",()=>endCall("Call failed"));
-      }
-    });
-    ua.start();toast("Registering "+acc.name+" ...");
-  }catch(e){toast("Could not start registration. Check the WSS address.")}
+</script>
+<script>
+"use strict";
+/* Contacts, history, inbox, team, settings */
+function contactActions(c,compact){
+  return `<button class="btn small" data-call="${esc(c.number)}"><span class="ic">${icon("phone")}</span>Call</button>
+    <button class="btn soft small" data-msg="${esc(c.number)}"><span class="ic">${icon("messages")}</span>Message</button>
+    ${compact?"":`<button class="btn ghost small" data-cedit="${c.id}"><span class="ic">${icon("edit")}</span>Edit</button>
+    <button class="btn danger small" data-cdel="${c.id}"><span class="ic">${icon("trash")}</span>Delete</button>`}`;
 }
-/* Contacts, history, inbox, team */
-function presenceChip(p){return p==="online"?'<span class="chip green">Online</span>':p==="busy"?'<span class="chip amber">Busy</span>':'<span class="chip grey">Away</span>'}
-function contactRow(c){
-  return `<div class="row"><div class="avatar">${esc(initials(c.name))}<span class="dot ${c.presence==="online"?"on":c.presence==="busy"?"":"off"}"></span></div>
-  <div class="grow"><b>${esc(c.name)}</b><span>${esc(c.number)}</span></div>${presenceChip(c.presence)}
-  <button class="btn soft small" data-msg="${esc(c.number)}">Message</button>
-  <button class="btn small" data-call="${esc(c.number)}">Call</button></div>`;
+function bindContactButtons(root){
+  (root||document).querySelectorAll("[data-call]").forEach(b=>b.onclick=()=>{go("dialer");$("#dialInput").value=b.dataset.call;startCall(false,b.dataset.call)});
+  (root||document).querySelectorAll("[data-msg]").forEach(b=>b.onclick=()=>{go("messages");$("#msgTo").value=b.dataset.msg;$("#msgBody").focus()});
 }
 function renderContacts(){
-  const q=($("#contactSearch").value||"").toLowerCase();
-  const list=contacts.filter(c=>(c.name+c.number).toLowerCase().includes(q));
-  $("#contactList").innerHTML=list.length?list.map(contactRow).join(""):`<div class="empty"><b>No contact found</b>Try another search, or add a new contact.</div>`;
-  $("#quickList").innerHTML=contacts.filter(c=>c.fav).map(contactRow).join("")||`<div class="empty"><b>No favourites yet</b>Add contacts to see them here.</div>`;
-  $$("[data-call]").forEach(b=>b.onclick=()=>{go("dialer");$("#dialInput").value=b.dataset.call;startCall(false,b.dataset.call)});
-  $$("[data-msg]").forEach(b=>b.onclick=()=>{go("messages");$("#msgTo").value=b.dataset.msg;$("#msgBody").focus()});
+  const q=($("#contactSearch").value||"").trim().toLowerCase();
+  const list=contacts.filter(c=>(c.name+" "+c.number).toLowerCase().includes(q));
+  $("#contactList").innerHTML=list.length?list.map(c=>`
+    <article class="account-card">
+      <div class="acc-head">
+        <div class="avatar">${esc(initials(c.name))}</div>
+        <div class="grow"><b>${esc(c.name)}</b><span>${esc(c.number)}</span></div>
+        <button class="icon-btn" style="width:48px;min-height:48px;${c.fav?"background:var(--pink);color:#fff;border-color:var(--pink)":""}"
+          data-fav="${c.id}" aria-pressed="${!!c.fav}" aria-label="${c.fav?"Remove from":"Add to"} Quick call: ${esc(c.name)}"><span class="ic">${icon("star")}</span></button>
+      </div>
+      <div class="acc-actions">${contactActions(c,false)}</div>
+    </article>`).join("")
+    :`<div class="empty"><span class="ic">${icon("contacts")}</span><b>${q?"No contact found":"No contacts yet"}</b>${q?"Try another search, or add a new contact.":"Add your first contact below."}</div>`;
+  const favs=contacts.filter(c=>c.fav);
+  $("#quickList").innerHTML=favs.length?favs.map(c=>`
+    <div class="row"><div class="avatar">${esc(initials(c.name))}</div>
+      <div class="grow"><b>${esc(c.name)}</b><span>${esc(c.number)}</span></div>
+      <button class="btn small" data-call="${esc(c.number)}"><span class="ic">${icon("phone")}</span>Call</button></div>`).join("")
+    :`<div class="empty"><span class="ic">${icon("star")}</span><b>No favourites yet</b>Star a contact and it appears here for one-tap calling.</div>`;
+  $("#teamList").innerHTML=contacts.length?contacts.map(c=>`
+    <div class="row"><div class="avatar">${esc(initials(c.name))}</div>
+      <div class="grow"><b>${esc(c.name)}</b><span>Extension ${esc(c.number)}</span></div>
+      <button class="btn soft small" data-msg="${esc(c.number)}"><span class="ic">${icon("messages")}</span>Message</button>
+      <button class="btn small" data-call="${esc(c.number)}"><span class="ic">${icon("phone")}</span>Call</button></div>`).join("")
+    :`<div class="empty"><span class="ic">${icon("team")}</span><b>No extensions yet</b>Add contacts and they appear here as team extensions.</div>`;
+  bindContactButtons();
+  $$("[data-fav]").forEach(b=>b.onclick=()=>{
+    const c=contacts.find(x=>x.id===b.dataset.fav);if(!c)return;
+    c.fav=!c.fav;store.set("contacts",contacts);renderContacts();
+    toast(c.fav?c.name+" added to Quick call.":c.name+" removed from Quick call.");
+  });
+  $$("[data-cedit]").forEach(b=>b.onclick=()=>openContact(contacts.find(c=>c.id===b.dataset.cedit)));
+  $$("[data-cdel]").forEach(b=>b.onclick=()=>{
+    const c=contacts.find(x=>x.id===b.dataset.cdel);if(!c)return;
+    confirmAction("Delete contact?","Delete "+c.name+" ("+c.number+") from this browser?","Delete contact",()=>{
+      contacts=contacts.filter(x=>x.id!==c.id);store.set("contacts",contacts);renderContacts();toast("Contact deleted.");
+    });
+  });
+}
+function openContact(c){
+  $("#contactDialogTitle").textContent=c?"Edit contact":"Add contact";
+  $("#c-id").value=c?c.id:"";$("#c-name").value=c?c.name:"";$("#c-number").value=c?c.number:"";
+  setError("c-name","e-cname","");setError("c-number","e-cnumber","");
+  $("#contactDialog").showModal();
+  setTimeout(()=>$("#c-name").focus(),60);
 }
 function renderHistory(){
-  $("#historyList").innerHTML=history.length?history.map(h=>`<div class="row"><div class="avatar">${esc(initials(h.name))}</div>
-    <div class="grow"><b>${esc(h.name)}</b><span>${esc(h.number)} · ${esc(h.when)}</span></div>
-    <span class="chip">${esc(h.type)}</span><span class="chip grey">${esc(h.duration)}</span>
-    <button class="btn soft small" data-call="${esc(h.number)}">Call again</button></div>`).join("")
-    :`<div class="empty"><b>No calls yet</b>Your calls will appear here.</div>`;
-  $$("#historyList [data-call]").forEach(b=>b.onclick=()=>{go("dialer");startCall(false,b.dataset.call)});
+  $("#historyList").innerHTML=history.length?history.map(h=>`
+    <div class="row"><div class="avatar">${esc(initials(h.name))}</div>
+      <div class="grow"><b>${esc(h.name)}</b><span>${esc(h.number)} · ${esc(h.when)}</span></div>
+      <span class="chip">${esc(h.type)}</span>
+      <span class="chip grey">${esc(h.direction||"Outgoing")}</span>
+      <span class="chip grey">${esc(h.duration)}</span>
+      <button class="btn soft small" data-call="${esc(h.number)}"><span class="ic">${icon("refresh")}</span>Call again</button></div>`).join("")
+    :`<div class="empty"><span class="ic">${icon("history")}</span><b>No calls yet</b>Calls you make and receive will appear here.</div>`;
+  bindContactButtons($("#historyList"));
 }
 function renderInbox(){
-  $("#inboxList").innerHTML=inbox.length?inbox.map(m=>`<div class="row"><div class="avatar">${esc(initials(m.from))}</div>
-    <div class="grow"><b>${esc(m.from)}</b><span>${esc(m.body)}</span></div><span class="chip">${esc(m.kind)}</span><span class="chip grey">${esc(m.time)}</span></div>`).join("")
-    :`<div class="empty"><b>Inbox is empty</b>Messages and voicemail will appear here.</div>`;
+  $("#inboxList").innerHTML=inbox.length?inbox.map(m=>`
+    <div class="row"><div class="avatar">${esc(initials(m.from))}</div>
+      <div class="grow"><b>${esc(m.from)}</b><span>${esc(m.body)}</span></div>
+      <span class="chip ${m.kind==="Draft"?"amber":""}">${esc(m.kind)}</span>
+      <span class="chip grey">${esc(m.time)}</span></div>`).join("")
+    :`<div class="empty"><span class="ic">${icon("messages")}</span><b>Inbox is empty</b>SIP messages arrive here while your line is registered.</div>`;
 }
-function renderTeam(){
-  $("#teamList").innerHTML=contacts.map(c=>`<div class="row"><div class="avatar">${esc(initials(c.name))}<span class="dot ${c.presence==="online"?"on":c.presence==="busy"?"":"off"}"></span></div>
-    <div class="grow"><b>${esc(c.name)}</b><span>Extension ${esc(c.number)}</span></div>${presenceChip(c.presence)}
-    <button class="btn soft small" data-pickup="${esc(c.name)}">Pickup</button></div>`).join("");
-  $$("[data-pickup]").forEach(b=>b.onclick=()=>toast("No ringing call on "+b.dataset.pickup+" right now."));
-  const queues=[["Support queue","3 agents online"],["Sales queue","2 agents online"],["Reception","1 agent online"]];
-  $("#queueList").innerHTML=queues.map(([n,s],i)=>`<div class="switch-row"><div class="grow"><b>${n}</b><span>${s}</span></div>
-    <button class="sw ${settings["queue"+i]?"on":""}" data-queue="${i}" aria-label="Join ${n}"></button></div>`).join("");
-  $$("[data-queue]").forEach(b=>b.onclick=()=>{const k="queue"+b.dataset.queue;settings[k]=!settings[k];store.set("settings",settings);b.classList.toggle("on",settings[k]);toast(settings[k]?"You joined the queue.":"You left the queue.")});
-}
-/* Settings */
 const SETTING_GROUPS={
- callSettings:[["dnd","Do not disturb","Silence incoming calls"],["forward","Call forwarding","Send calls to another number"],["record","Record all calls","Save recordings to inbox"],["bluetooth","Bluetooth headset","Use connected headset for calls"],["autoAnswer","Auto answer","Answer incoming calls automatically"]],
- securitySettings:[["tls","TLS signalling","Encrypt call setup"],["srtp","SRTP media","Encrypt voice and video"],["zrtp","ZRTP","End to end key agreement"],["hideCaller","Hide caller ID","Do not show your number"]],
- networkSettings:[["stun","STUN server","Help calls pass through routers"],["proxy","Outbound proxy","Send calls through your proxy"],["keepAlive","Keep alive","Stay registered on mobile networks"]]
+ callSettings:[["dnd","Do not disturb","Block outgoing calls and refuse incoming calls","moon"],
+   ["autoAnswer","Auto answer","Answer incoming calls automatically","phone"]],
+ networkSettings:[["stun","STUN server","Helps call audio pass through routers","globe"]]
 };
 function renderSettings(){
-  for(const [el,items] of Object.entries(SETTING_GROUPS)){
-    $("#"+el).innerHTML=items.map(([k,t,s])=>`<div class="switch-row"><div class="grow"><b>${t}</b><span>${s}</span></div>
-      <button class="sw ${settings[k]?"on":""}" data-set="${k}" aria-label="${t}"></button></div>`).join("");
+  for(const[el,items]of Object.entries(SETTING_GROUPS)){
+    $("#"+el).innerHTML=items.map(([k,t,s,ic])=>`
+      <div class="switch-row"><span class="ic" style="color:var(--pink);width:24px;height:24px">${icon(ic)}</span>
+        <div class="grow"><b>${t}</b><span>${s}</span></div>
+        <button class="sw ${settings[k]?"on":""}" data-set="${k}" role="switch" aria-checked="${!!settings[k]}" aria-label="${t}"></button></div>`).join("");
   }
-  $$("[data-set]").forEach(b=>b.onclick=()=>{const k=b.dataset.set;settings[k]=!settings[k];store.set("settings",settings);b.classList.toggle("on",settings[k]);toast("Setting saved.")});
-  const codecs=[["Opus","HD voice, best quality"],["G.722","HD wideband"],["G.711 u-law","Standard phone quality"],["G.711 a-law","Standard phone quality"],["G.729","Low bandwidth"]];
-  $("#codecList").innerHTML=codecs.map(([n,s],i)=>`<div class="row"><span class="chip">${i+1}</span><div class="grow"><b>${n}</b><span>${s}</span></div>
-    <button class="btn soft small" data-codec-up="${i}" ${i===0?"disabled style='opacity:.4'":""}>Move up</button></div>`).join("");
-  $$("[data-codec-up]").forEach(b=>b.onclick=()=>toast("Codec priority saved."));
+  $$("[data-set]").forEach(b=>b.onclick=()=>{
+    const k=b.dataset.set;settings[k]=!settings[k];store.set("settings",settings);
+    b.classList.toggle("on",settings[k]);b.setAttribute("aria-checked",settings[k]);
+    toast("Setting saved.");
+  });
+  const codecs=[["Opus","HD voice, best quality on WebRTC"],["G.722","HD wideband, when the PBX offers it"],["G.711 u-law","Standard phone quality"],["G.711 a-law","Standard phone quality"]];
+  $("#codecList").innerHTML=codecs.map(([n,s],i)=>`
+    <div class="row"><span class="chip">${i+1}</span><div class="grow"><b>${n}</b><span>${s}</span></div></div>`).join("");
+  $("#securityInfo").innerHTML=[
+    ["lock","Encrypted signalling","Registration and call setup run over secure WebSocket (WSS)."],
+    ["shield","Encrypted media","WebRTC encrypts voice and video with DTLS-SRTP on every live call."],
+    ["info","Stored in this browser","Accounts, including passwords, contacts, history and settings live in this browser's local storage. Anyone with this browser profile can read them, so use Clear all saved data on shared computers."]
+  ].map(([ic,t,s])=>`<div class="info-row"><span class="ic">${icon(ic)}</span><div><b>${t}</b><span>${s}</span></div></div>`).join("");
+  $("#networkInfo").innerHTML=[
+    ["signal","WSS only","Browsers cannot send plain UDP, TCP or TLS SIP. Your PBX or provider must offer a WSS endpoint for live registration."],
+    ["globe","Outbound proxy","Saved with each account for reference. The browser connects to the WSS server directly."]
+  ].map(([ic,t,s])=>`<div class="info-row"><span class="ic">${icon(ic)}</span><div><b>${t}</b><span>${s}</span></div></div>`).join("");
 }
-function renderAll(){renderAccounts();renderContacts();renderHistory();renderInbox();renderTeam();renderSettings()}
+/* Confirm dialog (no blocking browser popups) */
+let confirmCallback=null;
+function confirmAction(title,text,yesText,cb){
+  $("#confirmTitle").textContent=title;$("#confirmText").textContent=text;
+  $("#confirmYesText").textContent=yesText;confirmCallback=cb;
+  $("#confirmDialog").showModal();
+}
+/* Admin login: first-run creation, salted PBKDF2 hash in this browser only.
+   Static site, so this is a client-side gate, not server security. */
+function getAdmin(){return store.get("admin",null)}
+function b64(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes)))}
+function unb64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function hashPassword(pass,saltB64,iterations){
+  const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveBits"]);
+  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:unb64(saltB64),iterations,hash:"SHA-256"},key,256);
+  return b64(bits);
+}
+function authError(msg){const e=$("#authError");e.textContent=msg;e.classList.toggle("show",!!msg)}
+function sessionValid(){
+  try{
+    const s=JSON.parse(sessionStorage.getItem("zexcall.session")||"null"),adm=getAdmin();
+    return !!(s&&adm&&s.user===adm.user&&Date.now()-s.at<12*60*60*1000);
+  }catch(e){return false}
+}
+function enterApp(){
+  document.body.classList.remove("locked");
+  $("#authWrap").hidden=true;
+  startApp();
+}
+function logout(){
+  try{stopUA()}catch(e){}
+  try{sessionStorage.removeItem("zexcall.session")}catch(e){}
+  location.reload();
+}
+function setupAuth(){
+  const adm=getAdmin(),creating=!adm;
+  $("#authTitle").textContent=creating?"Create admin login":"Admin login";
+  $("#authSub").textContent=creating
+    ?"First visit: create the admin username and password for this web phone. You will use it every time you open this page in this browser."
+    :"Sign in to open the web phone.";
+  $("#authPass2Wrap").hidden=!creating;
+  $("#authPass").autocomplete=creating?"new-password":"current-password";
+  $("#authPassHint").textContent=creating?"At least 8 characters. Longer is stronger. There is no password recovery on a static site, so keep it safe.":"";
+  $("#authSubmitText").textContent=creating?"Create admin and enter":"Sign in";
+  if(adm)$("#authUser").value=adm.user;
+  if(!window.crypto||!crypto.subtle){
+    authError("Secure login needs HTTPS (or localhost). Open https://www.sip.zexibo.com and try again.");
+    $("#authSubmit").disabled=true;return;
+  }
+  if(sessionValid()){enterApp();return}
+  setTimeout(()=>$(creating?"#authUser":"#authPass").focus(),80);
+  $("#authTogglePass").onclick=()=>{
+    const inp=$("#authPass"),show=inp.type==="password";
+    inp.type=show?"text":"password";
+    $("#authTogglePass").innerHTML=`<span class="ic">${icon(show?"eyeOff":"eye")}</span>`;
+    inp.focus();
+  };
+  $("#authForm").addEventListener("submit",async e=>{
+    e.preventDefault();authError("");
+    const user=$("#authUser").value.trim(),pass=$("#authPass").value;
+    const btn=$("#authSubmit");btn.disabled=true;
+    try{
+      if(creating){
+        if(user.length<3||/\s/.test(user))return authError("Username needs at least 3 characters and no spaces.");
+        if(pass.length<8)return authError("Password needs at least 8 characters.");
+        if(pass!==$("#authPass2").value)return authError("The two passwords do not match. Type them again.");
+        const salt=b64(crypto.getRandomValues(new Uint8Array(16)));
+        const iterations=210000;
+        const hash=await hashPassword(pass,salt,iterations);
+        store.set("admin",{user,salt,hash,iterations,created:new Date().toISOString()});
+      }else{
+        const att=store.get("authAttempts",{count:0,until:0});
+        if(att.until>Date.now())return authError("Too many wrong tries. Wait "+Math.ceil((att.until-Date.now())/1000)+" seconds and try again.");
+        const hash=await hashPassword(pass,adm.salt,adm.iterations);
+        if(user!==adm.user||hash!==adm.hash){
+          att.count=(att.count||0)+1;
+          if(att.count>=5){att.until=Date.now()+30000;att.count=0}
+          store.set("authAttempts",att);
+          return authError("Wrong username or password.");
+        }
+        store.set("authAttempts",{count:0,until:0});
+      }
+      const token=b64(crypto.getRandomValues(new Uint8Array(18)));
+      try{sessionStorage.setItem("zexcall.session",JSON.stringify({user,at:Date.now(),token}))}catch(err){}
+      enterApp();
+      toast(creating?"Admin login created. Welcome to ZEX Call.":"Welcome back.");
+    }finally{btn.disabled=false}
+  });
+}
 /* Wire up */
-buildNav();buildKeys();buildControls();renderAll();go("dialer");
+paintIcons();
+let appStarted=false;
+function startApp(){
+  if(appStarted)return;appStarted=true;
+  buildNav();buildKeys();buildControls();
+  renderAccounts();renderContacts();renderHistory();renderInbox();renderSettings();go("dialer");
+  const adm=getAdmin();if(adm)$("#adminUserLabel").textContent=adm.user;
+  if(activeAccount()&&activeAccount().wss)setTimeout(()=>registerAccount(activeAccount(),{silent:true}),400);
+  loadJsSIP();
+}
+$$("[data-close]").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.close).close());
 $("#addAccountTop").onclick=()=>openAccount(null);
 $("#addAccountBtn").onclick=()=>openAccount(null);
-$("#accountForm").addEventListener("submit",e=>{if(e.submitter&&e.submitter.value==="save"&&!saveAccountFromForm())e.preventDefault()});
-$("#demoBtn").onclick=()=>{demoMode=true;store.set("demo",true);renderAll();toast("Demo line is active.")};
+$("#accountForm").addEventListener("submit",e=>{e.preventDefault();saveAccountFromForm()});
+$("#f-pass").addEventListener("input",updatePassHint);
+$("#togglePass").onclick=()=>{
+  const inp=$("#f-pass"),show=inp.type==="password";
+  inp.type=show?"text":"password";
+  $("#togglePass").innerHTML=`<span class="ic">${icon(show?"eyeOff":"eye")}</span>`;
+  $("#togglePass").setAttribute("aria-label",show?"Hide password":"Show password");
+  inp.focus();
+};
+$("#fillWss").onclick=()=>{
+  const server=normalizeServer($("#f-server").value);
+  if(!validHost(server)){setError("f-server","e-server","Enter the SIP server first, like sip.example.com.");$("#f-server").focus();return}
+  setError("f-server","e-server","");setError("f-wss","e-wss","");
+  $("#f-wss").value="wss://"+server.split(":")[0]+":8089/ws";
+  $("#wssHint").textContent="Filled as wss://"+server.split(":")[0]+":8089/ws, a common PBX pattern. Change the port or path if your provider gave you a different address.";
+  $("#f-wss").focus();
+};
+$("#f-server").addEventListener("blur",()=>{
+  const server=normalizeServer($("#f-server").value);
+  if(server)$("#f-server").value=server;
+});
 $("#provisionBtn").onclick=()=>{
   const acc=activeAccount();
-  $("#provisionCode").value=acc?btoa(unescape(encodeURIComponent(JSON.stringify({app:"ZEX Call",name:acc.name,user:acc.user,server:acc.server,wss:acc.wss,transport:acc.transport,proxy:acc.proxy,port:acc.port}))))
+  $("#provisionCode").value=acc
+    ?btoa(unescape(encodeURIComponent(JSON.stringify({app:"ZEX Call",name:acc.name,user:acc.user,server:acc.server,wss:acc.wss,transport:acc.transport,proxy:acc.proxy,port:acc.port,callerid:acc.callerid}))))
     :"Add a SIP account first, then create a provisioning code.";
   $("#provisionDialog").showModal();
 };
-$("#closeProvision").onclick=()=>$("#provisionDialog").close();
-$("#copyProvision").onclick=async()=>{try{await navigator.clipboard.writeText($("#provisionCode").value);toast("Provisioning code copied.")}catch(e){$("#provisionCode").select();toast("Select and copy the code.")}};
-$("#addContactBtn").onclick=()=>$("#contactDialog").showModal();
+$("#copyProvision").onclick=async()=>{
+  try{await navigator.clipboard.writeText($("#provisionCode").value);toast("Provisioning code copied.")}
+  catch(e){$("#provisionCode").select();toast("Select the code and copy it.")}
+};
+$("#addContactBtn").onclick=()=>openContact(null);
 $("#contactForm").addEventListener("submit",e=>{
-  if(e.submitter&&e.submitter.value==="save"){
-    const name=$("#c-name").value.trim(),number=$("#c-number").value.trim();
-    if(name&&number){contacts.push({id:"c"+Date.now(),name,number,fav:false,presence:"online"});store.set("contacts",contacts);renderContacts();renderTeam();toast("Contact saved.")}
-  }
+  e.preventDefault();
+  const id=$("#c-id").value,name=$("#c-name").value.trim(),number=$("#c-number").value.trim();
+  const okName=setError("c-name","e-cname",name?"":"Name is needed.");
+  const okNum=setError("c-number","e-cnumber",number?"":"Number or SIP address is needed.");
+  if(!okName||!okNum)return;
+  if(id){const c=contacts.find(x=>x.id===id);if(c){c.name=name;c.number=number}}
+  else contacts.push({id:"c"+Date.now(),name,number,fav:false});
+  store.set("contacts",contacts);renderContacts();
+  $("#contactDialog").close();toast("Contact saved.");
 });
-$("#contactSearch").addEventListener("input",renderContacts);
-$("#clearHistory").onclick=()=>{history=[];store.set("history",history);renderHistory();renderStats();toast("History cleared.")};
+let searchTimer=null;
+$("#contactSearch").addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(renderContacts,120)});
+$("#clearHistory").onclick=()=>{
+  if(!history.length)return toast("History is already empty.");
+  confirmAction("Clear call history?","Remove every call from this browser's history? This cannot be undone.","Clear history",()=>{
+    history=[];store.set("history",history);renderHistory();renderStats();toast("History cleared.");
+  });
+};
+$("#clearAll").onclick=()=>confirmAction("Clear all saved data?",
+  "Remove every SIP account, contact, history entry, message, setting and the admin login stored in this browser? This cannot be undone, and you will create a new admin login next visit.",
+  "Clear everything",()=>{
+    stopUA();
+    ["accounts","contacts","history","inbox","settings","activeId","admin","authAttempts"].forEach(k=>localStorage.removeItem("zexcall."+k));
+    try{sessionStorage.removeItem("zexcall.session")}catch(e){}
+    accounts=[];contacts=[];history=[];inbox=[];activeId=null;
+    settings={dnd:false,autoAnswer:false,stun:true};
+    renderAccounts();renderContacts();renderHistory();renderInbox();renderSettings();
+    toast("All saved data cleared. Reloading to create a new admin login.");setTimeout(()=>location.reload(),900);
+  });
+$("#confirmYes").onclick=()=>{$("#confirmDialog").close();if(confirmCallback)confirmCallback();confirmCallback=null};
+$$("[data-logout]").forEach(b=>b.onclick=logout);
+$("#changePassBtn").onclick=async()=>{
+  const adm=getAdmin(),err=$("#cpError");
+  const show=m=>{err.textContent=m;err.classList.toggle("show",!!m)};
+  show("");
+  if(!adm)return show("No admin login found in this browser.");
+  const cur=$("#cp-current").value,next=$("#cp-new").value,next2=$("#cp-new2").value;
+  if(next.length<8)return show("New password needs at least 8 characters.");
+  if(next!==next2)return show("The two new passwords do not match.");
+  const curHash=await hashPassword(cur,adm.salt,adm.iterations);
+  if(curHash!==adm.hash)return show("Current password is wrong.");
+  const salt=b64(crypto.getRandomValues(new Uint8Array(16)));
+  const iterations=210000;
+  const hash=await hashPassword(next,salt,iterations);
+  store.set("admin",{...adm,salt,hash,iterations});
+  $("#cp-current").value=$("#cp-new").value=$("#cp-new2").value="";
+  toast("Admin password changed. Use the new password next sign in.");
+};
 $("#exportCsv").onclick=()=>{
-  const csv="Name,Number,When,Duration,Type,Direction\n"+history.map(h=>[h.name,h.number,h.when,h.duration,h.type,h.direction].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\n");
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="zex-call-history.csv";a.click();URL.revokeObjectURL(a.href);
+  if(!history.length)return toast("No calls to export yet.");
+  const csv="Name,Number,When,Duration,Type,Direction\n"+history.map(h=>[h.name,h.number,h.when,h.duration,h.type,h.direction||"Outgoing"]
+    .map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+  a.download="zex-call-history.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
+  toast("History exported as CSV.");
 };
 $("#sendMsg").onclick=()=>{
   const to=$("#msgTo").value.trim(),body=$("#msgBody").value.trim();
   if(!to||!body)return toast("Write who to send to, and the message.");
-  if(ua&&ua.isRegistered()&&activeAccount()){try{ua.sendMessage("sip:"+to+(to.includes("@")?"":"@"+activeAccount().server),body)}catch(e){}}
-  inbox.unshift({id:"m"+Date.now(),from:"To "+to,body,time:"Now",kind:"Sent"});store.set("inbox",inbox);renderInbox();
-  $("#msgBody").value="";toast(demoMode?"Message saved (demo). Register a line to send for real.":"Message sent.");
+  if(isRegistered()&&ua){
+    try{
+      ua.sendMessage(to.includes("@")?("sip:"+to.replace(/^sip:/,"")):("sip:"+to+"@"+activeAccount().server),body);
+      inbox.unshift({id:"m"+Date.now(),from:"To "+to,body,time:new Date().toLocaleString(),kind:"Sent"});
+      toast("Message sent.");
+    }catch(e){toast("Message could not be sent. Check the line is still registered.");return}
+  }else{
+    inbox.unshift({id:"m"+Date.now(),from:"To "+to,body,time:new Date().toLocaleString(),kind:"Draft"});
+    toast("Saved as a draft. Register a line to send for real.");
+  }
+  inbox=inbox.slice(0,200);store.set("inbox",inbox);renderInbox();$("#msgBody").value="";
 };
 document.addEventListener("keydown",e=>{
-  if(e.target.matches("input,textarea,select"))return;
-  if(/^[0-9*#]$/.test(e.key)){$("#dialInput").value+=e.key;dtmf(e.key)}
+  if(e.target.matches("input,textarea,select")||document.querySelector("dialog[open]"))return;
+  if(/^[0-9*#]$/.test(e.key)){const inp=$("#dialInput");if(inp.value.length<40)inp.value+=e.key;pressKey(e.key)}
   if(e.key==="Backspace")$("#dialInput").value=$("#dialInput").value.slice(0,-1);
-  if(e.key==="Enter"&&$("#view-dialer").classList.contains("active"))startCall(false);
+  if(e.key==="Enter"&&currentView==="dialer"&&!currentCall)startCall(false);
 });
+setupAuth();
 </script>
 </body>
 </html>
