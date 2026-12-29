@@ -717,6 +717,55 @@ body.sticky-top .topbar{border-bottom:1px solid #F6E8DA}
 .nav button.active .ic,.bottom-nav button.active .ic,.ctl.on .c,.switch-row.is-on .sw-ic{color:#FFFFFF}
 .switch-row .sw-ic{color:#8A7A6A}
 hr{border:0;border-top:1px solid #F6E8DA}
+
+/* No black stroke audit 2026-12-29: every line soft cream/pink/taupe.
+   Icons never inherit black text colour; text is warm taupe, not black. */
+:root{--ink:#3A3238;--muted:#6B5D63;--line:#F1E0D2}
+body,.side,.brand h1,.side-foot b,.topbar h2,.pill,.card h3,.display input,.key,.call-ready,
+.gw-status,.acc-note,.switch-row .grow b,.settings-bar .grow b,.empty b,.incall,.incall h3,
+.panel,dialog,.more-row,.toast,.mobile-brand,.mobile-brand b,.nav button,.group-btn,
+label.f input,label.f select,label.f textarea,.search,.settings-search input{color:#3A3238}
+.brand p,.topbar .sub,.card .hint,.hint,.display .who,.key span,.switch-row .grow span,
+.settings-bar .grow span,.incall .state,.incall .timer,.ctl span,.side-foot p{color:#6B5D63}
+/* icon strokes: pink on light, white on filled, taupe only in settings off */
+.ic{color:#AD1457}
+.ic svg{stroke:#AD1457}
+.btn .ic,.btn .ic svg,.call-btn .ic,.call-btn .ic svg,.answer-btn .ic,.answer-btn .ic svg,
+.end-btn .ic,.end-btn .ic svg,.group-btn.on-btn .ic,.group-btn.on-btn .ic svg,
+.nav button.active .ic,.nav button.active .ic svg,.bottom-nav button.active .ic,
+.bottom-nav button.active .ic svg,.ctl.on .c .ic,.ctl.on .c .ic svg,
+.switch-row.is-on .sw-ic .ic,.switch-row.is-on .sw-ic .ic svg,
+.call-ready.ok .cr-ic .ic,.call-ready.ok .cr-ic .ic svg,
+.call-ready.warn .cr-ic .ic,.call-ready.warn .cr-ic .ic svg,
+.call-ready.err .cr-ic .ic,.call-ready.err .cr-ic .ic svg{color:#FFFFFF;stroke:#FFFFFF}
+.btn.ghost .ic,.btn.ghost .ic svg,.btn.soft .ic,.btn.soft .ic svg,.call-btn.video .ic,
+.call-btn.video .ic svg,.group-btn .ic,.group-btn .ic svg,.row .ic,.row .ic svg,
+.more-row .ic,.more-row .ic svg,.search-wrap .ic,.settings-search .ic,.settings-search .ic svg,
+.eye-btn .ic,.eye-btn .ic svg,.modal-close .ic,.modal-close .ic svg{color:#AD1457;stroke:#AD1457}
+.btn.danger .ic,.btn.danger .ic svg{color:#B91C1C;stroke:#B91C1C}
+.switch-row .sw-ic .ic,.switch-row .sw-ic .ic svg{color:#8A7A6A;stroke:#8A7A6A}
+.switch-row.is-on .sw-ic .ic,.switch-row.is-on .sw-ic .ic svg{color:#FFFFFF;stroke:#FFFFFF}
+/* every border/divider/outline soft */
+*,*::before,*::after{border-color:#F1E0D2}
+.btn{border-color:#D81B60}.btn.ghost,.call-btn.video{border-color:#F3C6D8}
+.btn.soft{border-color:#F8D3E0}.btn.danger{border-color:#F0C4C4}
+.call-btn{border-color:#178A52}.answer-btn{border-color:#178A52}.end-btn{border-color:#C81E1E}
+.account-card.is-active{border-color:#F3B8CF}
+.call-ready.ok{border-color:#BFE3CF}.call-ready.warn{border-color:#F0D9A8}.call-ready.err{border-color:#F0C4C4}
+.sw{border-color:#E4D3BE}.sw::after{border-color:#E4D3BE}
+.sw.on{border-color:#D81B60}.sw.on::after{border-color:#FFFFFF}
+.avatar .dot{border-color:#FFFFFF}
+.incall video{background:#FFF3F7;border:1px solid #F8C9DA}
+dialog::backdrop{background:#EFE0D2}
+hr{border:0;border-top:1px solid #F6E8DA}
+:focus-visible{outline:3px solid #F8BBD0;outline-offset:2px}
+input,select,textarea{caret-color:#D81B60;accent-color:#D81B60}
+::selection{background:#F8BBD0;color:#3A3238}
+html{scrollbar-color:#F3B8CF #FFF3F7}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#FFF3F7}
+::-webkit-scrollbar-thumb{background:#F3B8CF;border:2px solid #FFF3F7;border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:#F48FB1}
 </style>
 </head>
 <body>
