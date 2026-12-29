@@ -1,6 +1,6 @@
 {
   "versionName": "1.0",
-  "versionCode": 18,
+  "versionCode": 19,
   "apkUrl": "https://www.sip.zexibo.com/zex-call-1.0.apk",
-  "notes": "ZEX Call 1.0 update: one-time automatic setup. Alaap Cloud accounts fill outbound proxy, UDP 5060, Auth ID and STUN/TURN automatically, messy input is cleaned, saved accounts repair themselves, and registration refresh and retry stay automatic."
+  "notes": "ZEX Call 1.0 update: registration compatibility fix for strict providers, longer expiry, outbound/path support, clearer debug log."
 }
