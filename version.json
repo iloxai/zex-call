@@ -1,6 +1,6 @@
 {
   "versionName": "1.0",
-  "versionCode": 12,
+  "versionCode": 13,
   "apkUrl": "https://www.sip.zexibo.com/zex-call-1.0.apk",
-  "notes": "ZEX Call 1.0 update: stronger outgoing calls with STUN NAT support, TCP fallback, automatic retry, and clearer call error reasons."
+  "notes": "ZEX Call 1.0 update: incoming calls fixed. Line stays registered with faster refresh and NAT keepalive, re-registers on network change, and rings reliably in the background."
 }
