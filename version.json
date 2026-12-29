@@ -1,6 +1,6 @@
 {
   "versionName": "1.0",
-  "versionCode": 13,
+  "versionCode": 14,
   "apkUrl": "https://www.sip.zexibo.com/zex-call-1.0.apk",
-  "notes": "ZEX Call 1.0 update: incoming calls fixed. Line stays registered with faster refresh and NAT keepalive, re-registers on network change, and rings reliably in the background."
+  "notes": "ZEX Call 1.0 update: new Google-style History icon, proper dialer keys with big numbers and letters, cleaner spacing. Incoming and outgoing call fixes included."
 }

@@ -782,6 +782,15 @@ html{scrollbar-color:#F3B8CF #FFF3F7}
 .acc-actions{grid-template-columns:repeat(auto-fit,minmax(min(128px,100%),1fr))}
 .acc-actions .btn{min-width:0;white-space:normal;padding-left:10px;padding-right:10px}
 @media(max-width:430px){.acc-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* History icon + dialer key polish */
+.hist-ic{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:var(--pink-soft);color:var(--pink);display:grid;place-items:center}
+.hist-ic svg{width:24px;height:24px}
+.key{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.key b{font-size:26px;line-height:1.05;font-weight:800}
+.key span{font-size:10.5px;letter-spacing:2.2px;line-height:1.2;font-weight:700}
+.bottom-nav .ic{width:24px;height:24px}
+.empty .ic{width:44px;height:44px}
 </style>
 </head>
 <body>
@@ -1209,7 +1218,7 @@ const ICONS={
  video:'<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/>',
  accounts:'<rect x="2.8" y="5" width="18.4" height="14" rx="2.5"/><circle cx="8.3" cy="10.8" r="2.3"/><path d="M5.4 16.4c.7-1.7 1.7-2.5 2.9-2.5s2.2.8 2.9 2.5M14.8 9.5h3.8M14.8 13h3.8"/>',
  contacts:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.9-3.4 3.6-5 7-5s6.1 1.6 7 5"/>',
- history:'<path d="M3.5 12a8.5 8.5 0 1 1 2.5 6"/><path d="M3.5 12H8M3.5 12V7.5"/><path d="M12 7.5V12l3.2 2"/>',
+ history:'<path d="M4.9 9.3a8.2 8.2 0 1 1.1 5.7"/><path d="M8.7 6.4 4.3 9.5l4.5 1.9"/><path d="M12.7 7.8v4.5l3.2 1.8"/>',
  messages:'<path d="M20 15.5a2.5 2.5 0 0 1-2.5 2.5H8l-4.5 3.5v-14A2.5 2.5 0 0 1 6 5h11.5A2.5 2.5 0 0 1 20 7.5z"/><path d="M7.5 10h9M7.5 13.5h5.5"/>',
  team:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.2 19.5c.8-3 3-4.5 5.8-4.5s5 1.5 5.8 4.5"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.8 15.3c1.7.7 2.7 2 3.2 4.2"/>',
  settings:'<path d="M4 7h6M16 7h4M4 12h2M12 12h8M4 17h9M19 17h1"/><circle cx="13" cy="7" r="2.4" fill="#fff"/><circle cx="9" cy="12" r="2.4" fill="#fff"/><circle cx="16" cy="17" r="2.4" fill="#fff"/>',
@@ -1457,7 +1466,7 @@ function control(id,btn){
   if(id==="keypad"){
     const on=btn.classList.toggle("on");btn.setAttribute("aria-pressed",on);
     panel.hidden=!on;
-    if(on){panel.innerHTML=`<h4>Keypad</h4><div class="keys" style="margin-top:6px">${KEYS.map(([k])=>`<button class="key" data-dtmf="${k}" aria-label="Key ${k}"><b>${k}</b></button>`).join("")}</div>`;
+    if(on){panel.innerHTML=`<h4>Keypad</h4><div class="keys" style="margin-top:6px">${KEYS.map(([k,sub])=>`<button class="key" data-dtmf="${k}" aria-label="Key ${k}"><b>${k}</b><span>${sub||"&nbsp;"}</span></button>`).join("")}</div>`;
       $$("[data-dtmf]").forEach(b=>b.onclick=()=>pressKey(b.dataset.dtmf));}
     return;
   }
@@ -1956,7 +1965,7 @@ function renderHistory(){
   $("#historyList").innerHTML=history.length?history.map(h=>`
     <article class="account-card">
       <div class="acc-head"><div class="avatar">${esc(initials(h.name))}</div>
-        <div class="grow"><b>${esc(h.name)}</b><span>${esc(h.number)} · ${esc(h.when)}</span></div></div>
+        <div class="grow"><b>${esc(h.name)}</b><span>${esc(h.number)} · ${esc(h.when)}</span></div><span class="hist-ic" aria-hidden="true">${icon("history")}</span></div>
       <div class="hist-meta">
         <span class="chip ${h.direction==="Incoming"?"green":""}">${esc(h.direction||"Outgoing")}</span>
         <span class="chip grey">${esc(h.type)}</span>
