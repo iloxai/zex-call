@@ -2510,7 +2510,7 @@ function autoSetupAccount(a){
   a.pass=(a.pass||"").trim();
   a.preset="";
   if(isAlaapHost(a.server)){
-    if(!a.proxy||(isAlaapHost(a.proxy)&&hostOnly(a.proxy)!=="ippbx.alaapcloud.gov.bd"))a.proxy="ippbx.alaapcloud.gov.bd";
+    a.proxy="ippbx.alaapcloud.gov.bd";a.authUser=a.user;
     if(!a.wss)a.transport="UDP";
     a.port="5060";
     a.stun="stun:ippbx.alaapcloud.gov.bd:3478";
@@ -2530,8 +2530,8 @@ function applyAutoToForm(){
   const hint=$("#autoHint");
   if(isAlaapHost(server)){
     const proxy=$("#f-proxy");
-    if(isAlaapHost(proxy.value))proxy.value="";
-    if(!$("#f-auth").value.trim())$("#f-auth").value=$("#f-user").value.trim().split("@")[0];
+    proxy.value="ippbx.alaapcloud.gov.bd";
+    $("#f-auth").value=$("#f-user").value.trim().split("@")[0];
     if(!$("#f-wss").value.trim())$("#f-transport").value="UDP";
     $("#f-port").value="5060";
     if(/alaapcloud/i.test($("#f-stun").value))$("#f-stun").value="";
