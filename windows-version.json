@@ -1,7 +1,7 @@
 {
-  "build": 16,
+  "build": 18,
   "installerUrl": "https://www.sip.zexibo.com/ZEX-Call-Setup-1.0.exe",
-  "notes": "ZEX Call for Windows 1.0. Normal eye icon for password show/hide, rendering fix, Messages, Recordings, transfer, registration and telephone bell included.",
+  "notes": "ZEX Call for Windows 1.0. Chat image attach to AI and live agent, stronger native SIP engine: UDP TCP TLS registration, STUN TURN ICE media, optional SRTP, session timers, PRACK, jitter buffer and smooth rendering.",
   "version": "1.0.0",
   "portableUrl": "https://www.sip.zexibo.com/ZEX-Call-Portable-1.0.zip"
 }
