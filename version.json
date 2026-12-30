@@ -1,6 +1,6 @@
 {
   "versionName": "1.0",
-  "versionCode": 20,
+  "versionCode": 21,
   "apkUrl": "https://www.sip.zexibo.com/zex-call-1.0.apk",
-  "notes": "ZEX Call 1.0 update: incoming call reachability fix, reachable contact learned from provider, keepalive and OPTIONS ping."
+  "notes": "ZEX Call 1.0 update: incoming call respects phone ringer mode. Normal rings, vibrate mode vibrates, silent stays silent."
 }
