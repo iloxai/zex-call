@@ -2517,6 +2517,11 @@ function autoSetupAccount(a){
     a.turn="turn:ippbx.alaapcloud.gov.bd:3478?transport=udp";
     if(!a.name||/^sip account$/i.test(a.name)||/^alaap( cloud)?$/i.test(a.name))a.name=a.user?a.user+" line":"SIP account";
     a.preset="Known provider";
+  }else if(a.server==="202.40.176.2"||a.server==="sip.ranksitt.net"){
+    a.server="sip.ranksitt.net";a.proxy="202.40.176.2";a.port="5060";
+    if(!a.wss)a.transport="UDP";
+    a.preset="Known provider";
+    if(!a.stun)a.stun="stun:stun.l.google.com:19302";
   }else if(!a.stun)a.stun="stun:stun.l.google.com:19302";
   return a.preset;
 }
@@ -2534,6 +2539,11 @@ function applyAutoToForm(){
     if(!$("#f-name").value.trim()||/^alaap( cloud)?$/i.test($("#f-name").value.trim()))$("#f-name").value=$("#f-user").value.trim().split("@")[0]?$("#f-user").value.trim().split("@")[0]+" line":"";
     hint.hidden=false;
     hint.textContent="Known provider detected: outbound proxy, UDP 5060, Auth ID = username, and STUN/TURN are set automatically. Web calling still needs a provider WSS address or a gateway you run and trust; we never guess a WSS address. The Android app registers this UDP account directly.";
+  }else if(hostOnly(server)==="202.40.176.2"||hostOnly(server)==="sip.ranksitt.net"){
+    $("#f-server").value="sip.ranksitt.net";$("#f-proxy").value="202.40.176.2";$("#f-port").value="5060";
+    if(!$("#f-wss").value.trim())$("#f-transport").value="UDP";
+    hint.hidden=false;
+    hint.textContent="Known provider detected: an IP-only Server is silently ignored by many providers, so Server is set to the provider domain and the IP goes to Outbound proxy, UDP 5060. Web calling still needs a provider WSS address or a gateway; the Android app registers this UDP account directly.";
   }else hint.hidden=true;
 }
 function normalizeWss(raw){
