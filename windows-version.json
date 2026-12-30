@@ -1,7 +1,7 @@
 {
-  "build": 12,
+  "build": 13,
   "installerUrl": "https://www.sip.zexibo.com/ZEX-Call-Setup-1.0.exe",
-  "notes": "ZEX Call for Windows 1.0. Registration, smoothness, password eye, telephone bell and update-loop fixes.",
+  "notes": "ZEX Call for Windows 1.0. Messages and Recordings sections, registration, smoothness, password eye, telephone bell and update-loop fixes.",
   "version": "1.0.0",
   "portableUrl": "https://www.sip.zexibo.com/ZEX-Call-Portable-1.0.zip"
 }
