@@ -25,7 +25,7 @@
   --shadow:none;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scrollbar-gutter:stable;scroll-behavior:smooth;scrollbar-color:var(--pink) var(--pink-soft)}
+html{scrollbar-gutter:stable;overflow-y:scroll;scroll-behavior:smooth;scrollbar-color:var(--pink) var(--pink-soft)}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;overflow-x:hidden}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer;border:0;background:none;color:inherit}
@@ -962,7 +962,7 @@ html{scrollbar-width:thin}
 #zex-builtin-chat .msg{display:flex;align-items:flex-end;gap:7px;margin-bottom:12px;min-width:0}
 #zex-builtin-chat .msg.u{justify-content:flex-end}
 #zex-builtin-chat .mav{width:28px;height:28px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #F1E0D2;overflow:hidden;margin-bottom:2px}
-#zex-builtin-chat .mav img{width:28px;height:28px;object-fit:cover}
+#zex-builtin-chat .mav img{width:28px;height:28px;object-fit:cover;border-radius:50%}
 #zex-builtin-chat .msg .b{max-width:84%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.55;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 2px rgba(16,24,40,.05)}
 #zex-builtin-chat .msg.u .b{background:#D81B60;color:#fff;border-bottom-right-radius:6px}
 #zex-builtin-chat .msg.a .b{background:#fff;border:1px solid #F1E0D2;color:#3A3238;border-bottom-left-radius:6px}
@@ -1184,7 +1184,7 @@ main,.side{scrollbar-gutter:auto}
 .side-legal{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .side-legal button{background:none;border:0;color:#AD1457;font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:8px 6px;border-radius:8px;min-height:36px}
 .side-legal button:hover{background:#FCE4EC}
-*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.spinner{animation:spin .7s linear infinite!important}.mobile-brand{gap:12px!important}.mobile-brand img{margin-right:2px}.mobile-brand .chat-btn,.mobile-brand .apk-btn{margin-left:6px}@media(max-width:560px){.mobile-brand .chip{display:none!important}}</style>
+*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.spinner{animation:spin .7s linear infinite!important}.mobile-brand{gap:12px!important}.mobile-brand img{margin-right:2px}.mobile-brand .chat-btn,.mobile-brand .apk-btn{margin-left:6px}@media(max-width:560px){.mobile-brand .chip{display:none!important}}.dot.pulse{animation:none!important}body{transform:none!important}.view,.card,.side,.topbar{transform:none!important;will-change:auto!important}</style>
 </head>
 <body>
 <div class="app">
