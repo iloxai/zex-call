@@ -1,6 +1,6 @@
 {
   "versionName": "1.0",
-  "versionCode": 24,
+  "versionCode": 25,
   "apkUrl": "https://www.sip.zexibo.com/zex-call-1.0.apk",
-  "notes": "ZEX Call 1.0 update: bigger polished design, smooth screens, organised More with search, Privacy, Help and Support, About and Terms."
+  "notes": "ZEX Call 1.0 update: call waiting, add call, swap, conference merge, attended transfer, presence status, backup and restore, themes, large text, home screen widget and shortcuts."
 }
