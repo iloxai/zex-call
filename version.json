@@ -1,6 +1,6 @@
 {
   "versionName": "1.0",
-  "versionCode": 30,
+  "versionCode": 31,
   "apkUrl": "https://www.sip.zexibo.com/zex-call-1.0.apk",
-  "notes": "ZEX Call 1.0 update: realistic mechanical telephone bell, back and settings search fixes, contacts search, cleaner text and buttons, known-provider auto setup."
+  "notes": "ZEX Call 1.0 update: SIP message (SMS) fixed with authentication retry and real delivery status."
 }

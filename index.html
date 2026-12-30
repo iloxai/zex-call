@@ -1823,7 +1823,7 @@ function showCallUI(name,state){
   $("#incall").classList.add("show");requestWakeLock();
   $("#incall").scrollIntoView({behavior:"smooth",block:"center"});
 }
-function normalizeDial(t){t=String(t||"").trim();if(t.includes("@"))return t;let d=t.replace(/[^0-9*#]/g,"");if(d.startsWith("00"))d=d.slice(2);if(/^01[3-9][0-9]{8}$/.test(d))d="88"+d;return d}
+function normalizeDial(t){t=String(t||"").trim().replace(/\s+/g,"").replace(/^sips?:/i,"");if(t.startsWith("<")&&t.endsWith(">"))t=t.slice(1,-1);if(t.includes("@"))return t;let d=t.replace(/[^0-9*#]/g,"");if(d.startsWith("0088096"))d=d.slice(4);else if(d.startsWith("88096"))d=d.slice(2);else if(d.startsWith("008801"))d=d.slice(4);else if(d.startsWith("8801"))d=d.slice(2);else if(d.startsWith("00880"))d=d.slice(5);else if(d.startsWith("880"))d="0"+d.slice(3);else if(d.startsWith("00"))d=d.slice(2);if(/^096[0-9]{8}$/.test(d))return d;if(/^01[3-9][0-9]{8}$/.test(d))d="88"+d;return d}
 function startCall(video,preset,confirmed){
   const target=(preset||$("#dialInput").value).trim();
   if(currentCall){toast("A call is already in progress. End it first.");return}
@@ -1846,7 +1846,7 @@ function startCall(video,preset,confirmed){
   callSeconds=0;clearInterval(callTimer);
   {
     try{
-      const dial=normalizeDial(target);const uri=dial.includes("@")?("sip:"+dial.replace(/^sip:/,"")):("sip:"+dial+"@"+acc.server);
+      const dial=normalizeDial(target);const uri=dial.includes("@")?("sip:"+dial.replace(/^sip:/,"")):("sip:"+dial+"@"+String(acc.server).split(":")[0]);
       session=ua.call(uri,{mediaConstraints:mediaConstraints(video),pcConfig:iceConfig()});
       wireSession(session);
     }catch(e){toast("Call could not start. Check microphone permission and the WSS server.");endCall("Call could not start",true)}
@@ -1936,7 +1936,7 @@ function control(id,btn){
         const acc=activeAccount();if(!acc)return toast("No active SIP account.");
         const dial=normalizeDial(t);
         if(!dial)return toast("That transfer target does not look right.");
-        const uri=dial.includes("@")?("sip:"+dial.replace(/^sip:/,"")):("sip:"+dial+"@"+acc.server);
+        const uri=dial.includes("@")?("sip:"+dial.replace(/^sip:/,"")):("sip:"+dial+"@"+String(acc.server).split(":")[0]);
         const bt=$("#blindT");if(bt){bt.disabled=true;bt.textContent="Transferring..."}
         let settled=false;
         const failed=()=>{if(settled)return;settled=true;if(bt){bt.disabled=false;bt.innerHTML=`<span class="ic">${icon("transfer")}</span>Transfer now`}toast("Transfer was not accepted. The call is still here.")};
@@ -2941,11 +2941,18 @@ $("#sendMsg").onclick=()=>{
   const to=$("#msgTo").value.trim(),body=$("#msgBody").value.trim();
   if(!to||!body)return toast("Write who to send to, and the message.");
   if(isRegistered()&&ua){
+    const dial=normalizeDial(to);
+    const uri=dial.includes("@")?("sip:"+dial):("sip:"+dial+"@"+String(activeAccount().server).split(":")[0]);
+    const entry={id:"m"+Date.now(),from:"To "+dial,body,time:new Date().toLocaleString(),kind:"Sending"};
+    inbox.unshift(entry);inbox=inbox.slice(0,200);store.set("inbox",inbox);renderInbox();
+    toast("Sending message...");
     try{
-      ua.sendMessage(to.includes("@")?("sip:"+to.replace(/^sip:/,"")):("sip:"+to+"@"+activeAccount().server),body);
-      inbox.unshift({id:"m"+Date.now(),from:"To "+to,body,time:new Date().toLocaleString(),kind:"Sent"});
-      toast("Message sent.");
-    }catch(e){toast("Message could not be sent. Check the line is still registered.");return}
+      ua.sendMessage(uri,body,{contentType:"text/plain;charset=UTF-8",eventHandlers:{
+        succeeded:()=>{entry.kind="Sent";store.set("inbox",inbox);renderInbox();toast("Message delivered to "+dial+".");},
+        failed:(e)=>{entry.kind="Failed";store.set("inbox",inbox);renderInbox();const code=e&&e.response?e.response.status_code:"";const reason=e&&e.response?e.response.reason_phrase:(e&&e.cause?e.cause:"");toast("Message failed"+(code?": SIP "+code+" "+reason:"")+". Check the number and registration.");}
+      }});
+    }catch(e){entry.kind="Failed";store.set("inbox",inbox);renderInbox();toast("Message could not be sent. Check the line is still registered.");return}
+    $("#msgBody").value="";return;
   }else{
     inbox.unshift({id:"m"+Date.now(),from:"To "+to,body,time:new Date().toLocaleString(),kind:"Draft"});
     toast("Saved as a draft. Register a line to send for real.");

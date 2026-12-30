@@ -1,7 +1,7 @@
 {
-  "build": 8,
+  "build": 9,
   "installerUrl": "https://www.sip.zexibo.com/ZEX-Call-Setup-1.0.exe",
-  "notes": "ZEX Call for Windows 1.0. Fully native SIP app: UDP and TCP registration, native calling and audio, transfer, conference, recording, classic telephone bell. No web wrapper.",
+  "notes": "ZEX Call for Windows 1.0. Fully native SIP app. SIP message (SMS) fixed with authentication retry and real delivery status.",
   "version": "1.0.0",
   "portableUrl": "https://www.sip.zexibo.com/ZEX-Call-Portable-1.0.zip"
 }
