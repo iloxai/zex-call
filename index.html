@@ -933,8 +933,8 @@ html{scrollbar-width:thin}
 #zex-builtin-chat .zp-head .row{display:flex;align-items:center;gap:10px;max-width:860px;margin:0 auto;padding:0;border:0;flex-wrap:nowrap}
 #zex-builtin-chat .hstack{display:inline-flex;align-items:center;flex:none}
 #zex-builtin-chat .hav{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.9);overflow:hidden;background:#fff;flex:none}
-#zex-builtin-chat .hav img{width:36px;height:36px;padding:0;object-fit:cover;box-sizing:border-box}
-#zex-builtin-chat .hav.hu{background:#880E4F;color:#fff;margin-left:-9px}
+#zex-builtin-chat .hav img{width:26px;height:26px;padding:0;object-fit:contain;box-sizing:border-box}
+#zex-builtin-chat .hav.hu{background:#880E4F;color:#fff;margin-left:6px}
 #zex-builtin-chat .hav.hu svg{width:19px;height:19px;display:block}
 #zex-builtin-chat .zp-head b{font-size:16.5px;letter-spacing:-.01em;white-space:nowrap}
 #zex-builtin-chat .zp-head .mini{font-size:13px;color:#FCE4EC;white-space:nowrap}
@@ -1184,7 +1184,7 @@ main,.side{scrollbar-gutter:auto}
 .side-legal{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .side-legal button{background:none;border:0;color:#AD1457;font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:8px 6px;border-radius:8px;min-height:36px}
 .side-legal button:hover{background:#FCE4EC}
-</style>
+*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.spinner{animation:spin .7s linear infinite!important}.mobile-brand{gap:12px!important}.mobile-brand img{margin-right:2px}.mobile-brand .chat-btn,.mobile-brand .apk-btn{margin-left:6px}@media(max-width:560px){.mobile-brand .chip{display:none!important}}</style>
 </head>
 <body>
 <div class="app">
@@ -1726,7 +1726,7 @@ const DEFAULT_SETTINGS={dnd:false,autoAnswer:false,ringtone:true,ringtoneStyle:"
  echoCancellation:true,noiseSuppression:true,autoGainControl:true,answerWithVideo:false,
  stun:true,autoRegister:true,autoRetry:true,sessionTimers:false,
  notifications:false,saveHistory:true,wakeLock:true,
- showAccountPill:true,compact:false,animations:false,largeText:false,stickyTopbar:true,
+ showAccountPill:true,compact:false,animations:false,largeText:false,stickyTopbar:false,
  showQuickCall:true,showLineStatus:true,showVideoBtn:true,keyboardDial:true,
  showCallBanner:true,showKeyLetters:true,gatewayWss:""};
 let settings=Object.assign({...DEFAULT_SETTINGS},store.get("settings",{}));
@@ -1756,7 +1756,7 @@ function releaseWakeLock(){if(wakeLockObj){try{wakeLockObj.release()}catch(e){}w
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&currentCall)requestWakeLock()});
 function applySettings(){
   document.body.classList.toggle("compact",!!settings.compact);
-  document.body.classList.toggle("no-anim",!settings.animations);
+  document.body.classList.add("no-anim");settings.animations=false;
   document.body.classList.toggle("large-text",!!settings.largeText);
   document.body.classList.toggle("sticky-top",!!settings.stickyTopbar);
   document.body.classList.toggle("no-key-letters",!settings.showKeyLetters);
