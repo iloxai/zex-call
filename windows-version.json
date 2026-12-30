@@ -1,6 +1,7 @@
 {
-  "build": 4,
+  "build": 5,
   "installerUrl": "https://www.sip.zexibo.com/ZEX-Call-Setup-1.0.exe",
-  "notes": "ZEX Call for Windows 1.0. Fixes blank window on startup, adds loading and retry page, sharp desktop icon.",
-  "version": "1.0.0"
+  "notes": "ZEX Call for Windows 1.0. Fixes repeated update notification, blank window on startup, loading and retry page, sharp desktop icon.",
+  "version": "1.0.0",
+  "portableUrl": "https://www.sip.zexibo.com/ZEX-Call-Portable-1.0.zip"
 }
