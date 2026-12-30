@@ -2612,7 +2612,8 @@ var zexChatEl=null,zexChatPrevOverflow=null,zexChatReturnFocus=null;
 var zexChatMode="ai",zexChatTicket=null,zexChatPoll=null,zexChatSeenReplies={};
 function zexChatStore(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v));}catch(_){return null;}}
 function zexChatToken(){var t=zexChatStore("zexcall_chat_token");if(!t){t="v"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);zexChatStore("zexcall_chat_token",t);}return t;}
-function zexChatMsgs(){return zexChatStore("zexcall_chat_msgs")||[];}
+var ZEX_CHAT_GREETING="Hello, welcome to ZEX Call Support. Ask me about SIP account setup, registration, ringtone, transfer, recording or Windows, or tap Live agent to talk to a person.";
+function zexChatMsgs(){var m=zexChatStore("zexcall_chat_msgs")||[];var changed=false,seenUser=false;m=m.map(function(x){if(!x)return x;if(x.r==="u"){seenUser=true;return x;}var t=String(x.t||"");if(/alaap/i.test(t)&&(!seenUser||/\b(hello|hi|hey|welcome|greeting)\b/i.test(t))){changed=true;return {r:x.r,t:ZEX_CHAT_GREETING};}return x;});if(changed)zexChatStore("zexcall_chat_msgs",m.slice(-60));return m;}
 function zexChatSaveMsgs(m){zexChatStore("zexcall_chat_msgs",m.slice(-60));}
 function zexChatLocalAnswer(q){
   var t=String(q||"").toLowerCase();
@@ -2628,7 +2629,7 @@ function zexChatLocalAnswer(q){
   if(/voicemail|message|blf|presence/.test(t))return "More shows voicemail status when your provider sends it, with a Call voicemail button. You can send SIP messages, set presence (Available, Busy, Away) and watch BLF extensions for Idle, Ringing or On call.";
   if(/update|version|download|android|apk/.test(t))return "ZEX Call is version 1.0. Android updates arrive inside the app: open the app and tap Update now when it appears, or use More, Check for updates. The Android app download is on this site.";
   if(/price|cost|free|pay/.test(t))return "I do not have a price detail for ZEX Call here, so I will not guess. Ask the support team at hello@zexibo.com or tap Live agent.";
-  if(/hello|hi\b|hey|assalamu/.test(t))return "Hello, welcome to ZEX Call Support. Ask me about SIP account setup, registration, ringtone, transfer, recording, Windows or privacy, or tap Live agent to talk to a person.";
+  if(/hello|hi\b|hey|assalamu/.test(t))return ZEX_CHAT_GREETING;
   return "I could not reach the AI just now, and I do not want to guess. Try asking about SIP account setup, registration, ringtone, transfer, recording or Windows, tap Live agent, or email hello@zexibo.com.";
 }
 function zexChatScroll(){if(!zexChatEl)return;var box=zexChatEl.querySelector("[data-chat-msgs]");if(box)box.scrollTop=box.scrollHeight;}
@@ -2779,7 +2780,7 @@ function openZexChat(){
   document.body.style.overflow="hidden";
   var saved=zexChatMsgs();
   if(saved.length){saved.forEach(function(m){zexChatAdd(m.r,m.t,false);});}
-  else zexChatAdd("a","Hello, welcome to ZEX Call Support. Ask me about SIP account setup, registration, ringtone, transfer, recording or Windows, or tap Live agent to talk to a person.");
+  else zexChatAdd("a",ZEX_CHAT_GREETING);
   var savedTicket=zexChatStore("zexcall_chat_ticket");
   if(savedTicket&&zexChatMode==="live"){zexChatTicket=savedTicket;}
   input.focus();zexChatScroll();
