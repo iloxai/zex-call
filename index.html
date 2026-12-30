@@ -810,7 +810,97 @@ html{scrollbar-color:#F3B8CF #FFF3F7}
 .chat-btn.full{width:100%;justify-content:center;box-sizing:border-box}
 .mobile-brand .chat-btn{padding:9px 13px;font-size:13px}
 @media(max-width:760px){.mobile-brand{gap:7px;padding:10px 11px}.mobile-brand b{font-size:16px;white-space:nowrap}.mobile-brand .chat-btn{padding:8px 11px;font-size:12.5px;gap:5px}.mobile-brand .apk-btn{padding:8px 10px!important;font-size:12px!important;gap:5px}}@media(max-width:430px){.mobile-brand .chip{display:none}.mobile-brand{gap:6px}}@media(max-width:380px){.mobile-brand{padding:9px}.mobile-brand b{font-size:15px}.mobile-brand img{width:34px;height:34px}.mobile-brand .chat-btn{padding:7px 9px}.mobile-brand .apk-btn{padding:7px 8px!important}}
-@media(max-width:760px){.mobile-brand .pill{display:none}.topbar .apk-btn{display:none}.mobile-brand .apk-btn{padding:9px 13px;font-size:13px}.mobile-brand .apk-btn small{display:none}.apk-card .apk-btn{width:100%}}
+@media(max-width:760px){.mobile-brand .pill{display:none}.topbar .apk-btn.android-top{display:none}.mobile-brand .apk-btn{padding:9px 13px;font-size:13px}.mobile-brand .apk-btn small{display:none}.apk-card .apk-btn{width:100%}}
+
+/* Responsive overflow solve 2026-12-30: every button wraps inside its card,
+   nothing is cut at the right edge on phone, tablet or desktop. */
+html,body{max-width:100%;overflow-x:clip}
+img,video,svg{max-width:100%}
+.app,.side,main,.view,.grid,.dial-wrap,.card,.display,.side-foot,.topbar,.mobile-brand{min-width:0;max-width:100%}
+.side{overflow-x:hidden;scrollbar-gutter:stable}
+main{scrollbar-gutter:stable}
+.side-foot>*{min-width:0;max-width:100%}
+.side-foot .btn,.side-foot .apk-btn,.side-foot .chat-btn{width:100%;justify-content:center}
+.btn,.apk-btn,.chat-btn,.call-btn,.answer-btn,.end-btn{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.25;flex-wrap:nowrap}
+.apk-btn small{white-space:nowrap;flex:none}
+.side-foot .download-stack .apk-btn{font-size:13px;gap:7px;padding:12px 8px}
+.call-btn{overflow-wrap:normal}
+#videoBtnText,#callBtnText{white-space:nowrap}
+.call-btn.video{flex-basis:96px;gap:7px}
+.download-stack{display:grid;gap:10px;width:100%;min-width:0}
+.download-stack .apk-btn{width:100%;justify-content:center;padding:13px 12px}
+.apk-card{flex-direction:column;align-items:stretch}
+.apk-card .grow{flex:none;min-width:0}
+.topbar>*{min-width:0}
+.pill{max-width:100%}
+.pill .pill-text{min-width:0;overflow-wrap:anywhere}
+.actions-row .btn{flex:1 1 160px;min-width:0}
+.call-ready .grow{flex:1 1 200px;min-width:0}
+.call-ready .cr-actions{min-width:0}
+.call-ready .cr-actions .btn{flex:1 1 140px;min-width:0}
+.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.input-row input{min-width:0}
+.settings-bar .grow{min-width:min(210px,100%)}
+.settings-search{min-width:min(220px,100%)}
+.switch-row .grow{min-width:0}
+.row>*,.more-row>*{min-width:0}
+.row .chip{white-space:normal;text-align:center}
+.more-row span{overflow-wrap:anywhere}
+.more-row .chev{flex:none}
+.modal-actions .btn{flex:1 1 140px;min-width:0}
+dialog{width:min(640px,calc(100vw - 24px));max-width:calc(100vw - 24px)}
+.toast{width:fit-content;max-width:calc(100vw - 32px);white-space:normal;overflow-wrap:anywhere}
+.ctl{min-width:0;grid-template-columns:minmax(0,1fr)}
+.ctl .c{max-width:100%}
+.ctl .lbl{display:block;max-width:100%;overflow-wrap:anywhere;word-break:break-word;line-height:1.15}
+.keys,.key{min-width:0}
+.call-row{min-width:0}
+.call-btn{flex:1 1 0;min-width:0;padding-left:10px;padding-right:10px}
+.call-btn.video{flex:0 1 84px;padding-left:8px;padding-right:8px}
+.icon-btn{flex:0 1 60px;min-width:48px;align-self:center;height:62px;min-height:62px}
+.call-btn.video{align-self:center;min-height:62px}
+html{scrollbar-width:thin}
+::-webkit-scrollbar{width:8px;height:8px}
+@media(max-width:900px){
+  .topbar .pill,.topbar .apk-btn,.topbar .chat-btn,#addAccountTop{flex:1 1 160px;justify-content:center;max-width:100%}
+  .bottom-nav{left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px))}
+}
+@media(max-width:760px){
+  .topbar .apk-btn.android-top{display:none}
+  .mobile-brand{flex-wrap:wrap}
+  .mobile-brand .spacer{display:none}
+  .mobile-brand b{flex:1 1 auto;min-width:0}
+  .mobile-brand .chat-btn,.mobile-brand .apk-btn{flex:1 1 120px;justify-content:center}
+}
+@media(max-width:430px){
+  main{padding-left:12px;padding-right:12px}
+  .card,.display{padding:18px 14px}
+  .call-row{gap:8px}
+  .icon-btn{flex-basis:50px;min-height:56px}
+  .call-btn{min-height:56px;font-size:15px;gap:6px;padding-left:6px;padding-right:6px}
+  .call-btn .ic{width:20px;height:20px}
+  .call-btn.video{flex-basis:88px;font-size:13.5px;gap:6px;padding-left:6px;padding-right:6px}
+  .call-btn.video .ic{width:20px;height:20px}
+  .incall{padding:26px 14px}
+  .incall .controls{gap:6px}
+  .ctl{font-size:10.5px;padding:6px 0}
+  .ctl .c{width:min(48px,100%);height:auto;aspect-ratio:1}
+  .answer-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .switch-row{gap:10px;padding:13px 11px}
+  .switch-row .sw-ic{width:36px;height:36px;flex-basis:36px}
+  .sw{width:58px}
+  .sw.on::after{left:26px}
+  .sw:active::after{width:28px}.sw.on:active::after{left:26px}
+  .settings-bar{padding:16px 14px}
+  .apk-btn,.chat-btn{font-size:13.5px;padding:12px 10px}
+}
+@media(max-width:340px){
+  .mobile-brand .chat-btn,.mobile-brand .apk-btn{flex-basis:100%}
+  .grid.cols3{gap:8px}
+  .grid.cols3 .card{padding:13px 9px}
+  .stat b{font-size:21px}
+  .bottom-nav button{font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -821,7 +911,11 @@ html{scrollbar-color:#F3B8CF #FFF3F7}
     <div class="side-foot">
       <b><span class="dot" id="regDot"></span><span id="regText">No SIP account</span></b>
       <p id="regHint">Add a SIP account with a WSS server to register and call.</p>
-      <a class="apk-btn full" href="https://www.sip.zexibo.com/zex-call-1.0.apk" download="zex-call-1.0.apk"><span class="ic" data-icon="download"></span>Download Android App <small>v1.0 APK</small></a> <a class="apk-btn" href="https://www.sip.zexibo.com/ZEX-Call-Setup-1.0.exe" download="ZEX-Call-Setup-1.0.exe"><span class="ic" data-icon="download"></span>Download Windows App <small>v1.0 Setup</small></a> <a class="apk-btn full soft" href="https://www.sip.zexibo.com/ZEX-Call-Portable-1.0.zip" download="ZEX-Call-Portable-1.0.zip"><span class="ic" data-icon="download"></span>Windows Portable <small>v1.0 ZIP</small></a>
+      <div class="download-stack">
+        <a class="apk-btn full" href="https://www.sip.zexibo.com/zex-call-1.0.apk" download="zex-call-1.0.apk"><span class="ic" data-icon="download"></span>Download Android App <small>v1.0 APK</small></a>
+        <a class="apk-btn full" href="https://www.sip.zexibo.com/ZEX-Call-Setup-1.0.exe" download="ZEX-Call-Setup-1.0.exe"><span class="ic" data-icon="download"></span>Download Windows App <small>v1.0</small></a>
+        <a class="apk-btn soft full" href="https://www.sip.zexibo.com/ZEX-Call-Portable-1.0.zip" download="ZEX-Call-Portable-1.0.zip"><span class="ic" data-icon="download"></span>Windows Portable <small>v1.0 ZIP</small></a>
+      </div>
       <button class="chat-btn full" type="button" data-zex-chat-open><span class="ic" data-icon="chat"></span>Chat</button>
       <button class="btn small" data-go="gateway"><span class="ic" data-icon="globe"></span>Gateway setup</button>
       <button class="btn soft small" data-go="accounts"><span class="ic" data-icon="accounts"></span>SIP accounts</button>
@@ -829,12 +923,13 @@ html{scrollbar-color:#F3B8CF #FFF3F7}
   </aside>
 
   <main>
-    <div class="mobile-brand"><img src="assets/logo.svg" alt=""><b>ZEX Call</b><span class="chip">v1.0</span><span class="spacer"></span><button class="chat-btn" type="button" data-zex-chat-open><span class="ic" data-icon="chat"></span>Chat</button><a class="apk-btn " href="https://www.sip.zexibo.com/zex-call-1.0.apk" download="zex-call-1.0.apk"><span class="ic" data-icon="download"></span>Android App <small>v1.0 APK</small></a> <!-- Windows download is in the sidebar, top bar and download card --><span class="pill"><span class="dot" id="regDotM"></span><span class="pill-text" id="regTextM">No account</span></span></div>
+    <div class="mobile-brand"><img src="assets/logo.svg" alt=""><b>ZEX Call</b><span class="chip">v1.0</span><span class="spacer"></span><button class="chat-btn" type="button" data-zex-chat-open><span class="ic" data-icon="chat"></span>Chat</button><a class="apk-btn " href="https://www.sip.zexibo.com/zex-call-1.0.apk" download="zex-call-1.0.apk"><span class="ic" data-icon="download"></span>Android App <small>v1.0 APK</small></a><span class="pill"><span class="dot" id="regDotM"></span><span class="pill-text" id="regTextM">No account</span></span></div>
     <div class="topbar">
       <div class="titles"><h2 id="pageTitle">Dialer</h2><p class="sub" id="pageSub">Call any number or SIP address.</p></div>
       <div class="spacer"></div>
       <span class="pill" id="activeAccountPill"><span class="dot" id="pillDot"></span><span class="pill-text" id="pillText">No SIP account</span></span>
-      <a class="apk-btn soft" href="https://www.sip.zexibo.com/zex-call-1.0.apk" download="zex-call-1.0.apk"><span class="ic" data-icon="download"></span>Download Android App <small>v1.0 APK</small></a> <a class="apk-btn" href="https://www.sip.zexibo.com/ZEX-Call-Setup-1.0.exe" download="ZEX-Call-Setup-1.0.exe"><span class="ic" data-icon="download"></span>Download Windows App <small>v1.0 Setup</small></a>
+      <a class="apk-btn soft android-top" href="https://www.sip.zexibo.com/zex-call-1.0.apk" download="zex-call-1.0.apk"><span class="ic" data-icon="download"></span>Download Android App <small>v1.0 APK</small></a>
+      <a class="apk-btn soft" href="https://www.sip.zexibo.com/ZEX-Call-Setup-1.0.exe" download="ZEX-Call-Setup-1.0.exe"><span class="ic" data-icon="download"></span>Download Windows App <small>v1.0</small></a>
       <button class="chat-btn" type="button" data-zex-chat-open><span class="ic" data-icon="chat"></span>Chat</button>
       <button class="btn" id="addAccountTop"><span class="ic" data-icon="plus"></span>Add SIP account</button>
     </div>
@@ -880,8 +975,12 @@ html{scrollbar-color:#F3B8CF #FFF3F7}
             <div id="lineList"></div>
           </div>
           <div class="card apk-card">
-            <div class="grow"><h3><span class="ic" data-icon="download"></span>ZEX Call Android &amp; Windows App</h3><p>Android v1.0 APK and Windows v1.0 Setup or Portable ZIP. Install once, updates come inside the app automatically.</p></div>
-            <a class="apk-btn " href="https://www.sip.zexibo.com/zex-call-1.0.apk" download="zex-call-1.0.apk"><span class="ic" data-icon="download"></span>Download Android App <small>v1.0 APK</small></a> <a class="apk-btn" href="https://www.sip.zexibo.com/ZEX-Call-Setup-1.0.exe" download="ZEX-Call-Setup-1.0.exe"><span class="ic" data-icon="download"></span>Download Windows App <small>v1.0 Setup</small></a> <a class="apk-btn soft" href="https://www.sip.zexibo.com/ZEX-Call-Portable-1.0.zip" download="ZEX-Call-Portable-1.0.zip"><span class="ic" data-icon="download"></span>Windows Portable <small>v1.0 ZIP</small></a>
+            <div class="grow"><h3><span class="ic" data-icon="download"></span>ZEX Call Apps</h3><p>Version 1.0 for Android and Windows. Install once, updates come inside the app automatically.</p></div>
+            <div class="download-stack">
+              <a class="apk-btn" href="https://www.sip.zexibo.com/zex-call-1.0.apk" download="zex-call-1.0.apk"><span class="ic" data-icon="download"></span>Download Android App <small>v1.0 APK</small></a>
+              <a class="apk-btn" href="https://www.sip.zexibo.com/ZEX-Call-Setup-1.0.exe" download="ZEX-Call-Setup-1.0.exe"><span class="ic" data-icon="download"></span>Download Windows App <small>v1.0</small></a>
+              <a class="apk-btn soft" href="https://www.sip.zexibo.com/ZEX-Call-Portable-1.0.zip" download="ZEX-Call-Portable-1.0.zip"><span class="ic" data-icon="download"></span>Windows Portable <small>v1.0 ZIP</small></a>
+            </div>
           </div>
         </div>
       </div>
@@ -1073,7 +1172,7 @@ html{scrollbar-color:#F3B8CF #FFF3F7}
 <dialog id="accountDialog" aria-labelledby="accountDialogTitle"><form class="modal-body" id="accountForm" novalidate>
   <div class="modal-head"><div class="grow"><h3 id="accountDialogTitle">Add SIP account</h3></div>
   <button type="button" class="modal-close" data-close="accountDialog" aria-label="Close"><span class="ic" data-icon="x"></span></button></div>
-  <p class="hint">One-time setup: username, password and server are enough. Known providers (like Alaap Cloud) fill proxy, port, transport and Auth ID automatically. The password is stored in this browser only.</p>
+  <p class="hint">One-time setup: username, password and server are enough. Some known providers fill proxy, port, transport and Auth ID automatically. The password is stored in this browser only.</p>
   <input type="hidden" id="f-id">
   <label class="f"><span>Account name <span class="opt">(optional)</span></span><input id="f-name" placeholder="Office line" autocomplete="off" maxlength="60">
     <span class="field-hint">Leave empty and we name it from the username.</span></label>
@@ -1103,7 +1202,7 @@ html{scrollbar-color:#F3B8CF #FFF3F7}
       <label class="f">Port<input id="f-port" inputmode="numeric" placeholder="5060" autocomplete="off">
         <span class="field-error" id="e-port"></span></label>
       <label class="f">Outbound proxy<input id="f-proxy" placeholder="Optional" autocomplete="off" autocapitalize="none" spellcheck="false">
-        <span class="field-hint">Filled automatically for known providers like Alaap Cloud. Browsers reach the WSS server directly.</span></label>
+        <span class="field-hint">Filled automatically for some known providers. Browsers reach the WSS server directly.</span></label>
       <label class="f">Auth username / Auth ID<input id="f-auth" placeholder="Same as username" autocomplete="off" autocapitalize="none" spellcheck="false">
         <span class="field-hint">Automatic: same as username unless your provider gave a different Auth ID.</span></label>
       <label class="f">STUN server<input id="f-stun" placeholder="Automatic" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
@@ -1369,7 +1468,7 @@ function buildNav(){
     .map(([id,label,sub,ic])=>`<button class="more-row" data-more="${id}"><span class="ic">${icon(ic)}</span><span>${label}<small>${sub}</small></span><span class="ic chev">${icon("chevR")}</span></button>`).join("");
   $$("[data-view]").forEach(b=>b.onclick=()=>go(b.dataset.view));
   $$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
-  $("#moreList").insertAdjacentHTML("afterbegin",`<a class="more-row" href="https://www.sip.zexibo.com/zex-call-1.0.apk" download="zex-call-1.0.apk" style="text-decoration:none"><span class="ic">${icon("download")}</span><span>Download Android App<small>Version 1.0 APK, auto-update inside app</small></span><span class="ic chev">${icon("chevR")}</span></a>`);
+  $("#moreList").insertAdjacentHTML("afterbegin",`<a class="more-row" href="https://www.sip.zexibo.com/zex-call-1.0.apk" download="zex-call-1.0.apk" style="text-decoration:none"><span class="ic">${icon("download")}</span><span>Download Android App<small>Version 1.0 APK, auto-update inside app</small></span><span class="ic chev">${icon("chevR")}</span></a><a class="more-row" href="https://www.sip.zexibo.com/ZEX-Call-Setup-1.0.exe" download="ZEX-Call-Setup-1.0.exe" style="text-decoration:none"><span class="ic">${icon("download")}</span><span>Download Windows App<small>Version 1.0 installer, auto-update inside app</small></span><span class="ic chev">${icon("chevR")}</span></a><a class="more-row" href="https://www.sip.zexibo.com/ZEX-Call-Portable-1.0.zip" download="ZEX-Call-Portable-1.0.zip" style="text-decoration:none"><span class="ic">${icon("download")}</span><span>Windows Portable<small>Version 1.0 ZIP, no install</small></span><span class="ic chev">${icon("chevR")}</span></a>`);
   $("#moreList").insertAdjacentHTML("afterbegin",`<button class="more-row" type="button" data-zex-chat-open style="width:100%;text-align:left;background:none;border:0;cursor:pointer;font-family:inherit"><span class="ic">${icon("chat")}</span><span>Live Chat Support<small>AI first, live agent any time</small></span><span class="ic chev">${icon("chevR")}</span></button>`);
   $$("[data-more]").forEach(b=>b.onclick=()=>{$("#moreDialog").close();go(b.dataset.more)});
   $("#moreBtn").onclick=()=>$("#moreDialog").showModal();
@@ -1425,7 +1524,7 @@ function buildKeys(){
 }
 const CONTROLS=[["mute","mic","Mute"],["hold","hold","Hold"],["keypad","keypad","Keypad"],["transfer","transfer","Transfer"],["video","video","Video"]];
 function buildControls(){
-  $("#callControls").innerHTML=CONTROLS.map(([id,ic,label])=>`<button class="ctl" data-ctl="${id}" aria-pressed="false"><span class="c"><span class="ic">${icon(ic)}</span></span>${label}</button>`).join("");
+  $("#callControls").innerHTML=CONTROLS.map(([id,ic,label])=>`<button class="ctl" data-ctl="${id}" aria-pressed="false"><span class="c"><span class="ic">${icon(ic)}</span></span><span class="lbl">${label}</span></button>`).join("");
   $$("[data-ctl]").forEach(b=>b.onclick=()=>control(b.dataset.ctl,b));
 }
 function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
@@ -2522,15 +2621,15 @@ function zexChatLocalAnswer(q){
   if(/transfer|conference|merge|swap|waiting|second call/.test(t))return "During a call you can use Add call, Swap calls and Merge for a conference. Transfer supports blind transfer, and attended transfer after a consultation call with Complete transfer. A second incoming call while you are talking shows call waiting with Answer and Reject.";
   if(/record/.test(t))return "Tap Record on the call screen. A notice asks you to tell the other person first. The recording is saved as a WAV file on your phone only.";
   if(/windows|pc|computer|exe|installer/.test(t))return "The Windows app installs with an installer, so deleting the downloaded setup file keeps the installed app. It adds shortcuts, can start with Windows, stays in the tray for incoming calls and updates itself. Web and Windows calling need a provider WSS address or the ZEX Call gateway; plain UDP accounts register directly in the Android app.";
-  if(/403|register|registration|offline|not connecting/.test(t))return "Check the username, password, server and Auth ID, then tap Register Now. For Alaap, the proxy ippbx.alaapcloud.gov.bd and UDP 5060 fill in automatically. More, SIP Debug Log shows the exact SIP error with passwords hidden. Keep line registered and Allow background running should stay on, and on Realme phones battery should be Unrestricted with autostart allowed.";
+  if(/403|register|registration|offline|not connecting/.test(t))return "Check the username, password, server and Auth ID, then tap Register Now. Use the exact proxy, port and transport your provider gave you; some known providers fill these automatically. More, SIP Debug Log shows the exact SIP error with passwords hidden. Keep line registered and Allow background running should stay on, and on Realme phones battery should be Unrestricted with autostart allowed.";
   if(/web|browser|wss|gateway|udp/.test(t))return "A browser cannot register plain UDP SIP. Web calling needs your provider WSS address or the ZEX Call gateway. Android registers UDP accounts directly. Never guess a WSS address; ask your provider if WebRTC or WSS is enabled.";
   if(/privacy|data|track|ads/.test(t))return "ZEX Call has no ads and no trackers. Accounts, history, recordings and settings stay on your device. Support chat messages go to the ZEXIBO support team. Full text is in More, Privacy. Contact: hello@zexibo.com.";
   if(/favourite|favorite|speed dial|blacklist|block|dnd|do not disturb/.test(t))return "Favourites come from Contacts or History and show on the Dialer. Speed dial 1 to 9 is set in More and works with a long press on the Dialer. Blacklisted numbers are declined before ringing, and the DND schedule can silence a time window such as 22:00 to 07:00.";
   if(/voicemail|message|blf|presence/.test(t))return "More shows voicemail status when your provider sends it, with a Call voicemail button. You can send SIP messages, set presence (Available, Busy, Away) and watch BLF extensions for Idle, Ringing or On call.";
   if(/update|version|download|android|apk/.test(t))return "ZEX Call is version 1.0. Android updates arrive inside the app: open the app and tap Update now when it appears, or use More, Check for updates. The Android app download is on this site.";
   if(/price|cost|free|pay/.test(t))return "I do not have a price detail for ZEX Call here, so I will not guess. Ask the support team at hello@zexibo.com or tap Live agent.";
-  if(/hello|hi\b|hey|assalamu/.test(t))return "Hello, welcome to ZEX Call Support. Ask me about setup, Alaap, ringtone, transfer, recording, Windows or privacy, or tap Live agent to talk to a person.";
-  return "I could not reach the AI just now, and I do not want to guess. Try asking about Alaap setup, ringtone, transfer, recording or Windows, tap Live agent, or email hello@zexibo.com.";
+  if(/hello|hi\b|hey|assalamu/.test(t))return "Hello, welcome to ZEX Call Support. Ask me about SIP account setup, registration, ringtone, transfer, recording, Windows or privacy, or tap Live agent to talk to a person.";
+  return "I could not reach the AI just now, and I do not want to guess. Try asking about SIP account setup, registration, ringtone, transfer, recording or Windows, tap Live agent, or email hello@zexibo.com.";
 }
 function zexChatScroll(){if(!zexChatEl)return;var box=zexChatEl.querySelector("[data-chat-msgs]");if(box)box.scrollTop=box.scrollHeight;}
 function zexChatAdd(role,text,save){
@@ -2652,7 +2751,7 @@ function openZexChat(){
   box.style.cssText="flex:1 1 auto;overflow-y:auto;padding:16px 14px 8px;box-sizing:border-box;width:100%;max-width:860px;margin:0 auto";
   var chips=document.createElement("div");
   chips.style.cssText="flex:0 0 auto;display:flex;gap:8px;flex-wrap:wrap;padding:6px 14px;width:100%;max-width:860px;margin:0 auto;box-sizing:border-box";
-  ["Alaap setup","Ringtone","Transfer and conference","Windows app"].forEach(function(label){
+  ["SIP account setup","Registration help","Ringtone","Transfer and conference","Windows app"].forEach(function(label){
     var c=document.createElement("button");
     c.type="button";c.textContent=label;
     c.style.cssText="border:1px solid #F1E0D2;background:#fff;color:#AD1457;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit";
@@ -2680,7 +2779,7 @@ function openZexChat(){
   document.body.style.overflow="hidden";
   var saved=zexChatMsgs();
   if(saved.length){saved.forEach(function(m){zexChatAdd(m.r,m.t,false);});}
-  else zexChatAdd("a","Hello, welcome to ZEX Call Support. Ask me about setup, Alaap, ringtone, transfer, recording or Windows, or tap Live agent to talk to a person.");
+  else zexChatAdd("a","Hello, welcome to ZEX Call Support. Ask me about SIP account setup, registration, ringtone, transfer, recording or Windows, or tap Live agent to talk to a person.");
   var savedTicket=zexChatStore("zexcall_chat_ticket");
   if(savedTicket&&zexChatMode==="live"){zexChatTicket=savedTicket;}
   input.focus();zexChatScroll();
