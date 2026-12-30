@@ -1,1 +1,6 @@
-{"build":2,"installerUrl":"https://www.sip.zexibo.com/ZEX-Call-Setup-1.0.exe","notes":"ZEX Call for Windows 1.0, small native app. Same SIP system as the website and Android app.","version":"1.0.0"}
+{
+  "build": 4,
+  "installerUrl": "https://www.sip.zexibo.com/ZEX-Call-Setup-1.0.exe",
+  "notes": "ZEX Call for Windows 1.0. Fixes blank window on startup, adds loading and retry page, sharp desktop icon.",
+  "version": "1.0.0"
+}
