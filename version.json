@@ -1,6 +1,6 @@
 {
   "versionName": "1.0",
-  "versionCode": 33,
+  "versionCode": 34,
   "apkUrl": "https://www.sip.zexibo.com/zex-call-1.0.apk",
-  "notes": "ZEX Call 1.0. Beautiful ili pink dialer buttons, smooth round aligned buttons everywhere, SIP messaging fix."
+  "notes": "ZEX Call 1.0. IP SIP registration fix."
 }
