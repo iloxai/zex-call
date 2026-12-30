@@ -1,6 +1,6 @@
 {
   "versionName": "1.0",
-  "versionCode": 40,
+  "versionCode": 41,
   "apkUrl": "https://www.sip.zexibo.com/zex-call-1.0.apk",
-  "notes": "ZEX Call 1.0. Outbound proxy shows and saves correctly."
+  "notes": "ZEX Call 1.0. Single SIP engine registration fix."
 }
