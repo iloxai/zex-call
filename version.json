@@ -1,6 +1,6 @@
 {
   "versionName": "1.0",
-  "versionCode": 26,
+  "versionCode": 27,
   "apkUrl": "https://www.sip.zexibo.com/zex-call-1.0.apk",
-  "notes": "ZEX Call 1.0 update: live chat support inside the app. Tap Chat in the header for AI help and a live agent, full screen, sip.zexibo.com support."
+  "notes": "ZEX Call 1.0 update: built-in live chat support inside the app and correct Alaap setup help."
 }
