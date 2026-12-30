@@ -25,7 +25,7 @@
   --shadow:none;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scrollbar-color:var(--pink) var(--pink-soft)}
+html{scrollbar-gutter:stable;scroll-behavior:smooth;scrollbar-color:var(--pink) var(--pink-soft)}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;overflow-x:hidden}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer;border:0;background:none;color:inherit}
@@ -77,7 +77,7 @@ main{padding:34px clamp(20px,4vw,48px) 120px;max-width:1180px;width:100%;margin:
 .btn.danger:hover{background:var(--red-bg)}
 .btn.small{padding:10px 16px;border-radius:11px;font-size:14px;min-height:44px}
 .btn.small .ic{width:17px;height:17px}
-.view{display:none;animation:fade .2s ease}
+.view{display:none}
 .view.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .grid{display:grid;gap:22px;min-width:0}
@@ -1459,7 +1459,7 @@ main,.side{scrollbar-gutter:auto}
           <p class="hint"><strong>Ads and sale of data.</strong> ZEX Call has no ads and no in-app purchases. ZEXIBO does not sell your personal data.</p>
           <p class="hint"><strong>Deleting your data.</strong> You can delete SIP accounts, call history, messages, recordings and support chat from inside the app. Uninstalling the app removes the app data stored on your device. For privacy questions, contact <a href="mailto:hello@zexibo.com">hello@zexibo.com</a>.</p></div>
         <div class="card" id="help" tabindex="-1"><h3><span class="ic" data-icon="info"></span>Help and Support</h3><p class="hint">On the web: check username, password, server, Auth ID and the exact WSS address in SIP Accounts. A UDP-only account cannot register in a browser, and no ZEX gateway is live yet; use the Android app for direct UDP registration, or a gateway you run and trust. Ringtone preview is in Settings, Classic telephone ringtone. For a person, open Chat and tap Live agent, or email <a href="mailto:hello@zexibo.com">hello@zexibo.com</a>.</p></div>
-        <div class="card" id="about" tabindex="-1"><h3><span class="ic" data-icon="phone"></span>About ZEX Call</h3><p class="hint"><img src="/developer.jpg" alt="Md Mumitul Islam Mumit" width="220" style="width:min(220px,100%);height:auto;border-radius:20px;display:block;margin:4px 0 12px"><strong>Developed by Md Mumitul Islam Mumit</strong><br>Tech Enthusiast | Domain Strategist | Author<br>Website: <a href="https://www.zexibo.com" target="_blank" rel="noopener">zexibo.com</a> | <a href="https://www.ili.bd" target="_blank" rel="noopener">ili.bd</a><br>Email: <a href="mailto:admin@zexibo.com">admin@zexibo.com</a><br>Phone: <a href="tel:+8809658639299">+880 9658-639299</a><br>Message: <a href="sms:+15159691944">+1 (515) 969-1944</a></p><p class="hint">ZEX Call Version 1.0 by ZEXIBO, on web and Android. Android registers UDP SIP accounts directly, with classic telephone bell ringtones, transfer and conference, call recording on the phone, favourites, speed dial, blacklist and DND schedule. This web phone registers over a provider WSS address; presence, BLF, queues, recording and conference are not in the web phone yet. Contact: <a href="mailto:hello@zexibo.com">hello@zexibo.com</a></p></div>
+        <div class="card" id="about" tabindex="-1"><h3><span class="ic" data-icon="phone"></span>About ZEX Call</h3><p class="hint"><img src="/developer.jpg" alt="Md Mumitul Islam Mumit" width="220" style="width:min(220px,100%);height:auto;border-radius:20px;display:block;margin:4px 0 12px"><strong>Developed by Md Mumitul Islam Mumit</strong><br>Tech Enthusiast | Domain Strategist | Author<br>Website: <a href="https://www.zexibo.com" target="_blank" rel="noopener">zexibo.com</a> | <a href="https://www.ili.bd" target="_blank" rel="noopener">ili.bd</a><br>Email: <a href="mailto:admin@zexibo.com">admin@zexibo.com</a><br>Phone: <a href="tel:+8809658639299">+880 9658-639299</a><br>Message: <a href="https://wa.me/15159691944" target="_blank" rel="noopener">+1 (515) 969-1944</a></p><p class="hint">ZEX Call Version 1.0 by ZEXIBO, on web and Android. Android registers UDP SIP accounts directly, with classic telephone bell ringtones, transfer and conference, call recording on the phone, favourites, speed dial, blacklist and DND schedule. This web phone registers over a provider WSS address; presence, BLF, queues, recording and conference are not in the web phone yet. Contact: <a href="mailto:hello@zexibo.com">hello@zexibo.com</a></p></div>
         <div class="card" id="terms" tabindex="-1"><h3><span class="ic" data-icon="check"></span>Terms of Use</h3><p class="hint">Provided as-is, with no guarantee that a provider, gateway or network will register or complete a call. You are responsible for your SIP provider account, call charges, gateway choice and local law, including telling the other person before recording where the app offers recording. No spam, fraud or harassment. Emergency calling depends on your provider and may not work; use your mobile network for emergencies.</p></div>
         <div class="card"><h3><span class="ic" data-icon="shield"></span>Security and privacy</h3><p class="hint">What is encrypted, and what is stored.</p><div id="securityInfo"></div>
           <div class="actions-row"><button class="btn danger" id="clearAll"><span class="ic" data-icon="trash"></span>Clear all saved data</button></div>
@@ -1726,7 +1726,7 @@ const DEFAULT_SETTINGS={dnd:false,autoAnswer:false,ringtone:true,ringtoneStyle:"
  echoCancellation:true,noiseSuppression:true,autoGainControl:true,answerWithVideo:false,
  stun:true,autoRegister:true,autoRetry:true,sessionTimers:false,
  notifications:false,saveHistory:true,wakeLock:true,
- showAccountPill:true,compact:false,animations:true,largeText:false,stickyTopbar:true,
+ showAccountPill:true,compact:false,animations:false,largeText:false,stickyTopbar:true,
  showQuickCall:true,showLineStatus:true,showVideoBtn:true,keyboardDial:true,
  showCallBanner:true,showKeyLetters:true,gatewayWss:""};
 let settings=Object.assign({...DEFAULT_SETTINGS},store.get("settings",{}));
@@ -1807,7 +1807,7 @@ function go(id,opts){
   const mb=$("#moreBtn");if(mb)mb.classList.toggle("active",["gateway","messages","team","settings"].includes(id));
   const v=VIEWS.find(x=>x[0]===id);if(v){$("#pageTitle").textContent=v[1];$("#pageSub").textContent=v[2]}
   if(!opts.keepHash)setHash(id);
-  if(!opts.keepScroll)window.scrollTo({top:0,behavior:settings.animations&&!opts.instant?"smooth":"instant"});
+  if(!opts.keepScroll)window.scrollTo({top:0,behavior:"instant"});
 }
 function goLegal(id,opts){
   if(!LEGAL_IDS.includes(id))return;
@@ -1816,7 +1816,7 @@ function goLegal(id,opts){
   const search=$("#settingsSearch");if(search&&search.value){search.value="";if(typeof filterSettings==="function")filterSettings()}
   setHash(id);
   const card=document.getElementById(id);
-  if(card){card.hidden=false;requestAnimationFrame(()=>{card.scrollIntoView({behavior:settings.animations&&!opts.instant?"smooth":"instant",block:"start"});if(!opts.noFocus)card.focus({preventScroll:true})})}
+  if(card){card.hidden=false;requestAnimationFrame(()=>{card.scrollIntoView({behavior:"instant",block:"start"});if(!opts.noFocus)card.focus({preventScroll:true})})}
 }
 function routeFromHash(instant){
   const h=(location.hash||"").replace(/^#/,"").toLowerCase();
