@@ -1,6 +1,6 @@
 {
   "versionName": "1.0",
-  "versionCode": 25,
+  "versionCode": 26,
   "apkUrl": "https://www.sip.zexibo.com/zex-call-1.0.apk",
-  "notes": "ZEX Call 1.0 update: call waiting, add call, swap, conference merge, attended transfer, presence status, backup and restore, themes, large text, home screen widget and shortcuts."
+  "notes": "ZEX Call 1.0 update: live chat support inside the app. Tap Chat in the header for AI help and a live agent, full screen, sip.zexibo.com support."
 }
