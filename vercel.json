@@ -4,7 +4,12 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "sip.zexibo.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "sip.zexibo.com"
+        }
+      ],
       "destination": "https://www.sip.zexibo.com/:path*",
       "permanent": true
     }
@@ -13,10 +18,25 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "microphone=(self), camera=(self), autoplay=(self)" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "microphone=(self), camera=(self), autoplay=(self)"
+        }
       ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/chat-api/:path*",
+      "destination": "https://www.zexai.zexibo.com/api/:path*"
     }
   ]
 }

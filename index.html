@@ -2501,17 +2501,198 @@ window.addEventListener("online",()=>{
 startApp();
 </script>
 <script>
-window.ZEXW={brand:"sip",chatBrand:"sip",domain:"sip.zexibo.com",color:"#D81B60",noBubble:true,chatOnly:true,fullscreen:true,lang:"en",label:"Chat"};
-function openZexChat(){
-  if(window.ZEXWidget&&window.ZEXWidget.open){window.ZEXWidget.open();return;}
-  document.dispatchEvent(new CustomEvent("zex:open-chat"));
-  setTimeout(function(){if(window.ZEXWidget&&window.ZEXWidget.open)window.ZEXWidget.open();},600);
+/* Built-in Live Chat Support (owner order: no redirect to another
+   website). The whole chat UI lives in this page, full-screen.
+   AI answers and the live-agent handoff use the support desk API
+   through this site's own /chat-api rewrite (same origin), so the
+   visitor never leaves sip.zexibo.com and no iframe is loaded.
+   If the API cannot be reached, a local ZEX Call knowledge base
+   answers the common questions instead of a silent failure. */
+var ZEX_CHAT_API="/chat-api";
+var zexChatEl=null,zexChatPrevOverflow=null,zexChatReturnFocus=null;
+var zexChatMode="ai",zexChatTicket=null,zexChatPoll=null,zexChatSeenReplies={};
+function zexChatStore(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v));}catch(_){return null;}}
+function zexChatToken(){var t=zexChatStore("zexcall_chat_token");if(!t){t="v"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);zexChatStore("zexcall_chat_token",t);}return t;}
+function zexChatMsgs(){return zexChatStore("zexcall_chat_msgs")||[];}
+function zexChatSaveMsgs(m){zexChatStore("zexcall_chat_msgs",m.slice(-60));}
+function zexChatLocalAnswer(q){
+  var t=String(q||"").toLowerCase();
+  if(/alaap/.test(t))return "Alaap setup is automatic in ZEX Call. Add an account with your username, password and the server ending in alaapcloud.gov.bd. The outbound proxy ippbx.alaapcloud.gov.bd, UDP port 5060 and Auth ID (same as your username) fill in by themselves. Save, and the line registers. If you see 403 Forbidden, check the password first.";
+  if(/ringtone|vibrat|silent|ring/.test(t))return "The ringtone follows your phone ringer mode. Normal mode: proper ringtone, no vibration. Vibrate mode: vibration only. Silent mode: neither. You can pick a ringtone and a vibrate pattern (Gentle, Strong, Heartbeat or Off) with preview in More.";
+  if(/transfer|conference|merge|swap|waiting|second call/.test(t))return "During a call you can use Add call, Swap calls and Merge for a conference. Transfer supports blind transfer, and attended transfer after a consultation call with Complete transfer. A second incoming call while you are talking shows call waiting with Answer and Reject.";
+  if(/record/.test(t))return "Tap Record on the call screen. A notice asks you to tell the other person first. The recording is saved as a WAV file on your phone only.";
+  if(/windows|pc|computer|exe|installer/.test(t))return "The Windows app installs with an installer, so deleting the downloaded setup file keeps the installed app. It adds shortcuts, can start with Windows, stays in the tray for incoming calls and updates itself. Web and Windows calling need a provider WSS address or the ZEX Call gateway; plain UDP accounts register directly in the Android app.";
+  if(/403|register|registration|offline|not connecting/.test(t))return "Check the username, password, server and Auth ID, then tap Register Now. For Alaap, the proxy ippbx.alaapcloud.gov.bd and UDP 5060 fill in automatically. More, SIP Debug Log shows the exact SIP error with passwords hidden. Keep line registered and Allow background running should stay on, and on Realme phones battery should be Unrestricted with autostart allowed.";
+  if(/web|browser|wss|gateway|udp/.test(t))return "A browser cannot register plain UDP SIP. Web calling needs your provider WSS address or the ZEX Call gateway. Android registers UDP accounts directly. Never guess a WSS address; ask your provider if WebRTC or WSS is enabled.";
+  if(/privacy|data|track|ads/.test(t))return "ZEX Call has no ads and no trackers. Accounts, history, recordings and settings stay on your device. Support chat messages go to the ZEXIBO support team. Full text is in More, Privacy. Contact: hello@zexibo.com.";
+  if(/favourite|favorite|speed dial|blacklist|block|dnd|do not disturb/.test(t))return "Favourites come from Contacts or History and show on the Dialer. Speed dial 1 to 9 is set in More and works with a long press on the Dialer. Blacklisted numbers are declined before ringing, and the DND schedule can silence a time window such as 22:00 to 07:00.";
+  if(/voicemail|message|blf|presence/.test(t))return "More shows voicemail status when your provider sends it, with a Call voicemail button. You can send SIP messages, set presence (Available, Busy, Away) and watch BLF extensions for Idle, Ringing or On call.";
+  if(/update|version|download|android|apk/.test(t))return "ZEX Call is version 1.0. Android updates arrive inside the app: open the app and tap Update now when it appears, or use More, Check for updates. The Android app download is on this site.";
+  if(/price|cost|free|pay/.test(t))return "I do not have a price detail for ZEX Call here, so I will not guess. Ask the support team at hello@zexibo.com or tap Live agent.";
+  if(/hello|hi\b|hey|assalamu/.test(t))return "Hello, welcome to ZEX Call Support. Ask me about setup, Alaap, ringtone, transfer, recording, Windows or privacy, or tap Live agent to talk to a person.";
+  return "I could not reach the AI just now, and I do not want to guess. Try asking about Alaap setup, ringtone, transfer, recording or Windows, tap Live agent, or email hello@zexibo.com.";
 }
+function zexChatScroll(){if(!zexChatEl)return;var box=zexChatEl.querySelector("[data-chat-msgs]");if(box)box.scrollTop=box.scrollHeight;}
+function zexChatAdd(role,text,save){
+  if(!zexChatEl)return null;
+  var box=zexChatEl.querySelector("[data-chat-msgs]");
+  var row=document.createElement("div");
+  row.style.cssText="display:flex;margin:0 0 10px;"+(role==="u"?"justify-content:flex-end":"justify-content:flex-start");
+  var bub=document.createElement("div");
+  bub.textContent=text;
+  bub.style.cssText="max-width:82%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.45;white-space:pre-wrap;word-break:break-word;"+
+    (role==="u"?"background:#D81B60;color:#fff;border-bottom-right-radius:6px":
+     role==="sys"?"background:#F6E8DA;color:#6B5D63;border:1px solid #F1E0D2;font-size:13.5px":
+     "background:#fff;color:#3A3238;border:1px solid #F1E0D2;border-bottom-left-radius:6px");
+  row.appendChild(bub);box.appendChild(row);zexChatScroll();
+  if(save!==false){var m=zexChatMsgs();m.push({r:role,t:text});zexChatSaveMsgs(m);}
+  return row;
+}
+function zexChatTyping(on){
+  if(!zexChatEl)return;
+  var old=zexChatEl.querySelector("[data-chat-typing]");
+  if(old)old.remove();
+  if(on){var row=zexChatAdd("a","Typing...",false);if(row)row.setAttribute("data-chat-typing","1");}
+}
+function zexChatApi(path,body){
+  var ctl=("AbortController" in window)?new AbortController():null;
+  var to=ctl?setTimeout(function(){ctl.abort();},25000):null;
+  return fetch(ZEX_CHAT_API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body||{}),signal:ctl?ctl.signal:undefined})
+    .then(function(r){return r.json();})
+    .finally(function(){if(to)clearTimeout(to);});
+}
+function zexChatPollReplies(){
+  if(!zexChatTicket)return;
+  fetch(ZEX_CHAT_API+"/state?id="+encodeURIComponent(zexChatTicket)+"&token="+encodeURIComponent(zexChatToken()))
+    .then(function(r){return r.json();})
+    .then(function(j){
+      var t=j&&j.tickets&&j.tickets[0];if(!t)return;
+      (t.replies||[]).forEach(function(rp){
+        if(rp.note||!rp.text)return;
+        var k=(rp.at||"")+"|"+rp.text;
+        if(zexChatSeenReplies[k])return;
+        zexChatSeenReplies[k]=1;
+        zexChatAdd("a",rp.text);
+      });
+    }).catch(function(){});
+}
+function zexChatGoLive(firstText){
+  if(zexChatMode==="live"&&zexChatTicket)return Promise.resolve(true);
+  zexChatMode="live";
+  zexChatAdd("sys","Connecting you to a live agent. Stay on this screen; replies appear here.");
+  var hist=zexChatMsgs().slice(-10).map(function(m){return (m.r==="u"?"Visitor: ":"Support: ")+m.t;}).join("\n");
+  return zexChatApi("/tickets",{visitorToken:zexChatToken(),name:"ZEX Call visitor",email:"",brand:"sip",subject:"Live chat from sip.zexibo.com",message:(firstText||"Live agent requested")+"\n\n"+hist,source:"live"})
+    .then(function(j){
+      if(j&&j.ok&&j.id){
+        zexChatTicket=j.id;zexChatStore("zexcall_chat_ticket",j.id);
+        if(zexChatPoll)clearInterval(zexChatPoll);
+        zexChatPoll=setInterval(zexChatPollReplies,5000);zexChatPollReplies();
+        return true;
+      }
+      throw new Error("ticket");
+    })
+    .catch(function(){
+      zexChatMode="ai";
+      zexChatAdd("sys","Live agent could not be reached just now. Please email hello@zexibo.com, or ask me here and I will help.");
+      return false;
+    });
+}
+function zexChatSend(text){
+  text=String(text||"").trim();if(!text)return;
+  zexChatAdd("u",text);
+  var wantsHuman=/\b(human|live agent|real person|agent please|talk to (a )?(person|agent|human))\b/i.test(text);
+  if(zexChatMode==="live"&&zexChatTicket){
+    zexChatApi("/message",{id:zexChatTicket,from:"visitor",token:zexChatToken(),text:text,mid:"m"+Date.now(),at:new Date().toISOString()})
+      .catch(function(){zexChatAdd("sys","That message could not be sent. Check your connection and try again.");});
+    return;
+  }
+  if(wantsHuman){zexChatGoLive(text);return;}
+  zexChatTyping(true);
+  var hist=zexChatMsgs().slice(-7,-1).filter(function(m){return m.r==="u"||m.r==="a";}).map(function(m){return {r:m.r==="u"?"u":"a",t:m.t.slice(0,400)};});
+  zexChatApi("/ask",{q:text,brand:"sip",history:hist})
+    .then(function(j){
+      zexChatTyping(false);
+      if(j&&j.ok&&j.text)zexChatAdd("a",j.text);
+      else zexChatAdd("a",zexChatLocalAnswer(text));
+    })
+    .catch(function(){zexChatTyping(false);zexChatAdd("a",zexChatLocalAnswer(text));});
+}
+function closeZexChat(){
+  if(!zexChatEl)return;
+  zexChatEl.remove();zexChatEl=null;
+  if(zexChatPrevOverflow!==null){document.body.style.overflow=zexChatPrevOverflow;zexChatPrevOverflow=null;}
+  if(zexChatReturnFocus&&document.contains(zexChatReturnFocus))zexChatReturnFocus.focus();
+  zexChatReturnFocus=null;
+}
+function openZexChat(){
+  if(zexChatEl){var i0=zexChatEl.querySelector("[data-chat-input]");if(i0)i0.focus();return;}
+  zexChatReturnFocus=document.activeElement;
+  var wrap=document.createElement("div");
+  wrap.id="zex-builtin-chat";
+  wrap.setAttribute("role","dialog");
+  wrap.setAttribute("aria-modal","true");
+  wrap.setAttribute("aria-label","ZEX Call Support chat");
+  wrap.style.cssText="position:fixed;inset:0;z-index:2147483001;background:#FFF8F0;display:flex;flex-direction:column;margin:0;padding:0;box-sizing:border-box;font-family:inherit";
+  var bar=document.createElement("div");
+  bar.style.cssText="flex:0 0 auto;background:#D81B60;color:#fff;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px";
+  var title=document.createElement("div");
+  title.style.cssText="flex:1 1 auto;min-width:0;line-height:1.25";
+  title.innerHTML="<b style=\"display:block;font-size:16px\">ZEX Call Support</b><span style=\"display:block;font-size:12.5px;opacity:.92\">sip.zexibo.com \u00b7 AI and live agent</span>";
+  var live=document.createElement("button");
+  live.type="button";live.textContent="Live agent";
+  live.style.cssText="flex:0 0 auto;border:1px solid #fff;border-radius:999px;background:transparent;color:#fff;font-weight:800;font-size:13px;padding:9px 13px;cursor:pointer;font-family:inherit;white-space:nowrap";
+  live.addEventListener("click",function(){zexChatGoLive("Live agent requested");});
+  var close=document.createElement("button");
+  close.type="button";close.setAttribute("aria-label","Close chat");close.textContent="\u00d7";
+  close.style.cssText="flex:0 0 auto;width:42px;height:42px;border:0;border-radius:999px;background:#AD1457;color:#fff;font-size:26px;line-height:1;cursor:pointer;font-family:inherit";
+  close.addEventListener("click",closeZexChat);
+  bar.appendChild(title);bar.appendChild(live);bar.appendChild(close);
+  var box=document.createElement("div");
+  box.setAttribute("data-chat-msgs","1");
+  box.style.cssText="flex:1 1 auto;overflow-y:auto;padding:16px 14px 8px;box-sizing:border-box;width:100%;max-width:860px;margin:0 auto";
+  var chips=document.createElement("div");
+  chips.style.cssText="flex:0 0 auto;display:flex;gap:8px;flex-wrap:wrap;padding:6px 14px;width:100%;max-width:860px;margin:0 auto;box-sizing:border-box";
+  ["Alaap setup","Ringtone","Transfer and conference","Windows app"].forEach(function(label){
+    var c=document.createElement("button");
+    c.type="button";c.textContent=label;
+    c.style.cssText="border:1px solid #F1E0D2;background:#fff;color:#AD1457;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit";
+    c.addEventListener("click",function(){zexChatSend(label);});
+    chips.appendChild(c);
+  });
+  var form=document.createElement("form");
+  form.style.cssText="flex:0 0 auto;display:flex;gap:10px;align-items:flex-end;padding:10px 14px calc(12px + env(safe-area-inset-bottom));width:100%;max-width:860px;margin:0 auto;box-sizing:border-box";
+  var input=document.createElement("textarea");
+  input.setAttribute("data-chat-input","1");
+  input.rows=1;input.placeholder="Type your message";
+  input.setAttribute("aria-label","Type your message");
+  input.style.cssText="flex:1 1 auto;min-width:0;border:1px solid #F1E0D2;background:#fff;color:#3A3238;border-radius:18px;padding:13px 15px;font-size:15px;line-height:1.4;font-family:inherit;resize:none;max-height:120px;box-sizing:border-box";
+  var send=document.createElement("button");
+  send.type="submit";send.textContent="Send";
+  send.style.cssText="flex:0 0 auto;border:0;border-radius:999px;background:#D81B60;color:#fff;font-weight:800;font-size:14px;padding:13px 20px;cursor:pointer;font-family:inherit";
+  form.appendChild(input);form.appendChild(send);
+  form.addEventListener("submit",function(e){e.preventDefault();var v=input.value;input.value="";input.style.height="auto";zexChatSend(v);input.focus();});
+  input.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
+  input.addEventListener("input",function(){input.style.height="auto";input.style.height=Math.min(120,input.scrollHeight)+"px";});
+  wrap.appendChild(bar);wrap.appendChild(box);wrap.appendChild(chips);wrap.appendChild(form);
+  document.body.appendChild(wrap);
+  zexChatEl=wrap;
+  if(zexChatPrevOverflow===null)zexChatPrevOverflow=document.body.style.overflow||"";
+  document.body.style.overflow="hidden";
+  var saved=zexChatMsgs();
+  if(saved.length){saved.forEach(function(m){zexChatAdd(m.r,m.t,false);});}
+  else zexChatAdd("a","Hello, welcome to ZEX Call Support. Ask me about setup, Alaap, ringtone, transfer, recording or Windows, or tap Live agent to talk to a person.");
+  var savedTicket=zexChatStore("zexcall_chat_ticket");
+  if(savedTicket&&zexChatMode==="live"){zexChatTicket=savedTicket;}
+  input.focus();zexChatScroll();
+}
+window.openZexChat=openZexChat;
+window.closeZexChat=closeZexChat;
 document.addEventListener("click",function(e){
-  var b=e.target.closest("[data-zex-chat-open]");
+  var b=e.target&&e.target.closest?e.target.closest("[data-zex-chat-open]"):null;
   if(b){e.preventDefault();openZexChat();}
 });
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&zexChatEl)closeZexChat();});
+if(location.hash==="#chat")setTimeout(openZexChat,300);
 </script>
-<script src="https://www.zexai.zexibo.com/widget.js" async></script>
 </body>
 </html>
