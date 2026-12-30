@@ -1,7 +1,7 @@
 {
-  "build": 10,
+  "build": 11,
   "installerUrl": "https://www.sip.zexibo.com/ZEX-Call-Setup-1.0.exe",
-  "notes": "ZEX Call for Windows 1.0. Full native SIP app with built-in live chat, smooth round buttons and fixed call screen layout.",
+  "notes": "ZEX Call for Windows 1.0. Fixes window shaking and flickering with double buffering and in-place status updates.",
   "version": "1.0.0",
   "portableUrl": "https://www.sip.zexibo.com/ZEX-Call-Portable-1.0.zip"
 }
