@@ -1,6 +1,6 @@
 {
   "versionName": "1.0",
-  "versionCode": 42,
+  "versionCode": 43,
   "apkUrl": "https://www.sip.zexibo.com/zex-call-1.0.apk",
-  "notes": "ZEX Call 1.0. Public Contact reachable registration fix."
+  "notes": "ZEX Call 1.0. Call route and audio fix."
 }
