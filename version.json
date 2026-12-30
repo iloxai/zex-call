@@ -1,6 +1,6 @@
 {
   "versionName": "1.0",
-  "versionCode": 21,
+  "versionCode": 22,
   "apkUrl": "https://www.sip.zexibo.com/zex-call-1.0.apk",
-  "notes": "ZEX Call 1.0 update: incoming call respects phone ringer mode. Normal rings, vibrate mode vibrates, silent stays silent."
+  "notes": "ZEX Call 1.0 update: proper system ringtone, ringtone picker with preview, vibrate patterns, favorites, speed dial, blocked numbers, DND schedule, call notes, missed call callback, account QR export and import."
 }
