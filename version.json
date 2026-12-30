@@ -1,6 +1,6 @@
 {
   "versionName": "1.0",
-  "versionCode": 22,
+  "versionCode": 23,
   "apkUrl": "https://www.sip.zexibo.com/zex-call-1.0.apk",
-  "notes": "ZEX Call 1.0 update: proper system ringtone, ringtone picker with preview, vibrate patterns, favorites, speed dial, blocked numbers, DND schedule, call notes, missed call callback, account QR export and import."
+  "notes": "ZEX Call 1.0 update: blind transfer, SIP messages, voicemail status, BLF extensions, dial plan rules, contact groups, codec preference and real WAV call recording with notice."
 }
