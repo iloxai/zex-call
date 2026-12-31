@@ -1229,7 +1229,7 @@ document.documentElement.dataset.route=route;
       <b><span class="dot" id="regDot"></span><span id="regText">No SIP account</span></b>
       <p id="regHint">Add a SIP account with a WSS server to register and call.</p>
       <div class="download-stack">
-        <a class="apk-btn full dl-row" href="https://www.sip.zexibo.com/zex-call-1.0.apk" download="zex-call-1.0.apk"><span class="dl-ic" data-icon="download"></span><span class="dl-tx"><b>Android App</b><small>Version 1.0 · APK</small></span><span class="dl-go" data-icon="chevR"></span></a>
+        <a class="apk-btn full dl-row" href="https://zex-call.en.uptodown.com/android" target="_blank" rel="noopener"><span class="dl-ic" data-icon="download"></span><span class="dl-tx"><b>Get it on Uptodown</b><small>ZEX Call for Android · Version 1.0</small></span><span class="dl-go" data-icon="chevR"></span></a>
       </div>
       <button class="chat-btn full" type="button" data-zex-chat-open><span class="ic" data-icon="chat"></span>Chat</button>
       <button class="btn small" data-go="gateway"><span class="ic" data-icon="globe"></span>Gateway setup</button>
@@ -1244,7 +1244,7 @@ document.documentElement.dataset.route=route;
   </aside>
 
   <main>
-    <div class="mobile-brand"><img src="assets/logo.svg" alt=""><b>ZEX Call</b><span class="chip">v1.0</span><span class="spacer"></span><button class="chat-btn" type="button" data-zex-chat-open><span class="ic" data-icon="chat"></span>Chat</button><a class="apk-btn " href="https://www.sip.zexibo.com/zex-call-1.0.apk" download="zex-call-1.0.apk"><span class="ic" data-icon="download"></span>Android</a><span class="pill"><span class="dot" id="regDotM"></span><span class="pill-text" id="regTextM">No account</span></span></div>
+    <div class="mobile-brand"><img src="assets/logo.svg" alt=""><b>ZEX Call</b><span class="chip">v1.0</span><span class="spacer"></span><button class="chat-btn" type="button" data-zex-chat-open><span class="ic" data-icon="chat"></span>Chat</button><a class="apk-btn " href="https://zex-call.en.uptodown.com/android" target="_blank" rel="noopener"><span class="ic" data-icon="download"></span>Android</a><span class="pill"><span class="dot" id="regDotM"></span><span class="pill-text" id="regTextM">No account</span></span></div>
     <div class="topbar">
       <div class="titles"><h2 id="pageTitle">Dialer</h2><p class="sub" id="pageSub">Call any number or SIP address.</p></div>
       <div class="spacer"></div>
@@ -1295,10 +1295,9 @@ document.documentElement.dataset.route=route;
             <div id="lineList"></div>
           </div>
           <div class="card apk-card">
-            <div class="grow"><h3><span class="ic" data-icon="download"></span>ZEX Call Android App</h3><p>Version 1.0 for Android. The Android app registers UDP SIP accounts directly, with in-app updates. This web phone needs a provider WSS address, or a gateway you run and trust.</p></div>
+            <div class="grow"><h3><span class="ic" data-icon="download"></span>ZEX Call Android App</h3><p>Version 1.0 for Android, available on Uptodown. The Android app registers UDP SIP accounts directly. This web phone needs a provider WSS address, or a gateway you run and trust.</p></div>
             <div class="download-stack">
-              <a class="apk-btn dl-row" href="https://www.sip.zexibo.com/zex-call-1.0.apk" download="zex-call-1.0.apk"><span class="dl-ic" data-icon="download"></span><span class="dl-tx"><b>Android App</b><small>Version 1.0 · APK</small></span><span class="dl-go" data-icon="chevR"></span></a>
-              <a class="apk-btn soft dl-row" href="https://zex-call.en.uptodown.com/android" target="_blank" rel="noopener"><span class="dl-ic" data-icon="download"></span><span class="dl-tx"><b>Get it on Uptodown</b><small>ZEX Call for Android</small></span><span class="dl-go" data-icon="chevR"></span></a>
+              <a class="apk-btn dl-row" href="https://zex-call.en.uptodown.com/android" target="_blank" rel="noopener"><span class="dl-ic" data-icon="download"></span><span class="dl-tx"><b>Get it on Uptodown</b><small>ZEX Call for Android · Version 1.0</small></span><span class="dl-go" data-icon="chevR"></span></a>
             </div>
           </div>
         </div>
@@ -1819,9 +1818,8 @@ function buildNav(){
     .map(([id,label,sub,ic])=>`<button class="more-row" data-more="${id}"><span class="ic">${icon(ic)}</span><span>${label}<small>${sub}</small></span><span class="ic chev">${icon("chevR")}</span></button>`).join("")
     +[["privacy","Privacy","What stays here, what is sent, and where","shield"],["help","Help and Support","Web limits, ringtone, live agent","info"],["about","About ZEX Call","Version 1.0 on web and Android","phone"],["terms","Terms of Use","Provider, charges, recording and emergencies","check"]]
     .map(([id,label,sub,ic])=>`<button class="more-row" data-legal="${id}"><span class="ic">${icon(ic)}</span><span>${label}<small>${sub}</small></span><span class="ic chev">${icon("chevR")}</span></button>`).join("");
-  $("#moreList").insertAdjacentHTML("afterbegin",`<a class="more-row" href="https://www.sip.zexibo.com/zex-call-1.0.apk" download="zex-call-1.0.apk" style="text-decoration:none"><span class="ic">${icon("download")}</span><span>Android App<small>Version 1.0 · APK · updates in app</small></span><span class="ic chev">${icon("chevR")}</span></a>`);
   $("#moreList").insertAdjacentHTML("afterbegin",`<button class="more-row" type="button" data-zex-chat-open style="width:100%;text-align:left;background:none;border:0;cursor:pointer;font-family:inherit"><span class="ic">${icon("chat")}</span><span>Live Chat Support<small>AI first, live agent when available</small></span><span class="ic chev">${icon("chevR")}</span></button>`);
-  $("#moreList").children[1].insertAdjacentHTML("afterend",`<a class="more-row" href="https://zex-call.en.uptodown.com/android" target="_blank" rel="noopener" style="text-decoration:none"><span class="ic">${icon("download")}</span><span>Get it on Uptodown<small>ZEX Call for Android</small></span><span class="ic chev">${icon("chevR")}</span></a>`);
+  $("#moreList").children[0].insertAdjacentHTML("afterend",`<a class="more-row" href="https://zex-call.en.uptodown.com/android" target="_blank" rel="noopener" style="text-decoration:none"><span class="ic">${icon("download")}</span><span>Get it on Uptodown<small>ZEX Call for Android</small></span><span class="ic chev">${icon("chevR")}</span></a>`);
   $$("[data-view]").forEach(b=>b.onclick=()=>go(b.dataset.view));
   $$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   $$("[data-more]").forEach(b=>b.onclick=()=>{const d=$("#moreDialog");if(d.open)d.close();go(b.dataset.more)});
@@ -3380,7 +3378,7 @@ function zexChatLocalAnswer(q){
   if(/favourite|favorite|speed dial|blacklist|block|dnd|do not disturb/.test(t))return "On the web, star a contact in Contacts to pin it to Quick call on the Dialer, and Do not disturb is a switch in Settings, Call settings; speed dial, blacklist and a DND schedule are not in the web phone yet. On Android, favourites, speed dial 1 to 9, blacklist and the DND schedule are in More and Contacts.";
   if(/voicemail|blf|presence|queue/.test(t))return "Presence, BLF, queues and voicemail status are not connected in this web phone yet; Team says so plainly. On Android, More shows voicemail status when your provider sends it, with presence and BLF where the provider supports them.";
   if(/message|sms/.test(t))return "On the web, Messages sends a real SIP MESSAGE only while your line is registered; while unregistered it saves a draft and does not send. Incoming SIP messages arrive here while the page stays open and registered.";
-  if(/update|version|download|android|apk/.test(t))return "ZEX Call is Version 1.0 on web and Android. The Android App download is in More on this site, and updates arrive inside the app; use More, Check for updates if no update prompt is showing.";
+  if(/update|version|download|android|apk/.test(t))return "ZEX Call is Version 1.0 on web and Android. Get the Android app on Uptodown: https://zex-call.en.uptodown.com/android . Updates also arrive inside the app; use More, Check for updates if no update prompt is showing.";
   if(/price|cost|free|pay/.test(t))return "I do not have a price detail for ZEX Call here, so I will not guess. Ask the support team at hello@zexibo.com or tap Live agent.";
   if(/hello|hi\b|hey|assalamu/.test(t))return ZEX_CHAT_GREETING;
   return "I could not reach the AI just now, and I do not want to guess. Tell me web or Android, then ask about SIP account setup, registration, ringtone, transfer or downloads, tap Live agent, or email hello@zexibo.com.";
