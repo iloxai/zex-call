@@ -1510,6 +1510,7 @@ document.documentElement.dataset.route=route;
 <dialog id="accountDialog" aria-labelledby="accountDialogTitle"><form class="modal-body" id="accountForm" novalidate>
   <div class="modal-head"><div class="grow"><h3 id="accountDialogTitle">Add SIP account</h3></div>
   <button type="button" class="modal-close" data-close="accountDialog" aria-label="Close"><span class="ic" data-icon="x"></span></button></div>
+  <div class="gw-status warn" role="alert" style="margin:14px 0 18px"><span class="ic" data-icon="info"></span><span><b>Please read before adding:</b> web calling works only if your provider gave you a WSS address. A normal SIP account (UDP, TCP or TLS, with only a server, username and password) cannot register or call from this website. Web calling for normal SIP accounts is not available yet. When it is added, we will announce it here. For a normal SIP account, use the ZEX Call Android app: <a href="https://zex-call.en.uptodown.com/android" target="_blank" rel="noopener"><b>Get it on Uptodown</b></a>.</span></div>
   <p class="hint">One-time setup: username, password and server are enough. Some known providers fill proxy, port, transport and Auth ID automatically. The password is stored in this browser local storage, so clear saved data on a shared computer.</p>
   <input type="hidden" id="f-id">
   <label class="f"><span>Account name <span class="opt">(optional)</span></span><input id="f-name" placeholder="Office line" autocomplete="off" maxlength="60">
