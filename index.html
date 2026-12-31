@@ -1298,6 +1298,7 @@ document.documentElement.dataset.route=route;
             <div class="grow"><h3><span class="ic" data-icon="download"></span>ZEX Call Android App</h3><p>Version 1.0 for Android. The Android app registers UDP SIP accounts directly, with in-app updates. This web phone needs a provider WSS address, or a gateway you run and trust.</p></div>
             <div class="download-stack">
               <a class="apk-btn dl-row" href="https://www.sip.zexibo.com/zex-call-1.0.apk" download="zex-call-1.0.apk"><span class="dl-ic" data-icon="download"></span><span class="dl-tx"><b>Android App</b><small>Version 1.0 · APK</small></span><span class="dl-go" data-icon="chevR"></span></a>
+              <a class="apk-btn soft dl-row" href="https://zex-call.en.uptodown.com/android" target="_blank" rel="noopener"><span class="dl-ic" data-icon="download"></span><span class="dl-tx"><b>Get it on Uptodown</b><small>ZEX Call for Android</small></span><span class="dl-go" data-icon="chevR"></span></a>
             </div>
           </div>
         </div>
@@ -1820,6 +1821,7 @@ function buildNav(){
     .map(([id,label,sub,ic])=>`<button class="more-row" data-legal="${id}"><span class="ic">${icon(ic)}</span><span>${label}<small>${sub}</small></span><span class="ic chev">${icon("chevR")}</span></button>`).join("");
   $("#moreList").insertAdjacentHTML("afterbegin",`<a class="more-row" href="https://www.sip.zexibo.com/zex-call-1.0.apk" download="zex-call-1.0.apk" style="text-decoration:none"><span class="ic">${icon("download")}</span><span>Android App<small>Version 1.0 · APK · updates in app</small></span><span class="ic chev">${icon("chevR")}</span></a>`);
   $("#moreList").insertAdjacentHTML("afterbegin",`<button class="more-row" type="button" data-zex-chat-open style="width:100%;text-align:left;background:none;border:0;cursor:pointer;font-family:inherit"><span class="ic">${icon("chat")}</span><span>Live Chat Support<small>AI first, live agent when available</small></span><span class="ic chev">${icon("chevR")}</span></button>`);
+  $("#moreList").children[1].insertAdjacentHTML("afterend",`<a class="more-row" href="https://zex-call.en.uptodown.com/android" target="_blank" rel="noopener" style="text-decoration:none"><span class="ic">${icon("download")}</span><span>Get it on Uptodown<small>ZEX Call for Android</small></span><span class="ic chev">${icon("chevR")}</span></a>`);
   $$("[data-view]").forEach(b=>b.onclick=()=>go(b.dataset.view));
   $$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   $$("[data-more]").forEach(b=>b.onclick=()=>{const d=$("#moreDialog");if(d.open)d.close();go(b.dataset.more)});
