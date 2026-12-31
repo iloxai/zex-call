@@ -158,7 +158,7 @@ Notes:
 - `assets/logo.svg` - logo and favicon
 - `vercel.json` - Vercel headers and the sip to www.sip redirect
 
-Private repository. Not for public distribution.
+Developed by Md Mumitul Islam Mumit. Live at https://www.sip.zexibo.com.
 
 ## Gateway for UDP provider accounts
 
