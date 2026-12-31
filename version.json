@@ -1,6 +1,6 @@
 {
   "versionName": "1.0",
-  "versionCode": 47,
+  "versionCode": 48,
   "apkUrl": "https://www.sip.zexibo.com/zex-call-1.0.apk",
-  "notes": "ZEX Call 1.0. Registration stays registered fix."
+  "notes": "ZEX Call 1.0. System ringtone picker and settings fixes."
 }
