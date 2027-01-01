@@ -1809,7 +1809,10 @@ function iceConfig(){
   if(!urls.length)urls.push("stun:stun.l.google.com:19302");
   return{iceServers:[{urls}]};
 }
-function notifyUser(title,body){try{if(settings.notifications&&"Notification"in window&&Notification.permission==="granted"&&document.hidden)new Notification(title,{body})}catch(e){}}
+function notifyUser(title,body){try{if(settings.notifications&&"Notification"in window&&Notification.permission==="granted"&&document.hidden){const n=new Notification(title,{body,tag:"zex-call-incoming",requireInteraction:true});n.onclick=()=>{try{window.focus()}catch(e){}n.close()}}}catch(e){}}
+let titleFlashTimer=null;const baseTitle=document.title;
+function startTitleFlash(from){stopTitleFlash();let on=false;titleFlashTimer=setInterval(()=>{on=!on;document.title=on?("Incoming call: "+from):baseTitle},900)}
+function stopTitleFlash(){if(titleFlashTimer)clearInterval(titleFlashTimer);titleFlashTimer=null;document.title=baseTitle}
 let wakeLockObj=null;
 async function requestWakeLock(){if(!settings.wakeLock||!navigator.wakeLock||wakeLockObj)return;try{wakeLockObj=await navigator.wakeLock.request("screen");wakeLockObj.addEventListener("release",()=>{wakeLockObj=null})}catch(e){}}
 function releaseWakeLock(){if(wakeLockObj){try{wakeLockObj.release()}catch(e){}wakeLockObj=null}}
@@ -2013,7 +2016,7 @@ function startRing(){stopRing();stopPreviewRing();
     ringSource.buffer=ringBuffer(settings.ringtoneStyle);
     ringSource.loop=true;ringSource.connect(audioCtx.destination);ringSource.start();
   }catch(e){}}
-function stopRing(){if(ringVibrateTimer)clearInterval(ringVibrateTimer);ringVibrateTimer=null;
+function stopRing(){stopTitleFlash();if(ringVibrateTimer)clearInterval(ringVibrateTimer);ringVibrateTimer=null;
   if(ringSource){try{ringSource.stop()}catch(e){}ringSource=null}
   if(navigator.vibrate)try{navigator.vibrate(0)}catch(e){}}
 function buildKeys(){
@@ -2519,7 +2522,9 @@ async function registerAccount(acc,opts){
       currentCall={target:from,name:contact?contact.name:from,video:incomingVideo&&settings.answerWithVideo,live:true,direction:"Incoming",connected:false};
       go("dialer");showCallUI(currentCall.name,"Incoming call from "+from);
       notifyUser("Incoming call","Call from "+from+" on ZEX Call");
+      startTitleFlash(from);try{window.focus()}catch(e){}
       $("#answerRow").hidden=false;$("#endBtn").hidden=true;
+      setTimeout(()=>{const b=$("#answerBtn");if(b)b.focus()},60);
       wireSession(session);
       startRing();
       if(settings.autoAnswer)answerIncoming();
