@@ -1,4 +1,16 @@
 User-agent: *
 Allow: /
+Disallow: /accounts
+Disallow: /contacts
+Disallow: /history
+Disallow: /messages
+Disallow: /settings
+Disallow: /gateway
+Disallow: /dialer
+Disallow: /team
+Disallow: /chat-api/
+Disallow: /zex-call-1.0.apk
+Disallow: /zex-call-web.zip
+Disallow: /version.json
 
 Sitemap: https://www.sip.zexibo.com/sitemap.xml

@@ -1,0 +1,14 @@
+# ZEX Call (sip.zexibo.com)
+
+> ZEX Call is a free SIP softphone by ZEXIBO, Version 1.0, for Android and web.
+> ZEX Call is only an app. ZEXIBO is not a VoIP provider and does not sell phone numbers, calling credit or a telephone service. Anyone can use the app with a SIP account from their own provider.
+> Android download is on Uptodown only: https://zex-call.en.uptodown.com/android
+> The web phone registers only with a secure WebSocket (WSS) address from your provider. A plain UDP, TCP or TLS account cannot register from a web page; use the Android app for those accounts. No ZEX gateway is live yet.
+> Support: hello@zexibo.com. Legal and privacy: legal@zexibo.com.
+
+## Pages
+- [ZEX Call web phone](https://www.sip.zexibo.com/)
+- [About](https://www.sip.zexibo.com/about)
+- [Help and Support](https://www.sip.zexibo.com/help)
+- [Privacy](https://www.sip.zexibo.com/privacy)
+- [Terms of Use](https://www.sip.zexibo.com/terms)
