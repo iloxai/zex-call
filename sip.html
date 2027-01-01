@@ -2242,6 +2242,8 @@ function renderAccounts(){
       const registering=isActive&&reg.state==="registering",registered=isActive&&reg.state==="registered";
       const regBtn=registered
         ?`<button class="btn soft small" data-unreg="${a.id}"><span class="ic">${icon("x")}</span>Unregister</button>`
+        :!a.wss
+        ?`<button class="btn small" data-gwreg="${a.id}"><span class="ic">${icon("globe")}</span>Register via gateway</button>`
         :`<button class="btn small" data-reg="${a.id}" ${registering?"disabled":""}>${registering?'<span class="spinner"></span>Registering...':`<span class="ic">${icon("signal")}</span>${isActive&&reg.state==="failed"?"Retry register":"Register"}`}</button>`;
       return `<article class="account-card ${isActive?"is-active":""}" id="acc-${a.id}">
         <div class="acc-head">
@@ -2268,6 +2270,7 @@ function renderAccounts(){
   $$("[data-edit]").forEach(b=>b.onclick=()=>openAccount(accounts.find(a=>a.id===b.dataset.edit)));
   $$("[data-del]").forEach(b=>b.onclick=()=>deleteAccount(b.dataset.del));
   $$("[data-reg]").forEach(b=>b.onclick=()=>registerAccount(accounts.find(a=>a.id===b.dataset.reg)));
+  $$("[data-gwreg]").forEach(b=>b.onclick=()=>startGatewayRegister(accounts.find(a=>a.id===b.dataset.gwreg)));
   $$("[data-unreg]").forEach(b=>b.onclick=unregister);
   $$("[data-copyacc]").forEach(b=>b.onclick=async()=>{const a=accounts.find(x=>x.id===b.dataset.copyacc);if(!a)return;
     const addr=a.user+"@"+a.server;
@@ -2397,6 +2400,38 @@ function deleteAccount(id){
 }
 /* JsSIP is bundled in this file. No CDN, so registration never waits on a library download. */
 function loadJsSIP(){return Promise.resolve(!!window.JsSIP)}
+const DEFAULT_GATEWAY_WSS="wss://gw.sip.zexibo.com/ws";
+async function startGatewayRegister(acc){
+  if(!acc)return;
+  if(callBusy("registering through the gateway"))return;
+  const wss=settings.gatewayWss||DEFAULT_GATEWAY_WSS;
+  $("#gw-wss").value=wss;
+  $("#pg-host").value=acc.server||"";
+  $("#pg-port").value=acc.port||"5060";
+  $("#pg-user").value=acc.user||"";
+  $("#pg-caller").value=acc.callerid||acc.user||"";
+  $("#pg-pass").value="";
+  go("gateway");
+  const err=$("#pgError");
+  err.textContent="Checking the gateway server...";
+  let live=false;
+  try{
+    const host=new URL(wss).host;
+    const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),6000);
+    const r=await fetch("https://"+host+"/api/health",{signal:ctl.signal});
+    clearTimeout(t);live=r.ok;
+  }catch(e){live=false}
+  if(live){
+    err.textContent="";
+    gwSetStatus("ok","check","Gateway server is live. Type your SIP password below and press Review destination and create line. Your line then registers here like the app.");
+    toast("Gateway is live. Type your SIP password to register.");
+    $("#pg-pass").focus();
+  }else{
+    err.textContent="The ZEX gateway server is not live yet, so this UDP account cannot register from the web today. One small always-online server is needed first. Your account details are filled in below, ready for the day it goes live. Until then the Android or Windows app registers this account directly.";
+    gwSetStatus("err","alert","Gateway server not live yet at "+wss+". A browser cannot speak UDP by itself, so web registration needs that server running.");
+    toast("Gateway server is not live yet. Details are filled in and ready.");
+  }
+}
 async function registerAccount(acc,opts){
   if(!acc)return;
   if(currentCall&&!(opts&&opts.auto)){toast("A call is in progress. Registration will not be restarted until it ends.");return}
