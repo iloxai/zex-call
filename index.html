@@ -1215,6 +1215,20 @@ html[data-route="gateway"] #view-gateway,html[data-route="accounts"] #view-accou
 .side-foot .apk-btn.dl-row .dl-ic{width:34px;height:34px;border-radius:11px}
 .side-foot .apk-btn.dl-row .dl-tx b{font-size:13.5px;line-height:1.25}
 .side-foot .apk-btn.dl-row .dl-tx small{font-size:11.5px;line-height:1.3}
+
+/* Soft clean + no right cut 2027-01-01 */
+html,body{overflow-x:clip!important;max-width:100%}
+.app{width:100%;max-width:100vw}
+main{max-width:min(1180px,100%);width:100%}
+.view,.card,.account-card,.acc-head,.acc-actions,.topbar,.grid{max-width:100%;min-width:0}
+.acc-head .chip{white-space:normal;flex:0 1 auto}
+.topbar .btn,.topbar .chat-btn{flex:0 1 auto}
+.pill{flex:0 1 auto;max-width:min(360px,100%)}
+.toast{bottom:28px!important;box-shadow:0 10px 30px rgba(216,27,96,.16)}
+@media(max-width:900px){.toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
+.btn{transition:background .18s ease,transform .12s ease}
+.btn:active{transform:scale(.985)}
+.card,.account-card{border-radius:20px}
 </style>
 </head>
 <body>
@@ -2395,7 +2409,7 @@ function deleteAccount(id){
       if(id===activeId)stopUA();
       accounts=accounts.filter(a=>a.id!==id);
       if(activeId===id)activeId=accounts[0]?accounts[0].id:null;
-      saveAccounts();renderAccounts();toast("Account deleted.");const nextLine=activeAccount();if(settings.autoRegister&&nextLine&&nextLine.wss)registerAccount(nextLine,{silent:true});
+      saveAccounts();renderAccounts();toast("Account deleted from this browser.");const nextLine=activeAccount();if(settings.autoRegister&&nextLine&&nextLine.wss)registerAccount(nextLine,{silent:true});
     });
 }
 /* JsSIP is bundled in this file. No CDN, so registration never waits on a library download. */
